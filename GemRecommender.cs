@@ -284,7 +284,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         // Family suppression: for each family+targetSkill group, only the
         // highest-priority non-owned eligible gem may be recommended.
-        var suppressedByFamily = BuildFamilySuppressedSet(player, charLevel);
+        var suppressedByFamily = BuildFamilySuppressedSet(player, charLevel, uncutPool);
 
         // Classify each build gem that still needs work
         var missing  = new List<(GemEntry Gem, EquippedSkillGemInfo? EquippedInfo)>();
@@ -466,7 +466,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     // Returns IDs suppressed because a higher-tier family member is still achievable.
     // Families are auto-detected: gems sharing the same base name (with trailing Roman
     // numeral stripped) and the same targetSkill belong to the same family.
-    private HashSet<string> BuildFamilySuppressedSet(PlayerState player, int charLevel)
+    private HashSet<string> BuildFamilySuppressedSet(PlayerState player, int charLevel, List<UncutGemInfo> uncutPool)
     {
         var suppressed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (_build == null) return suppressed;
@@ -484,28 +484,44 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                 .OrderByDescending(g => g.RequiredGemLevel ?? 1)
                 .ToList();
 
-            // Pick the highest-tier non-owned gem that meets the char-level condition
-            GemEntry? activeGem = null;
+            // Walk from highest to lowest tier.
+            // A gem wins if it is already satisfied (equipped at the correct target), OR if it
+            // meets the char-level condition AND is currently achievable (present in inventory or
+            // craftable from the available uncut pool).  A gem that is out of reach right now
+            // (e.g. needs a tier-2 uncut gem but only tier-1 is available) must NOT win over a
+            // lower-tier gem that can actually be crafted today.
+            GemEntry? winner = null;
             foreach (var gem in byTierDesc)
             {
-                if (!IsGemSatisfied(player, gem) &&
-                    RecommendationEngine.MeetsCharLevelCondition(gem, charLevel))
+                if (IsGemSatisfied(player, gem))
                 {
-                    activeGem = gem;
+                    winner = gem;
+                    break;
+                }
+
+                if (!RecommendationEngine.MeetsCharLevelCondition(gem, charLevel)) continue;
+
+                var inInventory = player.InventoryGems
+                    .Any(inv => inv.Name.Equals(gem.Id, StringComparison.OrdinalIgnoreCase));
+                var craftable = uncutPool
+                    .Any(u => u.Type.Equals(gem.Type, StringComparison.OrdinalIgnoreCase)
+                           && u.Level >= (gem.RequiredGemLevel ?? 1));
+
+                if (inInventory || craftable)
+                {
+                    winner = gem;
                     break;
                 }
             }
 
-            if (activeGem == null) continue;
+            if (winner == null) continue;
 
-            // Suppress all other non-owned siblings
-            foreach (var gem in byTierDesc)
+            // Suppress every non-satisfied sibling below the winner
+            var winnerIdx = byTierDesc.IndexOf(winner);
+            for (var i = winnerIdx + 1; i < byTierDesc.Count; i++)
             {
-                if (!gem.Id.Equals(activeGem.Id, StringComparison.OrdinalIgnoreCase) &&
-                    !IsGemSatisfied(player, gem))
-                {
-                    suppressed.Add(gem.Id);
-                }
+                if (!IsGemSatisfied(player, byTierDesc[i]))
+                    suppressed.Add(byTierDesc[i].Id);
             }
         }
 
@@ -1229,6 +1245,9 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         var result = new List<EquippedSkillGemInfo>();
         try
         {
+            
+            var beforerows = GameController?.IngameState?.IngameUi?.SkillPanel?.GetChildFromIndices(2,0,1,1);
+            if (beforerows?.ChildCount == 0) return null;
             var rows = GameController?.IngameState?.IngameUi?.SkillPanel?.Rows;
             if (rows == null) return null;
 
