@@ -1,287 +1,292 @@
 Gem Name,Tier,IsLineage,Tags,ItemOnly
-Boneshatter,1,False,"Attack,AoE,Melee,Strike",False
-Earthquake,1,False,"Attack,AoE,Melee,Slam,Duration",False
-Rolling Slam,1,False,"Attack,AoE,Melee,Slam",False
-Armour Breaker,3,False,"Attack,AoE,Melee,Strike,Physical",False
-Infernal Cry,3,False,"Warcry,AoE,Trigger,Fire,Duration,Nova",False
-Shield Charge,3,False,"Attack,AoE,Melee,Physical,Channelling,Travel",False
-Shockwave Totem,3,False,"Attack,Totem,AoE,Melee,Slam,Duration,Nova",False
-Molten Blast,5,False,"Attack,AoE,Projectile,Fire",False
-Perfect Strike,5,False,"Attack,AoE,Melee,Strike,Fire,Channelling",False
-Resonating Shield,5,False,"Attack,AoE,Melee,Sustained,Physical,Channelling",False
-Earthshatter,7,False,"Attack,AoE,Melee,Slam,Duration",False
-Leap Slam,7,False,"Attack,AoE,Melee,Slam,Travel,Payoff",False
-Shield Wall,7,False,"Attack,AoE,Melee,Physical,Duration",False
-Volcanic Fissure,7,False,"Attack,AoE,Melee,Slam,Sustained,Fire,Duration",False
-Forge Hammer,9,False,"Attack,AoE,Melee,Slam,Sustained,Fire,Duration",False
-Fortifying Cry,9,False,"Warcry,Attack,AoE,Melee,Trigger,Physical,Duration,Nova",False
-Sunder,9,False,"Attack,AoE,Melee,Slam,Duration,Payoff",False
-Seismic Cry,11,False,"Warcry,AoE,Physical,Nova",False
-Stampede,11,False,"Attack,AoE,Melee,Slam,Duration,Travel",False
-Supercharged Slam,11,False,"Attack,AoE,Melee,Slam,Channelling,Staged",False
-Ancestral Cry,13,False,"Warcry,Attack,Buff,AoE,Melee,Slam,Projectile,Trigger,Fire,Duration,Nova,Conditional",False
-Ancestral Warrior Totem,13,False,"Attack,Totem,AoE,Melee,Duration,Conditional,Meta",False
-Hammer of the Gods,13,False,"Attack,AoE,Melee,Slam,Duration,Conditional",False
-Companion: {0},1,False,"Minion,Companion,Persistent",False
-Disengage,1,False,"Attack,AoE,Melee,Strike,Travel",False
-Escape Shot,1,False,"Attack,AoE,Projectile,Trigger,Cold",False
-Explosive Spear,1,False,"Attack,AoE,Projectile,Fire,Duration,Detonator,Barrageable",False
-Lightning Arrow,1,False,"Attack,AoE,Projectile,Lightning,Chaining,Barrageable",False
-Lightning Rod,1,False,"Attack,AoE,Projectile,Sustained,Lightning,Duration,Barrageable",False
-Poisonburst Arrow,1,False,"Attack,AoE,Projectile,Chaos,Duration,Barrageable",False
-Twister,1,False,"Attack,AoE,Projectile,Duration,Barrageable,Wind",False
-Whirling Slash,1,False,"Attack,AoE,Melee,Strike,Staged,Wind",False
-Cull The Weak,3,False,"Attack,AoE,Melee,Strike",False
-Fangs of Frost,3,False,"Attack,AoE,Melee,Strike,Cold",False
-Freezing Salvo,3,False,"Attack,AoE,Projectile,Cold",False
-Lightning Spear,3,False,"Attack,AoE,Projectile,Lightning,Barrageable",False
-Rake,3,False,"Attack,AoE,Melee,Strike,Physical",False
-Snipe,3,False,"Attack,AoE,Projectile,Cold,Channelling,Payoff,Barrageable",False
-Stormcaller Arrow,3,False,"Attack,AoE,Projectile,Lightning,Duration,Barrageable",False
-Vine Arrow,3,False,"Attack,AoE,Projectile,Chaos,Duration,Barrageable,Plant",False
-Barrage,5,False,"Spell,Buff,Duration",False
-Electrocuting Arrow,5,False,"Attack,AoE,Projectile,Lightning,Duration,Barrageable",False
-Ice-Tipped Arrows,5,False,"Spell,Attack,Buff,AoE,Projectile,Trigger,Cold,Duration",False
-Rapid Assault,5,False,"Attack,AoE,Melee,Strike,Physical,Duration",False
-Spearfield,5,False,"Attack,AoE,Melee,Sustained,Duration,Hazard",False
-Storm Lance,5,False,"Attack,AoE,Projectile,Sustained,Lightning,Duration,Barrageable",False
-Toxic Growth,5,False,"Attack,AoE,Projectile,Chaos,Barrageable,Plant",False
-Blood Hunt,7,False,"Attack,AoE,Melee,Strike,Physical,Payoff",False
-Gas Arrow,7,False,"Attack,AoE,Projectile,Fire,Chaos,Duration,Barrageable",False
-Glacial Lance,7,False,"Attack,AoE,Projectile,Cold,Duration,Barrageable",False
-Primal Strikes,7,False,"Attack,AoE,Melee,Strike,Lightning,Payoff",False
-Sniper's Mark,7,False,"Mark,Duration",False
-Voltaic Mark,7,False,"Mark,Buff,Lightning,Duration",False
-Bloodhound's Mark,9,False,"Mark,Attack,AoE,Trigger,Physical,Duration,Payoff",False
-Detonating Arrow,9,False,"Attack,AoE,Projectile,Fire,Channelling,Detonator,Staged,Barrageable",False
-Ice Shot,9,False,"Attack,Projectile,Cold,Barrageable",False
-Rain of Arrows,9,False,"Attack,AoE,Projectile,Sustained",False
-Tame Beast,9,False,"Minion,Companion,Persistent,Duration",False
-Thunderous Leap,9,False,"Attack,AoE,Melee,Slam,Lightning,Detonator,Travel",False
-Elemental Sundering,11,False,"Attack,AoE,Melee,Lightning,Cold,Fire,Nova,Payoff",False
-Shockchain Arrow,11,False,"Attack,AoE,Projectile,Lightning,Chaining,Payoff,Barrageable",False
-Tornado Shot,11,False,"Attack,AoE,Projectile,Physical,Duration,Barrageable,Wind",False
-Whirlwind Lance,11,False,"Attack,AoE,Projectile,Duration,Barrageable,Wind",False
-Magnetic Salvo,13,False,"Attack,AoE,Projectile,Lightning",False
-Spear of Solaris,13,False,"Attack,AoE,Projectile,Sustained,Fire,Conditional",False
-Spiral Volley,13,False,"Attack,Projectile,Sustained",False
-Toxic Domain,13,False,"Buff,Attack,AoE,Physical,Chaos,Duration,Plant",False
-Wind Serpent's Fury,13,False,"Attack,AoE,Melee,Sustained,Conditional,Wind",False
-Bone Blast,1,False,"Spell,AoE,Physical,Duration",True
-Cast on Freeze,1,False,"Buff,Persistent,Trigger,Cold,Meta",False
-Cast on Ignite,1,False,"Buff,Persistent,Trigger,Fire,Meta",False
-Cast on Shock,1,False,"Buff,Persistent,Trigger,Lightning,Meta",False
-Chaos Bolt,1,False,"Spell,Projectile,Chaos",True
-Conductivity,1,False,"Spell,AoE,Lightning,Duration,Curse",False
-Decompose,1,False,"Spell,AoE,Fire,Chaos,Duration",True
-[DNT] Crushing Earth,1,False,"Spell,AoE,Physical,Duration",False
-Dark Pact,1,False,"Spell,Minion,AoE,Chaos,Nova",False
-Discipline,1,False,"Buff,Persistent,Aura",True
-Enervating Nova,1,False,"Spell,AoE,Lightning,Duration,Nova",True
-Exsanguinate,1,False,"Spell,Physical,Duration,Chaining",True
-Feast of Flesh,1,False,"Spell,Buff,AoE,Nova",False
-Firebolt,1,False,"Spell,AoE,Projectile,Fire",True
-Flammability,1,False,"Spell,AoE,Fire,Duration,Curse",False
-Freezing Shards,1,False,"Spell,Projectile,Cold",True
-Fulmination,1,False,"Buff,Persistent,Aura,Lightning",True
-Galvanic Field,1,False,"Buff,Spell,AoE,Sustained,Lightning,Duration,Chaining,Orb",True
-Heart of Ice,1,False,"Spell,Buff,Persistent,Aura,Cold",True
-Hypothermia,1,False,"Spell,AoE,Cold,Duration,Curse",False
-Impurity,1,False,"Buff,Persistent,Aura,Chaos",True
-Lightning Bolt,1,False,"Spell,AoE,Lightning",True
-Malice,1,False,"Buff,Persistent,Aura,Duration",True
-Mana Drain,1,False,Spell,True
-Mirror of Refraction,1,False,"Buff,Persistent,Duration",True
-Power Siphon,1,False,"Spell,Physical",True
-Purity of Fire,1,False,"Buff,Persistent,Aura,Fire",True
-Purity of Ice,1,False,"Buff,Persistent,Aura,Cold",True
-Purity of Lightning,1,False,"Buff,Persistent,Aura,Lightning",True
-Reap,1,False,"Spell,AoE,Physical,Duration",True
-Sigil of Power,1,False,"Spell,AoE,Duration,Staged",True
-Skeletal Sniper,1,False,"Minion,Persistent,Physical,Fire,Chaos",False
-Skeletal Warrior,1,False,"Minion,Persistent,Physical",True
-Solar Orb,1,False,"Spell,AoE,Sustained,Fire,Duration,Orb",True
-Soulrend,1,False,"Spell,Projectile,Chaos,Duration",False
-Spellslinger,1,False,"Buff,Persistent,Trigger,Invocation,Meta",False
-Unleash,1,False,"Spell,Buff,Duration",True
-Volatile Dead,1,False,"Spell,AoE,Fire",True
-Wither,1,False,"Spell,AoE,Chaos,Duration,Channelling",False
-Contagion,1,False,"Spell,AoE,Chaos,Duration",False
-Flame Wall,1,False,"Spell,AoE,Fire,Duration",False
-Frost Bomb,1,False,"Spell,AoE,Cold,Duration,Orb,Remnant",False
-Ice Nova,1,False,"Spell,AoE,Cold,Duration,Nova",False
-Spark,1,False,"Spell,Projectile,Lightning,Duration",False
-Unearth,1,False,"Spell,Minion,AoE,Physical,Duration",False
-Bone Cage,3,False,"Spell,AoE,Physical,Duration,Nova",False
-Enfeeble,3,False,"Spell,AoE,Duration,Curse",False
-Essence Drain,3,False,"Spell,Projectile,Chaos,Duration",False
-Fireball,3,False,"Spell,AoE,Projectile,Fire",False
-Frost Darts,3,False,"Spell,AoE,Projectile,Cold,Payoff",False
-Living Bomb,3,False,"Spell,AoE,Fire,Duration,Remnant",False
-Orb of Storms,3,False,"Spell,AoE,Sustained,Lightning,Duration,Chaining,Orb,Remnant",False
-Skeletal Arsonist,3,False,"Minion,Persistent,Fire,Detonator",False
-Arc,5,False,"Spell,Projectile,Lightning,Chaining",False
-Bonestorm,5,False,"Spell,AoE,Projectile,Sustained,Physical,Channelling",False
-Ember Fusillade,5,False,"Spell,AoE,Projectile,Fire,Duration",False
-Frostbolt,5,False,"Spell,AoE,Projectile,Cold",False
-Pain Offering,5,False,"Minion,Buff,AoE,Duration,Barrageable",False
-Raise Zombie,5,False,"Minion,Physical,Duration",False
-Skeletal Frost Mage,5,False,"Minion,Persistent,Cold",False
-Snap,5,False,"Spell,AoE,Lightning,Cold,Fire,Payoff,Remnant",False
-Bind Spectre,7,False,"Minion,Persistent",False
-Detonate Dead,7,False,"Spell,AoE,Physical,Fire,Detonator",False
-Elemental Weakness,7,False,"Spell,AoE,Lightning,Cold,Fire,Duration,Curse",False
-Mana Tempest,7,False,"Spell,Buff,Lightning,Storm",False
-Profane Ritual,7,False,"Spell,AoE,Chaos,Duration",False
-Temporal Chains,7,False,"Spell,AoE,Duration,Curse",False
-Vulnerability,7,False,"Spell,AoE,Physical,Duration,Curse",False
-Dark Effigy,9,False,"Spell,Totem,AoE,Projectile,Chaos,Duration",False
-Despair,9,False,"Spell,AoE,Chaos,Duration,Curse",False
-Frost Wall,9,False,"Spell,AoE,Cold,Duration",False
-Incinerate,9,False,"Spell,AoE,Sustained,Fire,Duration,Channelling",False
-Lightning Warp,9,False,"Spell,AoE,Lightning,Duration,Remnant",False
-Skeletal Reaver,9,False,"Minion,Persistent,Physical",False
-Ball Lightning,11,False,"Spell,AoE,Projectile,Sustained,Lightning,Duration,Chaining",False
-Bone Offering,11,False,"Minion,Buff,AoE,Physical,Duration",False
-Comet,11,False,"Spell,AoE,Cold",False
-Firestorm,11,False,"Spell,AoE,Sustained,Fire,Duration,Storm",False
-Hexblast,11,False,"Spell,AoE,Chaos,Payoff",False
-Skeletal Storm Mage,11,False,"Minion,Persistent,Lightning",False
-Eye of Winter,13,False,"Spell,Projectile,Cold",False
-Flameblast,13,False,"Spell,AoE,Fire,Channelling,Nova,Staged",False
-Lightning Conduit,13,False,"Spell,AoE,Lightning",False
-Skeletal Brute,13,False,"Minion,Warcry,Persistent,Physical,Payoff",False
-Skeletal Cleric,13,False,"Minion,Persistent",False
-Soul Offering,13,False,"Minion,Buff,Duration",False
-Ancestral Spirits,1,False,"Minion,Trigger,Duration",False
-Apocalypse,1,False,"Buff,Spell,AoE,Trigger,Lightning,Cold,Fire,Duration,Conditional,Storm",False
-Align Fate,1,False,"Buff,Persistent",False
-Bleeding Concoction,1,False,"Attack,AoE,Projectile,Physical",False
-Ruzhan's Trap,1,False,"Command,AoE,Projectile,Fire,Duration,Hazard",False
-Ruzhan's Fury,1,False,"Command,AoE,Projectile,Fire",False
-Ruzhan's Reckoning,1,False,"Command,AoE,Fire",False
-Kelari's Deception,1,False,"Command,AoE,Physical,Duration",False
-Kelari's Judgment,1,False,"Command,AoE,Physical,Channelling",False
-Navira's Well,1,False,"Command,Duration",False
-Navira's Fracturing,1,False,"Command,AoE,Cold",False
-Navira's Oasis,1,False,"Command,AoE,Duration",False
-Kelari's Malediction,1,False,"Minion,Persistent,Command,Duration",False
-Elemental Expression,1,False,"Spell,AoE,Projectile,Trigger,Lightning,Cold,Fire,Chaining",False
-Elemental Storm,1,False,"Spell,AoE,Trigger,Lightning,Cold,Fire,Duration,Orb",False
-Encase in Jade,1,False,"Spell,Buff,Physical,Duration",False
-Explosive Concoction,1,False,"Attack,AoE,Projectile,Fire",False
-Fulminating Concoction,1,False,"Attack,AoE,Projectile,Lightning",False
-Life Remnants,1,False,"Buff,Persistent,Remnant",False
-Meditate,1,False,"Spell,Channelling",False
-Moment of Vulnerability,1,False,"Spell,AoE,Nova",False
-Acidic Concoction,1,False,"Attack,AoE,Projectile,Physical",False
-Shattering Concoction,1,False,"Attack,AoE,Projectile,Cold",False
-"Ruzhan, the Blazing Sword",1,False,"Minion,Persistent,Command,Fire",False
-Summon Infernal Hound,1,False,"Minion,Companion,Persistent,Fire",False
-"Kelari, the Tainted Sands",1,False,"Minion,Persistent,Command,Physical",False
-"Navira, the Last Mirage",1,False,"Minion,Persistent,Command,Cold",False
-Elemental Surge,1,False,"Attack,AoE,Trigger,Lightning,Cold,Fire",False
-Unbound Avatar,1,False,"Buff,Lightning,Cold,Fire,Duration,Conditional",False
-Maul,1,False,"Attack,Shapeshift,Bear,AoE,Melee,Strike",False
-Blood Boil,1,False,"Buff,Persistent,AoE,Physical,Duration",False
-Fire Spell on Hit,1,False,"Buff,Persistent,Trigger,Fire,Meta",False
-Cast on Block,1,False,"Buff,Persistent,Trigger,Meta",False
-Demon Form,1,False,"Shapeshift,Buff",False
-Gemini Surge,1,False,"Attack,AoE,Trigger,Cold,Fire",False
-Inevitable Agony,1,False,"Spell,AoE,Duration,Curse",False
-Into the Breach,1,False,"Buff,Persistent,Remnant",False
-Manifest Weapon,1,False,"Minion,Companion,Persistent",False
-Called Shots,1,False,"Buff,Persistent,AoE,Meta",False
-Mirage Deadeye,1,False,"Buff,Persistent,Trigger,Duration,Meta",False
-Parry,1,False,"Attack,Melee,Physical,Duration,Channelling",True
-Axe Slash,1,False,"Attack,AoE,Melee,Strike",True
-Mace Strike,1,False,"Attack,AoE,Melee,Strike",True
-Sword Slash,1,False,"Attack,AoE,Melee,Strike",True
-Bow Shot,1,False,"Attack,Projectile,Barrageable",True
-Claw Stab,1,False,"Attack,AoE,Melee,Strike",True
-Crossbow Shot,1,False,"Attack,AoE,Ammunition,Projectile",True
-Dagger Stab,1,False,"Attack,AoE,Melee,Strike",True
-Flail Strike,1,False,"Attack,AoE,Melee,Strike",True
-Quarterstaff Strike,1,False,"Attack,AoE,Melee,Strike",True
-Spear Stab,1,False,"Attack,AoE,Melee,Strike",True
-Spear Throw,1,False,"Attack,AoE,Projectile,Barrageable",True
-Punch,1,False,"Attack,AoE,Melee,Strike",False
-Ritual Sacrifice,1,False,"Buff,Duration",False
-Raise Shield,1,False,"Attack,AoE,Melee,Physical,Channelling",False
-Sorcery Ward,1,False,"Spell,Buff,Persistent,Lightning,Cold,Fire",False
-Consecrate,1,False,"Spell,AoE,Duration,Nova",False
-Supporting Fire,1,False,"Minion,Persistent",False
-Temper Weapon,1,False,"Attack,Buff,AoE,Melee,Trigger,Fire,Channelling",False
-Temporal Rift,1,False,"Spell,Buff,Persistent",False
-Time Freeze,1,False,"Spell,AoE,Duration",False
-Time Snap,1,False,Spell,False
-Void Illusion,1,False,"Attack,Buff,Persistent,AoE,Trigger,Duration",False
-Shred,1,False,"Attack,Shapeshift,Werewolf,AoE,Melee,Strike,Projectile,Trigger,Cold,Payoff",False
-Rend,1,False,"Attack,Shapeshift,Wyvern,AoE,Melee,Strike,Duration",False
-Armour Piercing Rounds,1,False,"Attack,Ammunition,Projectile,Physical",False
-Entangle,1,False,"Spell,AoE,Sustained,Physical,Duration,Plant",False
-Explosive Grenade,1,False,"Attack,AoE,Projectile,Grenade,Fire,Detonator",False
-Falling Thunder,1,False,"Attack,AoE,Melee,Slam,Projectile,Lightning",False
-Fragmentation Rounds,1,False,"Attack,AoE,Ammunition,Projectile,Payoff,Merging",False
-Frozen Locus,1,False,"Attack,AoE,Melee,Cold,Duration",False
-Furious Slam,1,False,"Attack,Shapeshift,Bear,AoE,Melee,Slam",False
-Glacial Cascade,1,False,"Attack,AoE,Melee,Cold,Payoff",False
-Killing Palm,1,False,"Attack,AoE,Melee,Strike,Physical",False
-Lunar Assault,1,False,"Attack,Shapeshift,Werewolf,AoE,Melee,Strike,Cold",False
-Permafrost Bolts,1,False,"Attack,AoE,Ammunition,Projectile,Cold,Merging",False
-Volcano,1,False,"Spell,AoE,Projectile,Sustained,Fire,Duration,Channelling",False
-Flash Grenade,3,False,"Attack,AoE,Projectile,Grenade",False
-High Velocity Rounds,3,False,"Attack,Ammunition,Projectile,Physical,Duration,Payoff",False
-Incendiary Shot,3,False,"Attack,AoE,Ammunition,Projectile,Fire,Merging",False
-Rolling Magma,3,False,"Attack,Shapeshift,Wyvern,AoE,Projectile,Fire,Detonator",False
-Staggering Palm,3,False,"Attack,Buff,AoE,Melee,Strike,Projectile,Physical,Duration,Wind",False
-Tempest Bell,3,False,"Attack,AoE,Melee,Sustained,Duration,Conditional",False
-Wind Blast,3,False,"Attack,AoE,Melee,Wind",False
-Wing Blast,3,False,"Attack,Shapeshift,Wyvern,AoE,Melee,Wind",False
-Pounce,3,False,"Attack,Minion,Shapeshift,Werewolf,AoE,Melee,Slam,Trigger,Mark,Duration,Travel,Meta",False
-Fury of the Mountain,5,False,"Attack,Shapeshift,Bear,AoE,Melee,Slam,Sustained,Duration,Channelling",False
-Galvanic Shards,5,False,"Attack,Ammunition,Projectile,Lightning,Chaining,Merging",False
-Ice Shards,5,False,"Attack,AoE,Ammunition,Projectile,Sustained,Cold,Hazard",False
-Ice Strike,5,False,"Attack,AoE,Melee,Strike,Cold",False
-Rapid Shot,5,False,"Attack,Ammunition,Projectile,Fire",False
-Tempest Flurry,5,False,"Attack,AoE,Melee,Strike,Lightning",False
-Thunderstorm,5,False,"Spell,AoE,Sustained,Lightning,Duration,Storm",False
-Gas Grenade,5,False,"Attack,AoE,Projectile,Grenade,Fire,Chaos,Duration",False
-Vaulting Impact,5,False,"Attack,AoE,Melee,Slam,Physical,Duration,Travel,Payoff",False
-Arctic Howl,5,False,"Warcry,Shapeshift,Buff,Werewolf,AoE,Cold,Duration,Nova",False
-Devour,5,False,"Attack,Shapeshift,Wyvern,AoE,Melee,Slam",False
-Artillery Ballista,7,False,"Attack,Totem,AoE,Projectile,Sustained,Duration",False
-Explosive Shot,7,False,"Attack,AoE,Ammunition,Projectile,Fire,Detonator",False
-Ferocious Roar,7,False,"Warcry,Shapeshift,Bear,AoE,Nova,Meta",False
-Freezing Mark,7,False,"Mark,Buff,Cold,Duration",False
-Glacial Bolt,7,False,"Attack,AoE,Ammunition,Projectile,Cold,Duration",False
-Spell Totem,7,False,"Spell,Totem,Duration,Conditional,Meta",False
-Voltaic Grenade,7,False,"Attack,AoE,Projectile,Grenade,Lightning,Duration",False
-Siphoning Strike,7,False,"Attack,AoE,Melee,Strike,Lightning,Payoff",False
-Storm Wave,7,False,"Attack,AoE,Melee,Lightning",False
-Wave of Frost,7,False,"Attack,AoE,Melee,Cold",False
-Cross Slash,7,False,"Attack,Shapeshift,Werewolf,AoE,Melee",False
-Charged Staff,9,False,"Spell,Attack,Buff,AoE,Lightning,Duration,Conditional",False
-Hand of Chayula,9,False,"Attack,AoE,Melee,Strike,Chaos,Meta",False
-Mantra of Destruction,9,False,"Buff,Chaos,Duration,Conditional",False
-Oil Barrage,9,False,"Attack,Shapeshift,Wyvern,AoE,Projectile,Sustained,Channelling",False
-Oil Grenade,9,False,"Attack,AoE,Projectile,Grenade,Fire,Duration",False
-Siege Ballista,9,False,"Attack,Totem,AoE,Projectile,Fire,Duration,Barrageable",False
-Stormblast Bolts,9,False,"Attack,AoE,Ammunition,Projectile,Lightning,Duration",False
-Thrashing Vines,9,False,"Spell,AoE,Sustained,Physical,Duration,Plant",False
-Rampage,11,False,"Attack,Shapeshift,Bear,AoE,Melee,Slam,Sustained,Channelling,Travel",False
-Emergency Reload,11,False,"Buff,Duration",False
-Hailstorm Rounds,11,False,"Attack,AoE,Ammunition,Projectile,Sustained,Cold",False
-Mortar Cannon,11,False,"Totem,Grenade,Duration,Meta",False
-Shattering Palm,11,False,"Attack,AoE,Melee,Strike,Trigger,Cold",False
-Shockburst Rounds,11,False,"Attack,AoE,Ammunition,Projectile,Lightning,Payoff",False
-Tornado,11,False,"Spell,AoE,Physical,Duration,Wind,Storm",False
-Whirling Assault,11,False,"Attack,AoE,Melee,Strike",False
-Cluster Grenade,13,False,"Attack,AoE,Projectile,Grenade,Fire",False
-Flicker Strike,13,False,"Attack,AoE,Melee,Strike",False
-Gathering Storm,13,False,"Attack,AoE,Melee,Lightning,Duration,Channelling,Travel",False
-Plasma Blast,13,False,"Attack,AoE,Ammunition,Projectile,Lightning,Channelling",False
-Siege Cascade,13,False,"Attack,AoE,Ammunition,Projectile,Sustained",False
-Walking Calamity,13,False,"Attack,Shapeshift,Buff,Bear,AoE,Trigger,Fire,Duration,Conditional",False
-Lunar Blessing,13,False,"Warcry,Attack,Shapeshift,Buff,Werewolf,AoE,Melee,Trigger,Cold,Duration",False
-Flame Breath,13,False,"Attack,Shapeshift,Wyvern,AoE,Sustained,Fire,Duration,Channelling,Detonator",False
+Boneshatter,1,FALSE,"Attack,AoE,Melee,Strike",FALSE
+Earthquake,1,FALSE,"Attack,AoE,Melee,Slam,Duration",FALSE
+Rolling Slam,1,FALSE,"Attack,AoE,Melee,Slam",FALSE
+Armour Breaker,3,FALSE,"Attack,AoE,Melee,Strike,Physical",FALSE
+Infernal Cry,3,FALSE,"Warcry,AoE,Trigger,Fire,Duration,Nova",FALSE
+Shield Charge,3,FALSE,"Attack,AoE,Melee,Physical,Channelling,Travel",FALSE
+Shockwave Totem,3,FALSE,"Attack,Totem,AoE,Melee,Slam,Duration,Nova",FALSE
+Molten Blast,5,FALSE,"Attack,AoE,Projectile,Fire",FALSE
+Perfect Strike,5,FALSE,"Attack,AoE,Melee,Strike,Fire,Channelling",FALSE
+Resonating Shield,5,FALSE,"Attack,AoE,Melee,Sustained,Physical,Channelling",FALSE
+Earthshatter,7,FALSE,"Attack,AoE,Melee,Slam,Duration",FALSE
+Leap Slam,7,FALSE,"Attack,AoE,Melee,Slam,Travel,Payoff",FALSE
+Shield Wall,7,FALSE,"Attack,AoE,Melee,Physical,Duration",FALSE
+Volcanic Fissure,7,FALSE,"Attack,AoE,Melee,Slam,Sustained,Fire,Duration",FALSE
+Forge Hammer,9,FALSE,"Attack,AoE,Melee,Slam,Sustained,Fire,Duration",FALSE
+Fortifying Cry,9,FALSE,"Warcry,Attack,AoE,Melee,Trigger,Physical,Duration,Nova",FALSE
+Sunder,9,FALSE,"Attack,AoE,Melee,Slam,Duration,Payoff",FALSE
+Seismic Cry,11,FALSE,"Warcry,AoE,Physical,Nova",FALSE
+Stampede,11,FALSE,"Attack,AoE,Melee,Slam,Duration,Travel",FALSE
+Supercharged Slam,11,FALSE,"Attack,AoE,Melee,Slam,Channelling,Staged",FALSE
+Ancestral Cry,13,FALSE,"Warcry,Attack,Buff,AoE,Melee,Slam,Projectile,Trigger,Fire,Duration,Nova,Conditional",FALSE
+Ancestral Warrior Totem,13,FALSE,"Attack,Totem,AoE,Melee,Duration,Conditional,Meta",FALSE
+Hammer of the Gods,13,FALSE,"Attack,AoE,Melee,Slam,Duration,Conditional",FALSE
+Companion: {0},1,FALSE,"Minion,Companion,Persistent",FALSE
+Disengage,1,FALSE,"Attack,AoE,Melee,Strike,Travel",FALSE
+Escape Shot,1,FALSE,"Attack,AoE,Projectile,Trigger,Cold",FALSE
+Explosive Spear,1,FALSE,"Attack,AoE,Projectile,Fire,Duration,Detonator,Barrageable",FALSE
+Lightning Arrow,1,FALSE,"Attack,AoE,Projectile,Lightning,Chaining,Barrageable",FALSE
+Lightning Rod,1,FALSE,"Attack,AoE,Projectile,Sustained,Lightning,Duration,Barrageable",FALSE
+Poisonburst Arrow,1,FALSE,"Attack,AoE,Projectile,Chaos,Duration,Barrageable",FALSE
+Twister,1,FALSE,"Attack,AoE,Projectile,Duration,Barrageable,Wind",FALSE
+Whirling Slash,1,FALSE,"Attack,AoE,Melee,Strike,Staged,Wind",FALSE
+Cull The Weak,3,FALSE,"Attack,AoE,Melee,Strike",FALSE
+Fangs of Frost,3,FALSE,"Attack,AoE,Melee,Strike,Cold",FALSE
+Freezing Salvo,3,FALSE,"Attack,AoE,Projectile,Cold",FALSE
+Lightning Spear,3,FALSE,"Attack,AoE,Projectile,Lightning,Barrageable",FALSE
+Rake,3,FALSE,"Attack,AoE,Melee,Strike,Physical",FALSE
+Snipe,3,FALSE,"Attack,AoE,Projectile,Cold,Channelling,Payoff,Barrageable",FALSE
+Stormcaller Arrow,3,FALSE,"Attack,AoE,Projectile,Lightning,Duration,Barrageable",FALSE
+Vine Arrow,3,FALSE,"Attack,AoE,Projectile,Chaos,Duration,Barrageable,Plant",FALSE
+Barrage,5,FALSE,"Spell,Buff,Duration",FALSE
+Electrocuting Arrow,5,FALSE,"Attack,AoE,Projectile,Lightning,Duration,Barrageable",FALSE
+Ice-Tipped Arrows,5,FALSE,"Spell,Attack,Buff,AoE,Projectile,Trigger,Cold,Duration",FALSE
+Rapid Assault,5,FALSE,"Attack,AoE,Melee,Strike,Physical,Duration",FALSE
+Spearfield,5,FALSE,"Attack,AoE,Melee,Sustained,Duration,Hazard",FALSE
+Storm Lance,5,FALSE,"Attack,AoE,Projectile,Sustained,Lightning,Duration,Barrageable",FALSE
+Toxic Growth,5,FALSE,"Attack,AoE,Projectile,Chaos,Barrageable,Plant",FALSE
+Blood Hunt,7,FALSE,"Attack,AoE,Melee,Strike,Physical,Payoff",FALSE
+Gas Arrow,7,FALSE,"Attack,AoE,Projectile,Fire,Chaos,Duration,Barrageable",FALSE
+Glacial Lance,7,FALSE,"Attack,AoE,Projectile,Cold,Duration,Barrageable",FALSE
+Primal Strikes,7,FALSE,"Attack,AoE,Melee,Strike,Lightning,Payoff",FALSE
+Sniper's Mark,7,FALSE,"Mark,Duration",FALSE
+Voltaic Mark,7,FALSE,"Mark,Buff,Lightning,Duration",FALSE
+Bloodhound's Mark,9,FALSE,"Mark,Attack,AoE,Trigger,Physical,Duration,Payoff",FALSE
+Detonating Arrow,9,FALSE,"Attack,AoE,Projectile,Fire,Channelling,Detonator,Staged,Barrageable",FALSE
+Ice Shot,9,FALSE,"Attack,Projectile,Cold,Barrageable",FALSE
+Rain of Arrows,9,FALSE,"Attack,AoE,Projectile,Sustained",FALSE
+Tame Beast,9,FALSE,"Minion,Companion,Persistent,Duration",FALSE
+Thunderous Leap,9,FALSE,"Attack,AoE,Melee,Slam,Lightning,Detonator,Travel",FALSE
+Elemental Sundering,11,FALSE,"Attack,AoE,Melee,Lightning,Cold,Fire,Nova,Payoff",FALSE
+Shockchain Arrow,11,FALSE,"Attack,AoE,Projectile,Lightning,Chaining,Payoff,Barrageable",FALSE
+Tornado Shot,11,FALSE,"Attack,AoE,Projectile,Physical,Duration,Barrageable,Wind",FALSE
+Whirlwind Lance,11,FALSE,"Attack,AoE,Projectile,Duration,Barrageable,Wind",FALSE
+Magnetic Salvo,13,FALSE,"Attack,AoE,Projectile,Lightning",FALSE
+Spear of Solaris,13,FALSE,"Attack,AoE,Projectile,Sustained,Fire,Conditional",FALSE
+Spiral Volley,13,FALSE,"Attack,Projectile,Sustained",FALSE
+Toxic Domain,13,FALSE,"Buff,Attack,AoE,Physical,Chaos,Duration,Plant",FALSE
+Wind Serpent's Fury,13,FALSE,"Attack,AoE,Melee,Sustained,Conditional,Wind",FALSE
+Bone Blast,1,FALSE,"Spell,AoE,Physical,Duration",TRUE
+Cast on Freeze,1,FALSE,"Buff,Persistent,Trigger,Cold,Meta",FALSE
+Cast on Ignite,1,FALSE,"Buff,Persistent,Trigger,Fire,Meta",FALSE
+Cast on Shock,1,FALSE,"Buff,Persistent,Trigger,Lightning,Meta",FALSE
+Chaos Bolt,1,FALSE,"Spell,Projectile,Chaos",TRUE
+Conductivity,1,FALSE,"Spell,AoE,Lightning,Duration,Curse",FALSE
+Decompose,1,FALSE,"Spell,AoE,Fire,Chaos,Duration",TRUE
+[DNT] Crushing Earth,1,FALSE,"Spell,AoE,Physical,Duration",FALSE
+Dark Pact,1,FALSE,"Spell,Minion,AoE,Chaos,Nova",FALSE
+Discipline,1,FALSE,"Buff,Persistent,Aura",TRUE
+Enervating Nova,1,FALSE,"Spell,AoE,Lightning,Duration,Nova",TRUE
+Exsanguinate,1,FALSE,"Spell,Physical,Duration,Chaining",TRUE
+Feast of Flesh,1,FALSE,"Spell,Buff,AoE,Nova",FALSE
+Firebolt,1,FALSE,"Spell,AoE,Projectile,Fire",TRUE
+Flammability,1,FALSE,"Spell,AoE,Fire,Duration,Curse",FALSE
+Freezing Shards,1,FALSE,"Spell,Projectile,Cold",TRUE
+Fulmination,1,FALSE,"Buff,Persistent,Aura,Lightning",TRUE
+Galvanic Field,1,FALSE,"Buff,Spell,AoE,Sustained,Lightning,Duration,Chaining,Orb",TRUE
+Heart of Ice,1,FALSE,"Spell,Buff,Persistent,Aura,Cold",TRUE
+Hypothermia,1,FALSE,"Spell,AoE,Cold,Duration,Curse",FALSE
+Impurity,1,FALSE,"Buff,Persistent,Aura,Chaos",TRUE
+Lightning Bolt,1,FALSE,"Spell,AoE,Lightning",TRUE
+Malice,1,FALSE,"Buff,Persistent,Aura,Duration",TRUE
+Mana Drain,1,FALSE,Spell,TRUE
+Mirror of Refraction,1,FALSE,"Buff,Persistent,Duration",TRUE
+Power Siphon,1,FALSE,"Spell,Physical",TRUE
+Purity of Fire,1,FALSE,"Buff,Persistent,Aura,Fire",TRUE
+Purity of Ice,1,FALSE,"Buff,Persistent,Aura,Cold",TRUE
+Purity of Lightning,1,FALSE,"Buff,Persistent,Aura,Lightning",TRUE
+Reap,1,FALSE,"Spell,AoE,Physical,Duration",TRUE
+Sigil of Power,1,FALSE,"Spell,AoE,Duration,Staged",TRUE
+Skeletal Sniper,1,FALSE,"Minion,Persistent,Physical,Fire,Chaos",FALSE
+Skeletal Warrior,1,FALSE,"Minion,Persistent,Physical",TRUE
+Solar Orb,1,FALSE,"Spell,AoE,Sustained,Fire,Duration,Orb",TRUE
+Soulrend,1,FALSE,"Spell,Projectile,Chaos,Duration",FALSE
+Spellslinger,1,FALSE,"Buff,Persistent,Trigger,Invocation,Meta",FALSE
+Unleash,1,FALSE,"Spell,Buff,Duration",TRUE
+Volatile Dead,1,FALSE,"Spell,AoE,Fire",TRUE
+Wither,1,FALSE,"Spell,AoE,Chaos,Duration,Channelling",FALSE
+Contagion,1,FALSE,"Spell,AoE,Chaos,Duration",FALSE
+Flame Wall,1,FALSE,"Spell,AoE,Fire,Duration",FALSE
+Frost Bomb,1,FALSE,"Spell,AoE,Cold,Duration,Orb,Remnant",FALSE
+Ice Nova,1,FALSE,"Spell,AoE,Cold,Duration,Nova",FALSE
+Spark,1,FALSE,"Spell,Projectile,Lightning,Duration",FALSE
+Unearth,1,FALSE,"Spell,Minion,AoE,Physical,Duration",FALSE
+Bone Cage,3,FALSE,"Spell,AoE,Physical,Duration,Nova",FALSE
+Enfeeble,3,FALSE,"Spell,AoE,Duration,Curse",FALSE
+Essence Drain,3,FALSE,"Spell,Projectile,Chaos,Duration",FALSE
+Fireball,3,FALSE,"Spell,AoE,Projectile,Fire",FALSE
+Frost Darts,3,FALSE,"Spell,AoE,Projectile,Cold,Payoff",FALSE
+Living Bomb,3,FALSE,"Spell,AoE,Fire,Duration,Remnant",FALSE
+Orb of Storms,3,FALSE,"Spell,AoE,Sustained,Lightning,Duration,Chaining,Orb,Remnant",FALSE
+Skeletal Arsonist,3,FALSE,"Minion,Persistent,Fire,Detonator",FALSE
+Arc,5,FALSE,"Spell,Projectile,Lightning,Chaining",FALSE
+Bonestorm,5,FALSE,"Spell,AoE,Projectile,Sustained,Physical,Channelling",FALSE
+Ember Fusillade,5,FALSE,"Spell,AoE,Projectile,Fire,Duration",FALSE
+Frostbolt,5,FALSE,"Spell,AoE,Projectile,Cold",FALSE
+Pain Offering,5,FALSE,"Minion,Buff,AoE,Duration,Barrageable",FALSE
+Raise Zombie,5,FALSE,"Minion,Physical,Duration",FALSE
+Skeletal Frost Mage,5,FALSE,"Minion,Persistent,Cold",FALSE
+Snap,5,FALSE,"Spell,AoE,Lightning,Cold,Fire,Payoff,Remnant",FALSE
+Bind Spectre,7,FALSE,"Minion,Persistent",FALSE
+Detonate Dead,7,FALSE,"Spell,AoE,Physical,Fire,Detonator",FALSE
+Elemental Weakness,7,FALSE,"Spell,AoE,Lightning,Cold,Fire,Duration,Curse",FALSE
+Mana Tempest,7,FALSE,"Spell,Buff,Lightning,Storm",FALSE
+Profane Ritual,7,FALSE,"Spell,AoE,Chaos,Duration",FALSE
+Temporal Chains,7,FALSE,"Spell,AoE,Duration,Curse",FALSE
+Vulnerability,7,FALSE,"Spell,AoE,Physical,Duration,Curse",FALSE
+Dark Effigy,9,FALSE,"Spell,Totem,AoE,Projectile,Chaos,Duration",FALSE
+Despair,9,FALSE,"Spell,AoE,Chaos,Duration,Curse",FALSE
+Frost Wall,9,FALSE,"Spell,AoE,Cold,Duration",FALSE
+Incinerate,9,FALSE,"Spell,AoE,Sustained,Fire,Duration,Channelling",FALSE
+Lightning Warp,9,FALSE,"Spell,AoE,Lightning,Duration,Remnant",FALSE
+Skeletal Reaver,9,FALSE,"Minion,Persistent,Physical",FALSE
+Ball Lightning,11,FALSE,"Spell,AoE,Projectile,Sustained,Lightning,Duration,Chaining",FALSE
+Bone Offering,11,FALSE,"Minion,Buff,AoE,Physical,Duration",FALSE
+Comet,11,FALSE,"Spell,AoE,Cold",FALSE
+Firestorm,11,FALSE,"Spell,AoE,Sustained,Fire,Duration,Storm",FALSE
+Hexblast,11,FALSE,"Spell,AoE,Chaos,Payoff",FALSE
+Skeletal Storm Mage,11,FALSE,"Minion,Persistent,Lightning",FALSE
+Eye of Winter,13,FALSE,"Spell,Projectile,Cold",FALSE
+Flameblast,13,FALSE,"Spell,AoE,Fire,Channelling,Nova,Staged",FALSE
+Lightning Conduit,13,FALSE,"Spell,AoE,Lightning",FALSE
+Skeletal Brute,13,FALSE,"Minion,Warcry,Persistent,Physical,Payoff",FALSE
+Skeletal Cleric,13,FALSE,"Minion,Persistent",FALSE
+Soul Offering,13,FALSE,"Minion,Buff,Duration",FALSE
+Ancestral Spirits,1,FALSE,"Minion,Trigger,Duration",FALSE
+Apocalypse,1,FALSE,"Buff,Spell,AoE,Trigger,Lightning,Cold,Fire,Duration,Conditional,Storm",FALSE
+Align Fate,1,FALSE,"Buff,Persistent",FALSE
+Bleeding Concoction,1,FALSE,"Attack,AoE,Projectile,Physical",FALSE
+Ruzhan's Trap,1,FALSE,"Command,AoE,Projectile,Fire,Duration,Hazard",TRUE
+Ruzhan's Fury,1,FALSE,"Command,AoE,Projectile,Fire",TRUE
+Ruzhan's Reckoning,1,FALSE,"Command,AoE,Fire",TRUE
+Kelari's Deception,1,FALSE,"Command,AoE,Physical,Duration",TRUE
+Kelari's Judgment,1,FALSE,"Command,AoE,Physical,Channelling",TRUE
+Navira's Well,1,FALSE,"Command,Duration",TRUE
+Navira's Fracturing,1,FALSE,"Command,AoE,Cold",TRUE
+Navira's Oasis,1,FALSE,"Command,AoE,Duration",TRUE
+Kelari's Malediction,1,FALSE,"Minion,Persistent,Command,Duration",TRUE
+Elemental Expression,1,FALSE,"Spell,AoE,Projectile,Trigger,Lightning,Cold,Fire,Chaining",FALSE
+Elemental Storm,1,FALSE,"Spell,AoE,Trigger,Lightning,Cold,Fire,Duration,Orb",FALSE
+Encase in Jade,1,FALSE,"Spell,Buff,Physical,Duration",FALSE
+Explosive Concoction,1,FALSE,"Attack,AoE,Projectile,Fire",FALSE
+Fulminating Concoction,1,FALSE,"Attack,AoE,Projectile,Lightning",FALSE
+Life Remnants,1,FALSE,"Buff,Persistent,Remnant",FALSE
+Meditate,1,FALSE,"Spell,Channelling",FALSE
+Moment of Vulnerability,1,FALSE,"Spell,AoE,Nova",FALSE
+Acidic Concoction,1,FALSE,"Attack,AoE,Projectile,Physical",FALSE
+Shattering Concoction,1,FALSE,"Attack,AoE,Projectile,Cold",FALSE
+"Ruzhan, the Blazing Sword",1,FALSE,"Minion,Persistent,Command,Fire",TRUE
+Summon Infernal Hound,1,FALSE,"Minion,Companion,Persistent,Fire",FALSE
+"Kelari, the Tainted Sands",1,FALSE,"Minion,Persistent,Command,Physical",TRUE
+"Navira, the Last Mirage",1,FALSE,"Minion,Persistent,Command,Cold",TRUE
+Elemental Surge,1,FALSE,"Attack,AoE,Trigger,Lightning,Cold,Fire",FALSE
+Unbound Avatar,1,FALSE,"Buff,Lightning,Cold,Fire,Duration,Conditional",FALSE
+Maul,1,FALSE,"Attack,Shapeshift,Bear,AoE,Melee,Strike",TRUE
+Blood Boil,1,FALSE,"Buff,Persistent,AoE,Physical,Duration",FALSE
+Fire Spell on Hit,1,FALSE,"Buff,Persistent,Trigger,Fire,Meta",FALSE
+Cast on Block,1,FALSE,"Buff,Persistent,Trigger,Meta",FALSE
+Demon Form,1,FALSE,"Shapeshift,Buff",FALSE
+Gemini Surge,1,FALSE,"Attack,AoE,Trigger,Cold,Fire",FALSE
+Inevitable Agony,1,FALSE,"Spell,AoE,Duration,Curse",FALSE
+Into the Breach,1,FALSE,"Buff,Persistent,Remnant",FALSE
+Manifest Weapon,1,FALSE,"Minion,Companion,Persistent",FALSE
+Called Shots,1,FALSE,"Buff,Persistent,AoE,Meta",FALSE
+Mirage Deadeye,1,FALSE,"Buff,Persistent,Trigger,Duration,Meta",FALSE
+Parry,1,FALSE,"Attack,Melee,Physical,Duration,Channelling",TRUE
+Axe Slash,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Mace Strike,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Sword Slash,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Bow Shot,1,FALSE,"Attack,Projectile,Barrageable",TRUE
+Claw Stab,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Crossbow Shot,1,FALSE,"Attack,AoE,Ammunition,Projectile",TRUE
+Dagger Stab,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Flail Strike,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Quarterstaff Strike,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Spear Stab,1,FALSE,"Attack,AoE,Melee,Strike",TRUE
+Spear Throw,1,FALSE,"Attack,AoE,Projectile,Barrageable",TRUE
+Punch,1,FALSE,"Attack,AoE,Melee,Strike",FALSE
+Ritual Sacrifice,1,FALSE,"Buff,Duration",FALSE
+Raise Shield,1,FALSE,"Attack,AoE,Melee,Physical,Channelling",FALSE
+Sorcery Ward,1,FALSE,"Spell,Buff,Persistent,Lightning,Cold,Fire",FALSE
+Consecrate,1,FALSE,"Spell,AoE,Duration,Nova",FALSE
+Supporting Fire,1,FALSE,"Minion,Persistent",FALSE
+Temper Weapon,1,FALSE,"Attack,Buff,AoE,Melee,Trigger,Fire,Channelling",FALSE
+Temporal Rift,1,FALSE,"Spell,Buff,Persistent",FALSE
+Time Freeze,1,FALSE,"Spell,AoE,Duration",FALSE
+Time Snap,1,FALSE,Spell,FALSE
+Void Illusion,1,FALSE,"Attack,Buff,Persistent,AoE,Trigger,Duration",FALSE
+Shred,1,FALSE,"Attack,Shapeshift,Werewolf,AoE,Melee,Strike,Projectile,Trigger,Cold,Payoff",TRUE
+Rend,1,FALSE,"Attack,Shapeshift,Wyvern,AoE,Melee,Strike,Duration",TRUE
+Armour Piercing Rounds,1,FALSE,"Attack,Ammunition,Projectile,Physical",FALSE
+Entangle,1,FALSE,"Spell,AoE,Sustained,Physical,Duration,Plant",FALSE
+Explosive Grenade,1,FALSE,"Attack,AoE,Projectile,Grenade,Fire,Detonator",FALSE
+Falling Thunder,1,FALSE,"Attack,AoE,Melee,Slam,Projectile,Lightning",FALSE
+Fragmentation Rounds,1,FALSE,"Attack,AoE,Ammunition,Projectile,Payoff,Merging",FALSE
+Frozen Locus,1,FALSE,"Attack,AoE,Melee,Cold,Duration",FALSE
+Furious Slam,1,FALSE,"Attack,Shapeshift,Bear,AoE,Melee,Slam",FALSE
+Glacial Cascade,1,FALSE,"Attack,AoE,Melee,Cold,Payoff",FALSE
+Killing Palm,1,FALSE,"Attack,AoE,Melee,Strike,Physical",FALSE
+Lunar Assault,1,FALSE,"Attack,Shapeshift,Werewolf,AoE,Melee,Strike,Cold",FALSE
+Permafrost Bolts,1,FALSE,"Attack,AoE,Ammunition,Projectile,Cold,Merging",FALSE
+Volcano,1,FALSE,"Spell,AoE,Projectile,Sustained,Fire,Duration,Channelling",FALSE
+Flash Grenade,3,FALSE,"Attack,AoE,Projectile,Grenade",FALSE
+High Velocity Rounds,3,FALSE,"Attack,Ammunition,Projectile,Physical,Duration,Payoff",FALSE
+Incendiary Shot,3,FALSE,"Attack,AoE,Ammunition,Projectile,Fire,Merging",FALSE
+Rolling Magma,3,FALSE,"Attack,Shapeshift,Wyvern,AoE,Projectile,Fire,Detonator",FALSE
+Staggering Palm,3,FALSE,"Attack,Buff,AoE,Melee,Strike,Projectile,Physical,Duration,Wind",FALSE
+Tempest Bell,3,FALSE,"Attack,AoE,Melee,Sustained,Duration,Conditional",FALSE
+Wind Blast,3,FALSE,"Attack,AoE,Melee,Wind",FALSE
+Wing Blast,3,FALSE,"Attack,Shapeshift,Wyvern,AoE,Melee,Wind",FALSE
+Pounce,3,FALSE,"Attack,Minion,Shapeshift,Werewolf,AoE,Melee,Slam,Trigger,Mark,Duration,Travel,Meta",FALSE
+Fury of the Mountain,5,FALSE,"Attack,Shapeshift,Bear,AoE,Melee,Slam,Sustained,Duration,Channelling",FALSE
+Galvanic Shards,5,FALSE,"Attack,Ammunition,Projectile,Lightning,Chaining,Merging",FALSE
+Ice Shards,5,FALSE,"Attack,AoE,Ammunition,Projectile,Sustained,Cold,Hazard",FALSE
+Ice Strike,5,FALSE,"Attack,AoE,Melee,Strike,Cold",FALSE
+Rapid Shot,5,FALSE,"Attack,Ammunition,Projectile,Fire",FALSE
+Tempest Flurry,5,FALSE,"Attack,AoE,Melee,Strike,Lightning",FALSE
+Thunderstorm,5,FALSE,"Spell,AoE,Sustained,Lightning,Duration,Storm",FALSE
+Gas Grenade,5,FALSE,"Attack,AoE,Projectile,Grenade,Fire,Chaos,Duration",FALSE
+Vaulting Impact,5,FALSE,"Attack,AoE,Melee,Slam,Physical,Duration,Travel,Payoff",FALSE
+Arctic Howl,5,FALSE,"Warcry,Shapeshift,Buff,Werewolf,AoE,Cold,Duration,Nova",FALSE
+Devour,5,FALSE,"Attack,Shapeshift,Wyvern,AoE,Melee,Slam",FALSE
+Artillery Ballista,7,FALSE,"Attack,Totem,AoE,Projectile,Sustained,Duration",FALSE
+Explosive Shot,7,FALSE,"Attack,AoE,Ammunition,Projectile,Fire,Detonator",FALSE
+Ferocious Roar,7,FALSE,"Warcry,Shapeshift,Bear,AoE,Nova,Meta",FALSE
+Freezing Mark,7,FALSE,"Mark,Buff,Cold,Duration",FALSE
+Glacial Bolt,7,FALSE,"Attack,AoE,Ammunition,Projectile,Cold,Duration",FALSE
+Spell Totem,7,FALSE,"Spell,Totem,Duration,Conditional,Meta",FALSE
+Voltaic Grenade,7,FALSE,"Attack,AoE,Projectile,Grenade,Lightning,Duration",FALSE
+Siphoning Strike,7,FALSE,"Attack,AoE,Melee,Strike,Lightning,Payoff",FALSE
+Storm Wave,7,FALSE,"Attack,AoE,Melee,Lightning",FALSE
+Wave of Frost,7,FALSE,"Attack,AoE,Melee,Cold",FALSE
+Cross Slash,7,FALSE,"Attack,Shapeshift,Werewolf,AoE,Melee",FALSE
+Charged Staff,9,FALSE,"Spell,Attack,Buff,AoE,Lightning,Duration,Conditional",FALSE
+Hand of Chayula,9,FALSE,"Attack,AoE,Melee,Strike,Chaos,Meta",FALSE
+Mantra of Destruction,9,FALSE,"Buff,Chaos,Duration,Conditional",FALSE
+Oil Barrage,9,FALSE,"Attack,Shapeshift,Wyvern,AoE,Projectile,Sustained,Channelling",FALSE
+Oil Grenade,9,FALSE,"Attack,AoE,Projectile,Grenade,Fire,Duration",FALSE
+Siege Ballista,9,FALSE,"Attack,Totem,AoE,Projectile,Fire,Duration,Barrageable",FALSE
+Stormblast Bolts,9,FALSE,"Attack,AoE,Ammunition,Projectile,Lightning,Duration",FALSE
+Thrashing Vines,9,FALSE,"Spell,AoE,Sustained,Physical,Duration,Plant",FALSE
+Rampage,11,FALSE,"Attack,Shapeshift,Bear,AoE,Melee,Slam,Sustained,Channelling,Travel",FALSE
+Emergency Reload,11,FALSE,"Buff,Duration",FALSE
+Hailstorm Rounds,11,FALSE,"Attack,AoE,Ammunition,Projectile,Sustained,Cold",FALSE
+Mortar Cannon,11,FALSE,"Totem,Grenade,Duration,Meta",FALSE
+Shattering Palm,11,FALSE,"Attack,AoE,Melee,Strike,Trigger,Cold",FALSE
+Shockburst Rounds,11,FALSE,"Attack,AoE,Ammunition,Projectile,Lightning,Payoff",FALSE
+Tornado,11,FALSE,"Spell,AoE,Physical,Duration,Wind,Storm",FALSE
+Whirling Assault,11,FALSE,"Attack,AoE,Melee,Strike",FALSE
+Cluster Grenade,13,FALSE,"Attack,AoE,Projectile,Grenade,Fire",FALSE
+Flicker Strike,13,FALSE,"Attack,AoE,Melee,Strike",FALSE
+Gathering Storm,13,FALSE,"Attack,AoE,Melee,Lightning,Duration,Channelling,Travel",FALSE
+Plasma Blast,13,FALSE,"Attack,AoE,Ammunition,Projectile,Lightning,Channelling",FALSE
+Siege Cascade,13,FALSE,"Attack,AoE,Ammunition,Projectile,Sustained",FALSE
+Walking Calamity,13,FALSE,"Attack,Shapeshift,Buff,Bear,AoE,Trigger,Fire,Duration,Conditional",FALSE
+Lunar Blessing,13,FALSE,"Warcry,Attack,Shapeshift,Buff,Werewolf,AoE,Melee,Trigger,Cold,Duration",FALSE
+Flame Breath,13,FALSE,"Attack,Shapeshift,Wyvern,AoE,Sustained,Fire,Duration,Channelling,Detonator",FALSE
+Hollow Form,1,FALSE,,TRUE
+Hollow Focus,1,FALSE,,TRUE
+Refutation,1,FALSE,,TRUE
+Punch,1,FALSE,,TRUE
+Punch,1,FALSE,,TRUE

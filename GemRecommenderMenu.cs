@@ -55,6 +55,12 @@ public class GemRecommenderMenu(
     private bool    _duplicateSuccess;
     private string  _gemPickerSearch = ""; // shared; only one combo open at a time
 
+    // ── Build editor filter ───────────────────────────────────────────────────
+    private string _editorFilter       = "";
+    private bool   _editorShowSkills   = true;
+    private bool   _editorShowSupports = true;
+    private bool   _editorShowSpirits  = true;
+
     // ── Entry point ───────────────────────────────────────────────────────────
 
     public void DrawConfiguration()
@@ -200,15 +206,31 @@ public class GemRecommenderMenu(
         ImGui.Separator();
         ImGui.Spacing();
 
+        // ── Filter bar ────────────────────────────────────────────────────────
+        ImGui.SetNextItemWidth(160f);
+        ImGui.InputText("##editfilter", ref _editorFilter, 128);
+        ImGui.SameLine(); ImGui.TextDisabled("Filter");
+        ImGui.SameLine(0, 16f);
+        ImGui.Checkbox("Skills##fskill",    ref _editorShowSkills);
+        ImGui.SameLine();
+        ImGui.Checkbox("Supports##fsup",    ref _editorShowSupports);
+        ImGui.SameLine();
+        ImGui.Checkbox("Spirits##fspirit",  ref _editorShowSpirits);
+
+        ImGui.Spacing();
+
         // ── Gem list (auto-saves when anything changes) ───────────────────────
         var gems = _editorGems!;
         int toMoveUp = -1, toMoveDown = -1, toDelete = -1;
         var anyChanged = false;
+        var firstVisible = true;
 
         for (var i = 0; i < gems.Count; i++)
         {
+            if (!EditorGemMatchesFilter(gems[i])) continue;
+            if (!firstVisible) ImGui.Separator();
+            firstVisible = false;
             anyChanged |= DrawGemEntry(i, gems.Count, ref toMoveUp, ref toMoveDown, ref toDelete);
-            if (i < gems.Count - 1) ImGui.Separator();
         }
 
         // Apply list mutations after the loop
@@ -233,6 +255,26 @@ public class GemRecommenderMenu(
         }
 
         ImGui.Unindent(10f);
+    }
+
+    private bool EditorGemMatchesFilter(GemEntry gem)
+    {
+        var typeOk = gem.Type.ToLowerInvariant() switch
+        {
+            "skill"   => _editorShowSkills,
+            "support" => _editorShowSupports,
+            "spirit"  => _editorShowSpirits,
+            _         => true
+        };
+        if (!typeOk) return false;
+        if (string.IsNullOrEmpty(_editorFilter)) return true;
+        if (gem.Id.Contains(_editorFilter, StringComparison.OrdinalIgnoreCase)) return true;
+        if (gem.DisplayName?.Contains(_editorFilter, StringComparison.OrdinalIgnoreCase) == true) return true;
+        // Support gems: also match when their target skill name contains the search text
+        if (gem.Type.Equals("support", StringComparison.OrdinalIgnoreCase)
+            && gem.TargetSkill?.Contains(_editorFilter, StringComparison.OrdinalIgnoreCase) == true)
+            return true;
+        return false;
     }
 
     private void LoadEditorState(string buildName)

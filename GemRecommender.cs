@@ -34,6 +34,8 @@ public class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
 
     private List<RecommendationSlot> _recommendations = [];
     private int _recommendationIndex = 0;
+    private PlayerState _cachedPlayer = new();
+    private bool _hasCachedState = false;
 
     private static readonly Regex UncutGemRegex = new(
         @"^Uncut (Skill|Support|Spirit) Gem \(Level (\d+)\)$",
@@ -123,17 +125,37 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (!Settings.Enable) return;
         if (GameController == null) return;
 
-        // Detect build selection change from the settings panel dropdown
+        // Hide the overlay whenever any left panel is open that isn't the Skills window
+        var ui = GameController.IngameState?.IngameUi;
+        if (
+            (ui?.OpenLeftPanel?.IsVisible == true && ui?.SkillPanel?.IsVisible != true) 
+            || ui?.TreePanel?.IsVisible == true
+            || ui?.WorldMap?.IsVisible == true
+            || ui?.PurchaseWindowHideout?.IsVisible == true
+            || ui?.RitualWindow?.IsVisible == true
+        ) return;
+
+                // Detect build selection change from the settings panel dropdown
         if (_lastSelectedBuild != Settings.SelectedBuild.Value)
         {
             _lastSelectedBuild = Settings.SelectedBuild.Value;
             LoadSelectedBuild();
         }
 
-        var player = BuildPlayerState();
-        _recommendations = BuildRecommendations(player);
-        _recommendationIndex = Math.Clamp(
-            _recommendationIndex, 0, Math.Max(0, _recommendations.Count - 1));
+        // Only recalculate when the inventory or Skill Panel is open.
+        var inventoryVisible  = ui?.InventoryPanel[ExileCore2.Shared.Enums.InventoryIndex.PlayerInventory]?.IsVisible == true;
+        var skillPanelVisible = ui?.SkillPanel?.IsVisible == true;
+
+        if (inventoryVisible || skillPanelVisible || !_hasCachedState)
+        {
+            _cachedPlayer    = BuildPlayerState();
+            _recommendations = BuildRecommendations(_cachedPlayer);
+            _hasCachedState  = true;
+            _recommendationIndex = Math.Clamp(
+                _recommendationIndex, 0, Math.Max(0, _recommendations.Count - 1));
+        }
+
+        var player = _cachedPlayer;
 
         var bg  = Settings.BackgroundColor.Value;
         var bgV = new Vector4(bg.R / 255f, bg.G / 255f, bg.B / 255f, bg.A / 255f);
@@ -1250,6 +1272,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             if (beforerows?.ChildCount == 0) return null;
             var rows = GameController?.IngameState?.IngameUi?.SkillPanel?.Rows;
             if (rows == null) return null;
+
 
             foreach (var row in rows)
             {
