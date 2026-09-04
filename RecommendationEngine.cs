@@ -41,7 +41,7 @@ public static class RecommendationEngine
 
         if (eligible.Count == 0)
             return GemRecommendation.None(
-                $"No valid {uncutType} gem matches your build — " +
+                $"No valid {uncutType} gem matches your build - " +
                 $"either all are obtained or the uncut level ({uncutLevel}) is too low.");
 
         var best      = SortByBuildOrder(eligible, build.Gems).First();
@@ -51,13 +51,13 @@ public static class RecommendationEngine
         {
             "support" => $"Highest-priority missing support. " +
                          $"Attaches to '{best.TargetSkill}'. " +
-                         $"Requires level {best.RequiredGemLevel} — you have {uncutLevel}.",
+                         $"Requires level {best.RequiredGemLevel} - you have {uncutLevel}.",
 
             "spirit"  => $"Highest-priority missing spirit gem. " +
-                         $"Requires level {best.RequiredGemLevel} — you have {uncutLevel}.",
+                         $"Requires level {best.RequiredGemLevel} - you have {uncutLevel}.",
 
             _         => $"Highest-priority missing skill. " +
-                         $"Requires level {best.RequiredGemLevel} — you have {uncutLevel}."
+                         $"Requires level {best.RequiredGemLevel} - you have {uncutLevel}."
         };
 
         return new GemRecommendation(typeLabel, best.Id, reason);

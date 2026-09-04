@@ -15,8 +15,14 @@ public class GemRecommenderMenu(
     Func<string[], string?>                         importDotBuildFiles,
     Func<BuildDefinition, string?>                  saveBuildDefinition,
     Func<string, string?>                           renameBuild,
-    Func<string?>                                   duplicateBuild)
+    Func<string?>                                   duplicateBuild,
+    Func<int>                                       getCharacterLevel,
+    Func<GemLevelResolver>                          getLevelResolver)
 {
+    // ── Progression timeline ──────────────────────────────────────────────────
+    private readonly ProgressionTimelineView _timeline =
+        new(settings, getBuild, getDatabase, getCharacterLevel, getLevelResolver);
+
     // ── Colours ───────────────────────────────────────────────────────────────
     private static readonly Vector4 ColGold    = new(1.00f, 0.75f, 0.20f, 1f);
     private static readonly Vector4 ColSkill   = new(0.35f, 0.65f, 1.00f, 1f);
@@ -61,6 +67,20 @@ public class GemRecommenderMenu(
     private bool   _editorShowSupports = true;
     private bool   _editorShowSpirits  = true;
 
+    // Tier ranges, one per gem type. Each type's Tier column is a different scale — a
+    // support's tier 5 and a skill's tier 5 are unrelated numbers — so a single shared
+    // range would be meaningless. Bounds are derived from the loaded CSVs.
+    private int _skillTierMin,   _skillTierMax;
+    private int _supportTierMin, _supportTierMax;
+    private int _spiritTierMin,  _spiritTierMax;
+
+    private (int Min, int Max) _skillBounds   = (1, 20);
+    private (int Min, int Max) _supportBounds = (1, 5);
+    private (int Min, int Max) _spiritBounds  = (1, 20);
+
+    private bool _tierBoundsInit;
+    private int  _tierBoundsDbCount = -1;
+
     // ── Entry point ───────────────────────────────────────────────────────────
 
     public void DrawConfiguration()
@@ -71,6 +91,9 @@ public class GemRecommenderMenu(
         ImGui.Spacing();
 
         DrawBuildEditor();
+        ImGui.Spacing();
+
+        _timeline.Draw();
         ImGui.Spacing();
 
         DrawDatabaseBrowser(database);
@@ -103,11 +126,42 @@ public class GemRecommenderMenu(
         if (_scannedBuildFiles.Count > 0)
         {
             ImGui.Spacing();
+
+            var infer = settings.ImportInferLevelFromName.Value;
+            if (ImGui.Checkbox("Read the level band from the file name##inferlvl", ref infer))
+                settings.ImportInferLevelFromName.Value = infer;
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip(
+                    "Each file covers one level band, and only its name says which:\n" +
+                    "  \"lvl 33-51 - ...\"   ->  Lv 33\n" +
+                    "  \"ACT 3 - ...\"       ->  support tier 3 (Lv " +
+                        getLevelResolver().SupportTierLevel(3) + ")\n" +
+                    "  \"INTERLUDES - ...\"  ->  support tier 5 (Lv " +
+                        getLevelResolver().SupportTierLevel(5) + ")\n" +
+                    "  \"END GAME - ...\"    ->  Lv 90\n\n" +
+                    "Gems taken from a file start no earlier than its band, so a gem that only\n" +
+                    "appears in a late file is not recommended from level 1. A file whose name\n" +
+                    "states no band is unaffected.\n\n" +
+                    "\"END\" only counts before the \" - \", so a build TITLED \"... End Game\"\n" +
+                    "is not mistaken for an endgame-only file.");
+
+            ImGui.Spacing();
             for (var i = 0; i < _scannedBuildFiles.Count; i++)
             {
                 var sel = _selectedBuildMask[i];
                 if (ImGui.Checkbox(_scannedBuildFiles[i].Name + "##scan" + i, ref sel))
                     _selectedBuildMask[i] = sel;
+
+                if (!infer) continue;
+                var hint = BuildFileNames.LevelHint(_scannedBuildFiles[i].Name, getLevelResolver());
+                if (hint == null) continue;
+
+                ImGui.SameLine();
+                ImGui.TextColored(ColGold, $"[Lv {hint.Value.Level}+]");
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip(
+                        $"Gems from this file start at character level {hint.Value.Level}\n" +
+                        $"({hint.Value.Detail}).");
             }
 
             ImGui.Spacing();
@@ -207,6 +261,8 @@ public class GemRecommenderMenu(
         ImGui.Spacing();
 
         // ── Filter bar ────────────────────────────────────────────────────────
+        EnsureTierBounds();
+
         ImGui.SetNextItemWidth(160f);
         ImGui.InputText("##editfilter", ref _editorFilter, 128);
         ImGui.SameLine(); ImGui.TextDisabled("Filter");
@@ -217,26 +273,68 @@ public class GemRecommenderMenu(
         ImGui.SameLine();
         ImGui.Checkbox("Spirits##fspirit",  ref _editorShowSpirits);
 
+        // Second row: one tier range per type, greyed out when that type is hidden.
+        ImGui.TextDisabled("Tier");
+        ImGui.SameLine(0f, 8f);
+        DrawTierRange("Skill",   "sk", ref _skillTierMin,   ref _skillTierMax,
+                      _skillBounds,   _editorShowSkills,   ColSkill);
+        ImGui.SameLine(0f, 12f);
+        DrawTierRange("Support", "su", ref _supportTierMin, ref _supportTierMax,
+                      _supportBounds, _editorShowSupports, ColSupport);
+        ImGui.SameLine(0f, 12f);
+        DrawTierRange("Spirit",  "sp", ref _spiritTierMin,  ref _spiritTierMax,
+                      _spiritBounds,  _editorShowSpirits,  ColSpirit);
+
+        ImGui.SameLine(0f, 12f);
+        if (ImGui.SmallButton("Reset##tierreset")) ResetTierFilter();
+
+        ImGui.SameLine(0f, 12f);
+        var allGems    = _editorGems ?? [];
+        var shownCount = allGems.Count(EditorGemMatchesFilter);
+        ImGui.TextDisabled(shownCount == allGems.Count
+            ? $"{allGems.Count} gems"
+            : $"{shownCount} of {allGems.Count} shown");
+
         ImGui.Spacing();
 
         // ── Gem list (auto-saves when anything changes) ───────────────────────
         var gems = _editorGems!;
+
+        // Reordering has to work on VISIBLE neighbours. With a filter active the adjacent
+        // entry in the full list is usually hidden, so moving by index±1 shuffles a gem
+        // past something you cannot see and the visible order appears not to change —
+        // which defeats the point of filtering in order to reorder.
+        var visible = new List<int>();
+        for (var i = 0; i < gems.Count; i++)
+            if (EditorGemMatchesFilter(gems[i])) visible.Add(i);
+
         int toMoveUp = -1, toMoveDown = -1, toDelete = -1;
         var anyChanged = false;
-        var firstVisible = true;
 
-        for (var i = 0; i < gems.Count; i++)
+        for (var v = 0; v < visible.Count; v++)
         {
-            if (!EditorGemMatchesFilter(gems[i])) continue;
-            if (!firstVisible) ImGui.Separator();
-            firstVisible = false;
-            anyChanged |= DrawGemEntry(i, gems.Count, ref toMoveUp, ref toMoveDown, ref toDelete);
+            if (v > 0) ImGui.Separator();
+            anyChanged |= DrawGemEntry(visible[v], v > 0, v < visible.Count - 1,
+                                       ref toMoveUp, ref toMoveDown, ref toDelete);
         }
 
-        // Apply list mutations after the loop
-        if (toDelete >= 0)                                   { gems.RemoveAt(toDelete); anyChanged = true; }
-        if (toMoveUp > 0)                                    { (gems[toMoveUp], gems[toMoveUp - 1])         = (gems[toMoveUp - 1],     gems[toMoveUp]);     anyChanged = true; }
-        if (toMoveDown >= 0 && toMoveDown < gems.Count - 1) { (gems[toMoveDown], gems[toMoveDown + 1])     = (gems[toMoveDown + 1],   gems[toMoveDown]);   anyChanged = true; }
+        // At most one structural mutation per frame — any index captured above is stale
+        // the moment the list is reordered or an entry is removed.
+        if (toDelete >= 0)
+        {
+            gems.RemoveAt(toDelete);
+            anyChanged = true;
+        }
+        else if (toMoveUp >= 0)
+        {
+            var v = visible.IndexOf(toMoveUp);
+            if (v > 0) { MoveGem(gems, toMoveUp, visible[v - 1]); anyChanged = true; }
+        }
+        else if (toMoveDown >= 0)
+        {
+            var v = visible.IndexOf(toMoveDown);
+            if (v >= 0 && v < visible.Count - 1) { MoveGem(gems, toMoveDown, visible[v + 1]); anyChanged = true; }
+        }
 
         ImGui.Spacing();
         if (ImGui.Button("+ Add Gem##addgem")) { gems.Add(new GemEntry { Id = "", Type = "skill" }); anyChanged = true; }
@@ -257,6 +355,90 @@ public class GemRecommenderMenu(
         ImGui.Unindent(10f);
     }
 
+    // ── Tier range filter ─────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Derives each type's tier bounds from the loaded CSVs, so the sliders span exactly
+    /// the tiers that exist (skill 1-13, support 1-5, spirit 4-14) rather than a guessed
+    /// range. Recomputes when the database is reloaded.
+    /// </summary>
+    private void EnsureTierBounds()
+    {
+        var db = getDatabase();
+        if (_tierBoundsInit && _tierBoundsDbCount == db.Count) return;
+        _tierBoundsDbCount = db.Count;
+
+        (int Min, int Max) BoundsFor(string type, (int, int) fallback)
+        {
+            var tiers = db.Where(d => d.Type.Equals(type, StringComparison.OrdinalIgnoreCase))
+                          .Select(d => d.Level)
+                          .Where(l => l > 0)
+                          .ToList();
+            return tiers.Count == 0 ? fallback : (tiers.Min(), tiers.Max());
+        }
+
+        _skillBounds   = BoundsFor("skill",   (1, 20));
+        _supportBounds = BoundsFor("support", (1, 5));
+        _spiritBounds  = BoundsFor("spirit",  (1, 20));
+
+        if (!_tierBoundsInit)
+        {
+            _tierBoundsInit = true;
+            ResetTierFilter();
+            return;
+        }
+
+        // Bounds moved under us — keep the selection inside them.
+        _skillTierMin   = Math.Clamp(_skillTierMin,   _skillBounds.Min,   _skillBounds.Max);
+        _skillTierMax   = Math.Clamp(_skillTierMax,   _skillTierMin,      _skillBounds.Max);
+        _supportTierMin = Math.Clamp(_supportTierMin, _supportBounds.Min, _supportBounds.Max);
+        _supportTierMax = Math.Clamp(_supportTierMax, _supportTierMin,    _supportBounds.Max);
+        _spiritTierMin  = Math.Clamp(_spiritTierMin,  _spiritBounds.Min,  _spiritBounds.Max);
+        _spiritTierMax  = Math.Clamp(_spiritTierMax,  _spiritTierMin,     _spiritBounds.Max);
+    }
+
+    /// <summary>
+    /// The gem's tier. A gem picked during this editing session has no RequiredGemLevel
+    /// until the build is saved and reloaded, so fall back to the database rather than
+    /// reading it as tier 1 and hiding it the instant it is picked.
+    /// </summary>
+    private int EditorTier(GemEntry gem)
+    {
+        if (gem.RequiredGemLevel is int t && t > 0) return t;
+
+        var entry = getDatabase().FirstOrDefault(d =>
+            d.GemName.Equals(gem.Id,   StringComparison.OrdinalIgnoreCase) &&
+            d.Type.Equals(gem.Type, StringComparison.OrdinalIgnoreCase));
+
+        return entry != null && entry.Level > 0 ? entry.Level : 1;
+    }
+
+    private void ResetTierFilter()
+    {
+        (_skillTierMin,   _skillTierMax)   = _skillBounds;
+        (_supportTierMin, _supportTierMax) = _supportBounds;
+        (_spiritTierMin,  _spiritTierMax)  = _spiritBounds;
+    }
+
+    private static void DrawTierRange(
+        string label, string id, ref int min, ref int max,
+        (int Min, int Max) bounds, bool enabled, Vector4 colour)
+    {
+        if (!enabled) ImGui.BeginDisabled();
+
+        ImGui.TextColored(colour, label);
+        ImGui.SameLine(0f, 4f);
+        ImGui.SetNextItemWidth(104f);
+        ImGui.DragIntRange2($"##tier_{id}", ref min, ref max, 0.08f,
+                            bounds.Min, bounds.Max, "T%d", "T%d");
+
+        if (!enabled) ImGui.EndDisabled();
+
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip($"{label} gems with tier {min}-{max}.\n" +
+                             $"Available tiers: {bounds.Min}-{bounds.Max}.");
+    }
+
     private bool EditorGemMatchesFilter(GemEntry gem)
     {
         var typeOk = gem.Type.ToLowerInvariant() switch
@@ -267,6 +449,21 @@ public class GemRecommenderMenu(
             _         => true
         };
         if (!typeOk) return false;
+
+        // A freshly added row has no gem picked yet — never hide it, or "+ Add Gem"
+        // would appear to do nothing while a tier filter is narrowed.
+        if (string.IsNullOrWhiteSpace(gem.Id)) return true;
+
+        var tier = EditorTier(gem);
+        var tierOk = gem.Type.ToLowerInvariant() switch
+        {
+            "skill"   => tier >= _skillTierMin   && tier <= _skillTierMax,
+            "support" => tier >= _supportTierMin && tier <= _supportTierMax,
+            "spirit"  => tier >= _spiritTierMin  && tier <= _spiritTierMax,
+            _         => true
+        };
+        if (!tierOk) return false;
+
         if (string.IsNullOrEmpty(_editorFilter)) return true;
         if (gem.Id.Contains(_editorFilter, StringComparison.OrdinalIgnoreCase)) return true;
         if (gem.DisplayName?.Contains(_editorFilter, StringComparison.OrdinalIgnoreCase) == true) return true;
@@ -301,8 +498,28 @@ public class GemRecommenderMenu(
 
     // ── Single gem card ───────────────────────────────────────────────────────
 
+    /// <summary>
+    /// Moves the gem at <paramref name="from"/> into the slot at <paramref name="to"/>,
+    /// shifting everything between rather than swapping the two.
+    ///
+    /// Swapping would exchange the two gems' priorities and drag any filtered-out gems
+    /// between them across as well; moving repositions one gem and leaves every other
+    /// gem's relative order intact. With no filter active the two are equivalent.
+    /// </summary>
+    private static void MoveGem(List<GemEntry> gems, int from, int to)
+    {
+        if (from == to) return;
+        if (from < 0 || from >= gems.Count || to < 0 || to >= gems.Count) return;
+
+        var gem = gems[from];
+        gems.RemoveAt(from);
+        gems.Insert(to, gem);
+    }
+
     // Returns true if any property was changed this frame.
-    private bool DrawGemEntry(int i, int total, ref int toMoveUp, ref int toMoveDown, ref int toDelete)
+    // canMoveUp/canMoveDown are the gem's position among the VISIBLE rows, not the full list.
+    private bool DrawGemEntry(int i, bool canMoveUp, bool canMoveDown,
+                              ref int toMoveUp, ref int toMoveDown, ref int toDelete)
     {
         var gem     = _editorGems![i];
         var changed = false;
@@ -317,15 +534,15 @@ public class GemRecommenderMenu(
 
         // ── Row 1: move / type / gem picker / level badge / delete ────────────
 
-        if (i == 0) ImGui.BeginDisabled();
+        if (!canMoveUp) ImGui.BeginDisabled();
         if (ImGui.ArrowButton("##up_" + i, ImGuiDir.Up))   toMoveUp = i;
-        if (i == 0) ImGui.EndDisabled();
+        if (!canMoveUp) ImGui.EndDisabled();
 
         ImGui.SameLine();
 
-        if (i == total - 1) ImGui.BeginDisabled();
+        if (!canMoveDown) ImGui.BeginDisabled();
         if (ImGui.ArrowButton("##dn_" + i, ImGuiDir.Down)) toMoveDown = i;
-        if (i == total - 1) ImGui.EndDisabled();
+        if (!canMoveDown) ImGui.EndDisabled();
 
         ImGui.SameLine();
 
@@ -590,7 +807,7 @@ public class GemRecommenderMenu(
         }
 
         if (database.Count == 0)
-            ImGui.TextColored(ColNone, "No gems loaded — check the CSV paths in settings.");
+            ImGui.TextColored(ColNone, "No gems loaded - check the CSV paths in settings.");
 
         ImGui.Unindent(10f);
     }

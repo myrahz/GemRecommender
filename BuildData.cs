@@ -122,6 +122,14 @@ public class GemDatabaseEntry
     public bool   IsLineage { get; set; } = false;
     public bool   ItemOnly  { get; set; } = false;
     public string Tags      { get; set; } = "";
+
+    /// <summary>
+    /// Hand-authored minimum character level from the CSV's optional MinLevel column.
+    /// 0 = not specified. This is the master table and outranks every other level source
+    /// (see <see cref="GemLevelResolver"/>), because nothing ExileCore2 exposes statically
+    /// is the real requirement.
+    /// </summary>
+    public int    MinLevel  { get; set; } = 0;
 }
 
 // ── .build import models ──────────────────────────────────────────────────────

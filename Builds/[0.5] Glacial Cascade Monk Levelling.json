@@ -1,0 +1,102 @@
+{
+  "gems": [
+    {
+      "id": "Glacial Cascade",
+      "type": "skill",
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "Label": "Glacial Cascade"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Concentrated Area"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Cold Attunement"
+    },
+    {
+      "id": "Frozen Locus",
+      "type": "skill",
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "Label": "Frozen Locus"
+    },
+    {
+      "id": "Ice Bite I",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Ice Bite I"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Cold Attunement"
+    },
+    {
+      "id": "Tempest Flurry",
+      "type": "skill",
+      "minCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "Label": "Tempest Flurry"
+    },
+    {
+      "id": "Shock",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Tempest Flurry",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Shock"
+    },
+    {
+      "id": "Lightning Attunement",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Tempest Flurry",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Lightning Attunement"
+    },
+    {
+      "id": "Herald of Ice",
+      "type": "spirit",
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "Label": "Herald of Ice"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "Label": "Cold Attunement"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "Label": "Frost Bomb"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "Label": "Pounce"
+    }
+  ]
+}

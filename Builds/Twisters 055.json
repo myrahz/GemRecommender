@@ -1,0 +1,800 @@
+{
+  "gems": [
+    {
+      "id": "Twister",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Twister"
+    },
+    {
+      "id": "Retreat III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat III"
+    },
+    {
+      "id": "Salvo",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 66,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Salvo"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 66,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Projectile Acceleration III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Projectile Acceleration III"
+    },
+    {
+      "id": "Frost Nexus",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frost Nexus"
+    },
+    {
+      "id": "Pinpoint Critical",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 66,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pinpoint Critical"
+    },
+    {
+      "id": "Retreat II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat II"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage III"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks III"
+    },
+    {
+      "id": "Knockback",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Knockback"
+    },
+    {
+      "id": "Blazing Critical",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 66,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blazing Critical"
+    },
+    {
+      "id": "Rage II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage II"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks II"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
+    },
+    {
+      "id": "Retreat I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat I"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Ice Bite I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Fangs of Frost",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ice Bite I"
+    },
+    {
+      "id": "Barrage",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 14,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Barrage"
+    },
+    {
+      "id": "Second Wind II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Second Wind II"
+    },
+    {
+      "id": "Rapid Casting II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Casting II"
+    },
+    {
+      "id": "Second Wind III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Second Wind III"
+    },
+    {
+      "id": "Steadfast I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Parry",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Steadfast I"
+    },
+    {
+      "id": "Perpetual Charge",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Perpetual Charge"
+    },
+    {
+      "id": "Heightened Charges",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 66,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heightened Charges"
+    },
+    {
+      "id": "Rapid Casting I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Casting I"
+    },
+    {
+      "id": "Second Wind I",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Second Wind I"
+    },
+    {
+      "id": "Ice-Tipped Arrows",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 14,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ice-Tipped Arrows"
+    },
+    {
+      "id": "Short Fuse II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Short Fuse II"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Retreat III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 66,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat III"
+    },
+    {
+      "id": "Short Fuse I",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Short Fuse I"
+    },
+    {
+      "id": "Elemental Armament III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 75,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament III"
+    },
+    {
+      "id": "Parry",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Parry"
+    },
+    {
+      "id": "Steadfast II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Parry",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Steadfast II"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Parry",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Blind II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Parry",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blind II"
+    },
+    {
+      "id": "Maim",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 75,
+      "targetSkill": "Parry",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Maim"
+    },
+    {
+      "id": "Charged Mark",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Sniper's Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charged Mark"
+    },
+    {
+      "id": "Sniper's Mark",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 66,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Sniper's Mark"
+    },
+    {
+      "id": "Charge Profusion II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Sniper's Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion II"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Sniper's Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
+    },
+    {
+      "id": "Eternal Mark",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Sniper's Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Eternal Mark"
+    },
+    {
+      "id": "Combat Frenzy",
+      "type": "spirit",
+      "requiredGemLevel": 8,
+      "minCharLevel": 26,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Combat Frenzy"
+    },
+    {
+      "id": "Charge Profusion II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Combat Frenzy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion II"
+    },
+    {
+      "id": "Charge Profusion I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Combat Frenzy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion I"
+    },
+    {
+      "id": "Charge Regulation",
+      "type": "spirit",
+      "requiredGemLevel": 14,
+      "minCharLevel": 58,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Regulation"
+    },
+    {
+      "id": "Wind Dancer",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 66,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wind Dancer"
+    },
+    {
+      "id": "Ghost Dance",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 66,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ghost Dance"
+    },
+    {
+      "id": "Maim",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Dancer",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Maim"
+    },
+    {
+      "id": "Blind II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Dancer",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blind II"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Dancer",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Pin II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Dancer",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pin II"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Ghost Dance",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
+    },
+    {
+      "id": "Cannibalism I",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Ghost Dance",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cannibalism I"
+    },
+    {
+      "id": "Precision I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Ghost Dance",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Precision I"
+    },
+    {
+      "id": "Primal Bounty",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 22,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Primal Bounty"
+    },
+    {
+      "id": "Wild Protector",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 60,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wild Protector"
+    },
+    {
+      "id": "Meat Shield II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Wild Protector",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Meat Shield II"
+    },
+    {
+      "id": "Elemental Army",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Wild Protector",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Army"
+    },
+    {
+      "id": "Hulking Minions",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Wild Protector",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Hulking Minions"
+    },
+    {
+      "id": "Romira's Requital",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 75,
+      "targetSkill": "Wild Protector",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Romira's Requital"
+    },
+    {
+      "id": "Vivid Stampede",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 75,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Vivid Stampede"
+    },
+    {
+      "id": "Whirling Slash",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "maxGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Whirling Slash"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Vivid Stampede",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Shock",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Vivid Stampede",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Shock"
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 22,
+      "maxCharLevel": 65,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Freezing Mark"
+    },
+    {
+      "id": "Lightning Exposure",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Vivid Stampede",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Lightning Exposure"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Vivid Stampede",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Potent Exposure"
+    },
+    {
+      "id": "Thunderous Leap",
+      "type": "skill",
+      "requiredGemLevel": 9,
+      "minCharLevel": 31,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thunderous Leap"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Thunderous Leap",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks II"
+    },
+    {
+      "id": "Mark of Siphoning II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Freezing Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mark of Siphoning II"
+    },
+    {
+      "id": "Eternal Mark",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Freezing Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Eternal Mark"
+    },
+    {
+      "id": "Mark of Siphoning",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Freezing Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mark of Siphoning"
+    },
+    {
+      "id": "Fangs of Frost",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 6,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Fangs of Frost"
+    },
+    {
+      "id": "War Banner",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 10,
+      "maxCharLevel": 65,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "War Banner"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "War Banner",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "War Banner",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration I"
+    }
+  ]
+}

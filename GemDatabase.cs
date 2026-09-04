@@ -50,6 +50,7 @@ public static class GemDatabase
         var isLineageCol = -1;
         var itemOnlyCol  = -1;
         var tagsCol      = -1;
+        var minLevelCol  = -1;
 
         foreach (var raw in lines)
         {
@@ -71,6 +72,7 @@ public static class GemDatabase
                         if (hdr.Equals("IsLineage", StringComparison.OrdinalIgnoreCase)) isLineageCol = h;
                         else if (hdr.Equals("ItemOnly",  StringComparison.OrdinalIgnoreCase)) itemOnlyCol  = h;
                         else if (hdr.Equals("Tags",      StringComparison.OrdinalIgnoreCase)) tagsCol      = h;
+                        else if (hdr.Equals("MinLevel",  StringComparison.OrdinalIgnoreCase)) minLevelCol  = h;
                     }
                     continue;
                 }
@@ -86,6 +88,12 @@ public static class GemDatabase
                 return v is "true" or "1" or "yes";
             }
 
+            static int ParseInt(string[] p, int col)
+            {
+                if (col < 0 || col >= p.Length) return 0;
+                return int.TryParse(p[col], out var v) && v > 0 ? v : 0;
+            }
+
             entries.Add(new GemDatabaseEntry
             {
                 Type      = gemType,
@@ -94,6 +102,7 @@ public static class GemDatabase
                 IsLineage = ParseBool(parts, isLineageCol),
                 ItemOnly  = ParseBool(parts, itemOnlyCol),
                 Tags      = tagsCol >= 0 && tagsCol < parts.Length ? parts[tagsCol] : "",
+                MinLevel  = ParseInt(parts, minLevelCol),
             });
         }
 
@@ -173,7 +182,7 @@ public static class GemDatabase
             if (gem.Type.Equals("support", StringComparison.OrdinalIgnoreCase)
                 && string.IsNullOrWhiteSpace(gem.TargetSkill))
             {
-                warnings.Add($"'{gem.Id}' — support gem is missing 'targetSkill'.");
+                warnings.Add($"'{gem.Id}' - support gem is missing 'targetSkill'.");
             }
         }
 

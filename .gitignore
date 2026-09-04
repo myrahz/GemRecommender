@@ -5,5 +5,10 @@ obj/
 *.suo
 *.cache
 *.dll
+*.md
 *.exe
 Errors.txt
+PROGRESSION_TIMELINE_PLAN.md
+ARCHITECTURE.md
+README.md
+README.md

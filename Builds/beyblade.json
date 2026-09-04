@@ -1,0 +1,561 @@
+{
+  "gems": [
+    {
+      "id": "Hollow Form",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Hollow Form"
+    },
+    {
+      "id": "Whirling Assault",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 42,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Whirling Assault"
+    },
+    {
+      "id": "Armour Break I",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Armour Break I"
+    },
+    {
+      "id": "Heavy Swing",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heavy Swing"
+    },
+    {
+      "id": "Mobility",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mobility"
+    },
+    {
+      "id": "Heightened Charges",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heightened Charges"
+    },
+    {
+      "id": "Vorana's Siege",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 65,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Vorana's Siege"
+    },
+    {
+      "id": "Blindside",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blindside"
+    },
+    {
+      "id": "Rend",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rend"
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration I"
+    },
+    {
+      "id": "Perpetual Charge",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Perpetual Charge"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks III"
+    },
+    {
+      "id": "Hit and Run",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Hit and Run"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage III"
+    },
+    {
+      "id": "Close Combat II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Close Combat II"
+    },
+    {
+      "id": "Wing Blast",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wing Blast"
+    },
+    {
+      "id": "Charge Profusion I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Wing Blast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion I"
+    },
+    {
+      "id": "Wind Blast",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wind Blast"
+    },
+    {
+      "id": "War Banner",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "War Banner"
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "War Banner",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration I"
+    },
+    {
+      "id": "Heavy Swing",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Form",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heavy Swing"
+    },
+    {
+      "id": "Hollow Focus",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Hollow Focus"
+    },
+    {
+      "id": "Blind II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Focus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blind II"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Focus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
+    },
+    {
+      "id": "Culling Strike II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Focus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Culling Strike II"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Focus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Living Lightning II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Hollow Focus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Living Lightning II"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pounce"
+    },
+    {
+      "id": "Brutus' Brain",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 65,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Brutus' Brain"
+    },
+    {
+      "id": "Mark for Death II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mark for Death II"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks III"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage III"
+    },
+    {
+      "id": "Blasphemy",
+      "type": "spirit",
+      "requiredGemLevel": 8,
+      "minCharLevel": 27,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blasphemy"
+    },
+    {
+      "id": "Temporal Chains",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 23,
+      "targetSkill": "Blasphemy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Temporal Chains"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Blasphemy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Ritualistic Curse",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Blasphemy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ritualistic Curse"
+    },
+    {
+      "id": "Ghost Dance",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ghost Dance"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Ghost Dance",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
+    },
+    {
+      "id": "Charge Regulation",
+      "type": "spirit",
+      "requiredGemLevel": 14,
+      "minCharLevel": 59,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Regulation"
+    },
+    {
+      "id": "Devour",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Devour"
+    },
+    {
+      "id": "Charge Profusion II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion II"
+    },
+    {
+      "id": "Blazing Critical",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blazing Critical"
+    },
+    {
+      "id": "Thrill of the Kill II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thrill of the Kill II"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage III"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Refutation",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Refutation"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Refutation",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Efficiency II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Refutation",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Efficiency II"
+    },
+    {
+      "id": "Rapid Casting II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Refutation",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Casting II"
+    },
+    {
+      "id": "Mobility",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Refutation",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mobility"
+    },
+    {
+      "id": "Killing Palm",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Killing Palm"
+    },
+    {
+      "id": "Charge Profusion II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Killing Palm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion II"
+    },
+    {
+      "id": "Blazing Critical",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Killing Palm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blazing Critical"
+    },
+    {
+      "id": "Thrill of the Kill II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Killing Palm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thrill of the Kill II"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Killing Palm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage III"
+    }
+  ]
+}

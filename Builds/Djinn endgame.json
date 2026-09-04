@@ -1,0 +1,434 @@
+{
+  "gems": [
+    {
+      "id": "Kelari, the Tainted Sands",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Kelari, the Tainted Sands"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Kelari, the Tainted Sands",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Bidding III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Kelari, the Tainted Sands",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Bidding III"
+    },
+    {
+      "id": "Hulking Minions",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Kelari, the Tainted Sands",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Hulking Minions"
+    },
+    {
+      "id": "Heft",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Kelari, the Tainted Sands",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heft"
+    },
+    {
+      "id": "Ruzhan, the Blazing Sword",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ruzhan, the Blazing Sword"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Ruzhan, the Blazing Sword",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Bidding III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Ruzhan, the Blazing Sword",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Bidding III"
+    },
+    {
+      "id": "Long Fuse II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Ruzhan, the Blazing Sword",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Long Fuse II"
+    },
+    {
+      "id": "Hulking Minions",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Ruzhan, the Blazing Sword",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Hulking Minions"
+    },
+    {
+      "id": "Bind Spectre",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 23,
+      "maxCharLevel": 60,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Bind Spectre"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Bind Spectre",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Wildshards II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Bind Spectre",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wildshards II"
+    },
+    {
+      "id": "Pierce III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Bind Spectre",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pierce III"
+    },
+    {
+      "id": "Feeding Frenzy II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Bind Spectre",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Feeding Frenzy II"
+    },
+    {
+      "id": "Projectile Acceleration III",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Bind Spectre",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Projectile Acceleration III"
+    },
+    {
+      "id": "Skeletal Arsonist",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Arsonist"
+    },
+    {
+      "id": "Multishot II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Arsonist",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot II"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Arsonist",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Arsonist",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Skeletal Storm Mage",
+      "type": "skill",
+      "requiredGemLevel": 11,
+      "minCharLevel": 42,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Storm Mage"
+    },
+    {
+      "id": "Shock",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Storm Mage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Shock"
+    },
+    {
+      "id": "Overcharge",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Storm Mage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Overcharge"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Storm Mage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Skeletal Cleric",
+      "type": "skill",
+      "requiredGemLevel": 13,
+      "minCharLevel": 53,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Cleric"
+    },
+    {
+      "id": "Rapid Casting II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Cleric",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Casting II"
+    },
+    {
+      "id": "Last Gasp",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Cleric",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Last Gasp"
+    },
+    {
+      "id": "Meat Shield II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Cleric",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Meat Shield II"
+    },
+    {
+      "id": "Skeletal Reaver",
+      "type": "skill",
+      "requiredGemLevel": 9,
+      "minCharLevel": 32,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Reaver"
+    },
+    {
+      "id": "Skeletal Sniper",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Sniper"
+    },
+    {
+      "id": "Multishot II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Sniper",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot II"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Sniper",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks II"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Sniper",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Skeletal Frost Mage",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Frost Mage"
+    },
+    {
+      "id": "Last Gasp",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Frost Mage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Last Gasp"
+    },
+    {
+      "id": "Feeding Frenzy II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Frost Mage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Feeding Frenzy II"
+    },
+    {
+      "id": "Muster",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Frost Mage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Muster"
+    },
+    {
+      "id": "Skeletal Brute",
+      "type": "skill",
+      "requiredGemLevel": 13,
+      "minCharLevel": 53,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Skeletal Brute"
+    },
+    {
+      "id": "Meat Shield II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Brute",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Meat Shield II"
+    },
+    {
+      "id": "Last Gasp",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Brute",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Last Gasp"
+    },
+    {
+      "id": "Elemental Army",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Skeletal Brute",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Army"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pounce"
+    },
+    {
+      "id": "Mark for Death II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mark for Death II"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
+    }
+  ]
+}

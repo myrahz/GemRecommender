@@ -1,0 +1,61 @@
+{
+  "gems": [
+    {
+      "id": "Unearth",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "maxCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unearth"
+    },
+    {
+      "id": "Contagion",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Contagion"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Entangle",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unleash"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Chaos Bolt",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unleash"
+    },
+    {
+      "id": "Chaos Bolt",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Chaos Bolt"
+    },
+    {
+      "id": "Entangle",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Entangle"
+    }
+  ]
+}

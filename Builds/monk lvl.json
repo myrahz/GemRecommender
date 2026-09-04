@@ -1,0 +1,434 @@
+{
+  "gems": [
+    {
+      "id": "Quarterstaff Strike",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Quarterstaff Strike"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Quarterstaff Strike",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Quarterstaff Strike",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
+    },
+    {
+      "id": "Falling Thunder",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Falling Thunder"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Falling Thunder",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Perpetual Charge",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Falling Thunder",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Perpetual Charge"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Falling Thunder",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Lightning Attunement",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Falling Thunder",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Lightning Attunement"
+    },
+    {
+      "id": "Killing Palm",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "maxCharLevel": 14,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Killing Palm"
+    },
+    {
+      "id": "Thrill of the Kill",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Killing Palm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thrill of the Kill"
+    },
+    {
+      "id": "Life Drain",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Killing Palm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Life Drain"
+    },
+    {
+      "id": "Contagion",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "maxCharLevel": 5,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Contagion"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "maxCharLevel": 14,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frost Bomb"
+    },
+    {
+      "id": "Wind Blast",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "maxCharLevel": 22,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wind Blast"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Blast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Blast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
+    },
+    {
+      "id": "Brink I",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Wind Blast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Brink I"
+    },
+    {
+      "id": "Rend",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rend"
+    },
+    {
+      "id": "Perpetual Charge",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Perpetual Charge"
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration I"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Rend",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
+    },
+    {
+      "id": "Wing Blast",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Wing Blast"
+    },
+    {
+      "id": "Impact Shockwave",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Wing Blast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Impact Shockwave"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Wing Blast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area I"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pounce"
+    },
+    {
+      "id": "Mark of Siphoning",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mark of Siphoning"
+    },
+    {
+      "id": "Cooldown Recovery I",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery I"
+    },
+    {
+      "id": "Herald of Thunder",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Herald of Thunder"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Herald of Thunder",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Devour",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Devour"
+    },
+    {
+      "id": "Thrill of the Kill",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thrill of the Kill"
+    },
+    {
+      "id": "Gorge",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Gorge"
+    },
+    {
+      "id": "Thrill of the Kill II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Devour",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thrill of the Kill II"
+    },
+    {
+      "id": "Storm Wave",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 23,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Storm Wave"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Storm Wave",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
+    },
+    {
+      "id": "Shock",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Storm Wave",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Shock"
+    },
+    {
+      "id": "Branching Fissures I",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Storm Wave",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Branching Fissures I"
+    },
+    {
+      "id": "Siphoning Strike",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 23,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Siphoning Strike"
+    },
+    {
+      "id": "Charge Profusion I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Siphoning Strike",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion I"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Siphoning Strike",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Siphoning Strike",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
+    },
+    {
+      "id": "Lingering Illusion",
+      "type": "spirit",
+      "requiredGemLevel": 8,
+      "minCharLevel": 27,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Lingering Illusion"
+    },
+    {
+      "id": "Harmonic Remnants II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Lingering Illusion",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Harmonic Remnants II"
+    },
+    {
+      "id": "Charge Profusion I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Lingering Illusion",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charge Profusion I"
+    }
+  ]
+}

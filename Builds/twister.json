@@ -3,230 +3,480 @@
     {
       "id": "Whirling Slash",
       "type": "skill",
-      "maxGemLevel": 1
+      "requiredGemLevel": 1,
+      "maxGemLevel": 1,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Whirling Slash"
     },
     {
       "id": "Twister",
-      "type": "skill"
-    },       
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Twister"
+    },
     {
       "id": "Frost Bomb",
       "type": "skill",
-	  "maxCharLevel": 18
-    },  
-	{
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "maxCharLevel": 18,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frost Bomb"
+    },
+    {
       "id": "Fangs of Frost",
       "type": "skill",
-	  "maxCharLevel": 18
-    },   
-	{
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "maxCharLevel": 20,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Fangs of Frost"
+    },
+    {
       "id": "War Banner",
-      "type": "spirit"
-    },	  
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "War Banner"
+    },
     {
       "id": "Retreat I",
       "type": "support",
-      "targetSkill": "Twister"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat I"
     },
-	{
+    {
       "id": "Rage I",
       "type": "support",
-      "targetSkill": "Whirling Slash"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
     },
-	{
+    {
       "id": "Rapid Attacks I",
       "type": "support",
-      "targetSkill": "Whirling Slash"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
     },
-	{
-      "id": "Ice-Tipped Arrows",
-      "type": "skill"
-    }, 
-	{
-      "id": "Barrage",
-      "type": "skill"
-    },
-	{
-      "id": "Elemental Armament I",
-      "type": "support",
-      "targetSkill": "Ice-Tipped Arrows"
-    },		
-	{
-      "id": "Frost Nexus",
-      "type": "support",
-      "targetSkill": "Twister"
-    },
-	{
-      "id": "Elemental Armament II",
-      "type": "support",
-      "targetSkill": "Twister"
-    },
-	{
-      "id": "Herald of Ice",
-      "type": "spirit"
-    },
-	{
-      "id": "Freezing Mark",
-      "type": "skill"
-    },
-	{
-      "id": "Elemental Armament II",
-      "type": "support",
-      "targetSkill": "Herald of Ice"
-    },
-	{
-      "id": "Elemental Armament II",
-      "type": "support",
-      "targetSkill": "Ice-Tipped Arrows"
-    },
-	{
+    {
       "id": "Magnified Area I",
       "type": "support",
-      "targetSkill": "Herald of Ice"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "maxCharLevel": 16,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area I"
     },
-	{
+    {
+      "id": "Ice-Tipped Arrows",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ice-Tipped Arrows"
+    },
+    {
+      "id": "Barrage",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Barrage"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Frost Nexus",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frost Nexus"
+    },
+    {
       "id": "Elemental Armament II",
       "type": "support",
-      "targetSkill": "Ice-Tipped Arrows"
+      "requiredGemLevel": 2,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
     },
-	{
+    {
+      "id": "Herald of Ice",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Herald of Ice"
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Freezing Mark"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area I"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
       "id": "Prolonged Duration I",
       "type": "support",
-      "targetSkill": "Freezing Mark"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Freezing Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration I"
     },
-	{
+    {
       "id": "Rapid Casting I",
       "type": "support",
-      "targetSkill": "Barrage"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Casting I"
     },
     {
       "id": "Thunderous Leap",
-      "type": "skill"
-    },	
-	{
+      "type": "skill",
+      "requiredGemLevel": 9,
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thunderous Leap"
+    },
+    {
       "id": "Rapid Attacks I",
       "type": "support",
-      "targetSkill": "Thunderous Leap"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Thunderous Leap",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks I"
     },
-	{
+    {
       "id": "Retreat II",
       "type": "support",
-      "targetSkill": "Twister"
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat II"
     },
-	{
+    {
       "id": "Elemental Focus",
       "type": "support",
-      "targetSkill": "Ice-Tipped Arrows"
-    },	
-	{
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Focus"
+    },
+    {
       "id": "Magnified Area II",
       "type": "support",
-      "targetSkill": "Ice-Tipped Arrows"
-    },{
-      "id": "Magnified Area II",
-      "type": "support",
-      "targetSkill": "Herald of Ice"
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
     },
-	{
-      "id": "Prolonged Duration II",
-      "type": "support",
-      "targetSkill": " Freezing Mark"
-    },
-	{
-      "id": "Knockback",
-      "type": "support",
-      "targetSkill": "Whirling Slash"
-    },
-	{
-      "id": "Rage II",
-      "type": "support",
-      "targetSkill": "Whirling Slash"
-    },
-	{
-      "id": "Rapid Casting II",
-      "type": "support",
-      "targetSkill": "Barrage"
-    },
-	{
-      "id": "Rapid Attacks II",
-      "type": "support",
-      "targetSkill": "Whirling Slash"
-    },
-	{
-      "id": "Rapid Attacks II",
-      "type": "support",
-      "targetSkill": "Thunderous Leap"
-    },	
-	{
+    {
       "id": "Charged Mark",
       "type": "support",
-      "targetSkill": "Freezing Mark"
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Freezing Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Charged Mark"
     },
-	{
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Knockback",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Knockback"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 0,
+      "targetSkill": "War Banner",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Rage II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage II"
+    },
+    {
+      "id": "Rapid Casting II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "targetSkill": "Barrage",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Casting II"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks II"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "targetSkill": "Thunderous Leap",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks II"
+    },
+    {
       "id": "Retreat III",
       "type": "support",
-      "targetSkill": "Twister"
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Retreat III"
     },
-	{
+    {
       "id": "Rage III",
       "type": "support",
-      "targetSkill": "Whirling Slash"
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage III"
     },
-	{
+    {
       "id": "Elemental Armament III",
       "type": "support",
-      "targetSkill": "Twister"
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament III"
     },
-	{
+    {
       "id": "Rapid Attacks III",
       "type": "support",
-      "targetSkill": "Whirling Slash"
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Whirling Slash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks III"
     },
-	{
+    {
       "id": "Projectile Acceleration III",
       "type": "support",
-      "targetSkill": "Twister"
-    },	
-	{
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Projectile Acceleration III"
+    },
+    {
       "id": "Cold Attunement",
       "type": "support",
-      "targetSkill": "Herald of Ice"
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cold Attunement"
     },
-	{
+    {
       "id": "Cooldown Recovery II",
       "type": "support",
-      "targetSkill": "Ice-Tipped Arrows"
+      "requiredGemLevel": 4,
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery II"
     },
-	{
+    {
       "id": "Rapid Attacks III",
       "type": "support",
-      "targetSkill": "Thunderous Leap"
-    },	
-    {
-      "id": "Galvanic Shards",
-      "type": "skill",
-      "requiredGemLevel": 1,
-      "minCharLevel": 16
+      "requiredGemLevel": 5,
+      "minCharLevel": 0,
+      "targetSkill": "Thunderous Leap",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rapid Attacks III"
     },
     {
-      "id": "Blindside",
+      "id": "Prolonged Duration II",
       "type": "support",
-      "requiredGemLevel": 4,
-      "targetSkill": "Galvanic Shards",
-      "minCharLevel": 20
+      "minCharLevel": 0,
+      "targetSkill": "Freezing Mark",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
     },
     {
-      "id": "Fork",
+      "id": "Longshot II",
       "type": "support",
-      "requiredGemLevel": 4,
-      "targetSkill": "Lightning Arrow",
-      "minCharLevel": 24
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Longshot II"
     },
     {
-      "id": "Sniper's Mark",
-      "type": "spirit",
-      "requiredGemLevel": 4,
-      "minCharLevel": 28
+      "id": "Elemental Focus",
+      "type": "support",
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Focus"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "minCharLevel": 0,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Salvo",
+      "type": "support",
+      "minCharLevel": 50,
+      "targetSkill": "Twister",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Salvo"
+    },
+    {
+      "id": "Elemental Armament III",
+      "type": "support",
+      "minCharLevel": 0,
+      "targetSkill": "Ice-Tipped Arrows",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament III"
     }
   ]
 }

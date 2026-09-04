@@ -1,0 +1,304 @@
+{
+  "gems": [
+    {
+      "id": "Essence Drain",
+      "type": "skill",
+      "minCharLevel": 0,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Essence Drain"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 15,
+      "targetSkill": "Unearth",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unleash"
+    },
+    {
+      "id": "Unearth",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unearth"
+    },
+    {
+      "id": "Contagion",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Contagion"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Contagion",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unleash"
+    },
+    {
+      "id": "Entangle",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Entangle"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Entangle",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Unleash"
+    },
+    {
+      "id": "Accelerated Growth",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Entangle",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Accelerated Growth"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Entangle",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Considered Casting"
+    },
+    {
+      "id": "Branching Fissures I",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Entangle",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Branching Fissures I"
+    },
+    {
+      "id": "Zenith II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Entangle",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Zenith II"
+    },
+    {
+      "id": "Zenith I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Essence Drain",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Zenith I"
+    },
+    {
+      "id": "Chain I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Essence Drain",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Chain I"
+    },
+    {
+      "id": "Ravenous Swarm",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 10,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ravenous Swarm"
+    },
+    {
+      "id": "Corrosion",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Ravenous Swarm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Corrosion"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pounce"
+    },
+    {
+      "id": "Bonestorm",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Bonestorm"
+    },
+    {
+      "id": "Living Lightning",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Bonestorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Living Lightning"
+    },
+    {
+      "id": "Zenith I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Bonestorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Zenith I"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Bonestorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Considered Casting"
+    },
+    {
+      "id": "Living Lightning II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Bonestorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Living Lightning II"
+    },
+    {
+      "id": "Zenith II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Bonestorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Zenith II"
+    },
+    {
+      "id": "Blindside",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Bonestorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blindside"
+    },
+    {
+      "id": "Thunderstorm",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 15,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Thunderstorm"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Thunderstorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Thunderstorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Shock",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Thunderstorm",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Shock"
+    },
+    {
+      "id": "Blasphemy",
+      "type": "spirit",
+      "requiredGemLevel": 8,
+      "minCharLevel": 27,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Blasphemy"
+    },
+    {
+      "id": "Temporal Chains",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 23,
+      "targetSkill": "Blasphemy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Temporal Chains"
+    },
+    {
+      "id": "Ritualistic Curse",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Blasphemy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ritualistic Curse"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Blasphemy",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    }
+  ]
+}

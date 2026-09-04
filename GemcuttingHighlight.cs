@@ -1,0 +1,415 @@
+using System;
+using System.Collections.Generic;
+using ExileCore2.PoEMemory;
+using ExileCore2.PoEMemory.Elements;
+using ImGuiNET;
+
+namespace GemRecommender;
+
+/// <summary>
+/// Highlights the current recommendation inside the gem-cutting windows and puts its name on
+/// the clipboard so it can be pasted straight into the window's search box.
+///
+/// Two windows, two shapes:
+///
+///   Skill / spirit  <c>VisibleGemcuttingWindow</c> exposes its gems as typed
+///                   <see cref="GemcuttingWindowGem"/> entries, so the wanted one is found by
+///                   name and framed. A gem missing from the list is on another tab, so the
+///                   "all gems" tab button is framed instead.
+///
+///   Support         <c>SupportGemcuttingWindow</c> has no typed accessors at all. Both the
+///                   skill column and the support list are reached by walking raw child
+///                   indices read off the live element tree — see the constants below.
+///
+/// Everything here is read-only: it draws frames and copies text, and never sends input to the
+/// game. "Click this" is the instruction, not something the plugin does for you.
+///
+/// Drawn from <see cref="Render"/> alongside the inventory highlights, off the same cached
+/// recommendation list the overlay is showing — which is why <see cref="Render"/>'s left-panel
+/// gate has to make an exception for these windows.
+/// </summary>
+public partial class GemRecommender
+{
+    // ── Support window element paths ──────────────────────────────────────────
+    // Raw child indices, read off the live tree. Nothing in the API names these, so a UI
+    // reshuffle in a future patch is what will break this feature first — hence the wider
+    // scan in SupportGemEntries rather than trusting SupportListGroupIndex alone.
+
+    private static readonly int[] SupportSkillListPath  = [4, 0, 0, 1];
+    private static readonly int[] SupportGemListPath    = [3, 1, 0, 2];
+    private const  int            SupportListGroupIndex = 3;
+
+    /// <summary>
+    /// How deep under a gem tile <see cref="EntryIsNamed"/> looks for the name label. The
+    /// label is a direct child in the skill column and has already been observed one level
+    /// deeper elsewhere, so the depth is what absorbs that difference instead of a per-list
+    /// index. Kept small: this runs per tile, per frame, over remote memory.
+    /// </summary>
+    private const int EntryLabelSearchDepth = 2;
+
+    /// <summary>
+    /// How much taller than the shortest row the selected skill has to be before the
+    /// difference counts as a selection rather than layout noise. Selecting a row visibly
+    /// expands it, so the real gap is far larger than this.
+    /// </summary>
+    private const float SelectedRowHeightMargin = 1f;
+
+    /// <summary>
+    /// Last value this plugin put on the clipboard, so the copy happens once per gem instead
+    /// of every frame. Cleared when the cutting windows close, so re-opening copies again
+    /// even if something else has taken the clipboard in the meantime.
+    /// </summary>
+    private string? _clipboardGemName;
+
+    // ── Entry point ───────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// True while any gem-cutting window is on screen. Also gates the overlay itself in
+    /// <see cref="Render"/>, so it asks all four accessors rather than trusting
+    /// <c>VisibleGemcuttingWindow</c> alone — the overlay disappearing would take the
+    /// navigation arrows with it.
+    /// </summary>
+    private bool IsGemcuttingWindowOpen()
+    {
+        var ui = GameController?.IngameState?.IngameUi;
+        return ui?.VisibleGemcuttingWindow?.IsVisible == true
+            || ui?.GemcuttingWindow?.IsVisible        == true
+            || ui?.SupportGemcuttingWindow?.IsVisible == true
+            || ui?.SpiritGemcuttingWindow?.IsVisible  == true;
+    }
+
+    private void DrawGemcuttingHighlights()
+    {
+        if (!Settings.HighlightGemcuttingWindow.Value) return;
+
+        var ui = GameController?.IngameState?.IngameUi;
+        if (ui == null) return;
+
+        try
+        {
+            var support     = ui.SupportGemcuttingWindow;
+            var supportOpen = support?.IsVisible == true;
+            var skill       = OpenSkillGemcuttingWindow(supportOpen ? support : null);
+
+            if (!supportOpen && skill == null)
+            {
+                _clipboardGemName = null;
+                return;
+            }
+
+            if (_recommendations.Count == 0) return;
+            var slot = _recommendations[_recommendationIndex];
+
+            // A support recommendation means nothing in the skill window and vice versa, so
+            // neither the highlight nor the clipboard fires until the matching window is up.
+            if (GemRules.IsSupport(slot.BuildGem))
+            {
+                if (!supportOpen) return;
+                DrawSupportGemcutting(support!, slot);
+            }
+            else
+            {
+                if (skill == null) return;
+                DrawSkillGemcutting(skill, slot.BuildGem.Id);
+            }
+
+            CopyGemName(slot.BuildGem.Id);
+        }
+        catch (Exception ex)
+        {
+            LogError($"[GemRecommender] DrawGemcuttingHighlights: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// The cutting window currently showing skill or spirit gems, or null when none is.
+    ///
+    /// <c>VisibleGemcuttingWindow</c> means "whichever cutting window is up", the support one
+    /// included, so a candidate only counts once it is known not to be
+    /// <paramref name="support"/>. The two typed accessors behind it are the fallback for the
+    /// case where that one reports nothing.
+    /// </summary>
+    private GemcuttingWindow? OpenSkillGemcuttingWindow(GemcuttingWindow? support)
+    {
+        var ui = GameController?.IngameState?.IngameUi;
+        if (ui == null) return null;
+
+        GemcuttingWindow?[] candidates =
+            [ui.VisibleGemcuttingWindow, ui.GemcuttingWindow, ui.SpiritGemcuttingWindow];
+
+        foreach (var candidate in candidates)
+        {
+            if (candidate?.IsVisible != true) continue;
+            if (support != null && support.Address == candidate.Address) continue;
+            return candidate;
+        }
+
+        return null;
+    }
+
+    // ── Skill / spirit window ─────────────────────────────────────────────────
+
+    /// <summary>
+    /// Frames <paramref name="gemName"/> among the visible gems, or — when it is not on the
+    /// current tab — the "all gems" tab button that would bring it into view.
+    /// </summary>
+    private void DrawSkillGemcutting(GemcuttingWindow window, string gemName)
+    {
+        foreach (var gem in window.VisibleGems ?? [])
+        {
+            if (gem == null) continue;
+            if (!GemcuttingGemIs(gem, gemName)) continue;
+
+            DrawHighlight(gem, Settings.ColorBorder.Value);
+            return;
+        }
+
+        // Not on this tab. The last tab button is the unfiltered "all gems" one; pointing at
+        // it is the difference between "you need another tab" and "the game does not offer
+        // this gem". Already on it and still no match means there is nothing to click, so
+        // nothing is drawn.
+        var tabs = window.TabButtons;
+        if (tabs == null || tabs.Count == 0) return;
+
+        var all = tabs[tabs.Count - 1];
+        if (all == null || all.IsSelected) return;
+
+        DrawHighlight(all, Settings.GemcuttingStepColor.Value);
+    }
+
+    /// <summary>
+    /// True when this tile is the gem called <paramref name="name"/>. The typed <c>Gem</c>
+    /// accessor is authoritative; the label search behind it is the fallback for a tile whose
+    /// dat row cannot be read.
+    /// </summary>
+    private static bool GemcuttingGemIs(GemcuttingWindowGem gem, string name)
+    {
+        try
+        {
+            var baseName = gem.Gem?.ItemType?.BaseName;
+            if (!string.IsNullOrWhiteSpace(baseName))
+                return string.Equals(baseName, name, StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            // fall through to the label search
+        }
+
+        return EntryIsNamed(gem, name);
+    }
+
+    // ── Support window ────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Two steps, and only one is ever shown: the support list on the right belongs to
+    /// whichever skill is selected on the left, so while the wrong skill is selected the only
+    /// useful thing to point at is the skill row to click. Once it matches, the support
+    /// itself is framed.
+    /// </summary>
+    private void DrawSupportGemcutting(GemcuttingWindow window, RecommendationSlot slot)
+    {
+        var skillRows   = VisibleChildren(ChildOrNull(window, SupportSkillListPath));
+        var selectedRow = TallestRow(skillRows);
+        var target      = slot.BuildGem.TargetSkill;
+
+        // Asked as "is the selected row this skill?" rather than "what skill is selected?" —
+        // reading the name back out would need the label's exact index, which is the one thing
+        // that keeps moving.
+        if (!string.IsNullOrWhiteSpace(target) && !EntryIsNamed(selectedRow, target))
+        {
+            foreach (var row in skillRows)
+            {
+                if (!EntryIsNamed(row, target)) continue;
+
+                DrawHighlight(row, Settings.GemcuttingStepColor.Value);
+                return;
+            }
+            return;
+        }
+
+        foreach (var entry in SupportGemEntries(window))
+        {
+            if (!EntryIsNamed(entry, slot.BuildGem.Id)) continue;
+
+            DrawHighlight(entry, Settings.ColorBorder.Value);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// The support tiles offered for the currently selected skill.
+    ///
+    /// They sit in one group among several the container holds. <see cref="SupportListGroupIndex"/>
+    /// is that group, but it is an index read off a live tree rather than anything the game
+    /// names, so the remaining groups are appended behind it: if a patch renumbers them the
+    /// highlight goes on costing a few extra element reads instead of silently disappearing.
+    /// </summary>
+    private static List<Element> SupportGemEntries(Element window)
+    {
+        var groups  = VisibleChildren(ChildOrNull(window, SupportGemListPath));
+        var entries = new List<Element>();
+
+        if (SupportListGroupIndex < groups.Count)
+            entries.AddRange(VisibleChildren(groups[SupportListGroupIndex]));
+
+        for (var i = 0; i < groups.Count; i++)
+            if (i != SupportListGroupIndex)
+                entries.AddRange(VisibleChildren(groups[i]));
+
+        return entries;
+    }
+
+    /// <summary>
+    /// The selected skill row, or null when none is selected. Selection is not exposed as a
+    /// flag on these elements — the selected row is simply drawn taller than its siblings —
+    /// so uniform heights mean nothing has been picked yet.
+    /// </summary>
+    private static Element? TallestRow(List<Element> rows)
+    {
+        Element? tallest = null;
+        var      max     = float.MinValue;
+        var      min     = float.MaxValue;
+
+        foreach (var row in rows)
+        {
+            var height = row.Height;
+            if (height < min) min = height;
+            if (height > max) { max = height; tallest = row; }
+        }
+
+        return max - min > SelectedRowHeightMargin ? tallest : null;
+    }
+
+    // ── Clipboard ─────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Puts the gem name on the clipboard, once, and again only when the name changes.
+    /// Copying every frame would make the clipboard useless for anything else while a cutting
+    /// window is open.
+    /// </summary>
+    private void CopyGemName(string? name)
+    {
+        if (!Settings.CopyGemNameToClipboard.Value) return;
+        if (string.IsNullOrWhiteSpace(name)) return;
+        if (string.Equals(name, _clipboardGemName, StringComparison.Ordinal)) return;
+
+        try
+        {
+            ImGui.SetClipboardText(name);
+            _clipboardGemName = name;
+        }
+        catch (Exception ex)
+        {
+            LogError($"[GemRecommender] CopyGemName: {ex.Message}");
+        }
+    }
+
+    // ── Element helpers ───────────────────────────────────────────────────────
+
+    private void DrawHighlight(Element? element, System.Drawing.Color color)
+    {
+        if (element == null) return;
+
+        var rect = element.GetClientRect();
+        if (rect.Width <= 0 || rect.Height <= 0) return;
+
+        Graphics.DrawFrame(rect, color, Settings.BorderThickness.Value);
+    }
+
+    /// <summary>
+    /// Walks a hard-coded child path, returning null when the tree does not have that shape.
+    ///
+    /// Deliberately *not* <c>Element.GetChildFromIndices</c>: that one reports a missing child
+    /// by logging "Element with index: N not found. Indices: ..." and returning null, so a
+    /// try/catch around it catches nothing and the log fills up instead. Every path in this
+    /// file is read off a live window and probed against elements that may not match it — a
+    /// miss is the expected case here, not something to report.
+    /// </summary>
+    private static Element? ChildOrNull(Element? parent, int[] indices)
+    {
+        var current = parent;
+
+        foreach (var index in indices)
+        {
+            if (current == null) return null;
+
+            try
+            {
+                var children = current.Children;
+                if (children == null || index < 0 || index >= children.Count) return null;
+                current = children[index];
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        return current;
+    }
+
+    /// <summary>
+    /// True when <paramref name="entry"/> is the tile for the gem called
+    /// <paramref name="name"/>.
+    ///
+    /// Searches the tile's own subtree for the label rather than indexing straight to it: the
+    /// label is <c>[1]</c> in the support window's skill column but sits deeper in other
+    /// lists, and hard-coding one index is what made this find nothing at all. The comparison
+    /// is against the *whole* label, so a tile that merely mentions the gem — "Supports Frost
+    /// Bomb" — cannot match; only the tile actually named for it can.
+    /// </summary>
+    private static bool EntryIsNamed(Element? entry, string? name)
+    {
+        if (entry == null || string.IsNullOrWhiteSpace(name)) return false;
+        return HasLabel(entry, name, EntryLabelSearchDepth);
+    }
+
+    private static bool HasLabel(Element element, string name, int depth)
+    {
+        try
+        {
+            // TextNoTags strips the game's inline markup; gem ids in a build profile never
+            // carry it, so the stripped form is what compares cleanly against a coloured label.
+            var text = element.TextNoTags ?? element.Text;
+            if (text != null && string.Equals(text.Trim(), name, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            if (depth <= 0) return false;
+
+            var children = element.Children;
+            if (children == null) return false;
+
+            foreach (var child in children)
+                if (child != null && HasLabel(child, name, depth - 1))
+                    return true;
+        }
+        catch
+        {
+            // A torn read mid-frame just means no match this frame.
+        }
+
+        return false;
+    }
+
+    private static List<Element> VisibleChildren(Element? parent)
+    {
+        var result = new List<Element>();
+        if (parent == null) return result;
+
+        try
+        {
+            var children = parent.Children;
+            if (children == null) return result;
+
+            foreach (var child in children)
+                if (child != null && child.IsVisible)
+                    result.Add(child);
+        }
+        catch
+        {
+            // A torn read mid-frame just means no highlight this frame.
+        }
+
+        return result;
+    }
+}

@@ -1,0 +1,558 @@
+{
+  "gems": [
+    {
+      "id": "Flameblast",
+      "type": "skill",
+      "requiredGemLevel": 13,
+      "minCharLevel": 52,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Flameblast"
+    },
+    {
+      "id": "Searing Flame II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 52,
+      "targetSkill": "Flameblast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Searing Flame II"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 52,
+      "targetSkill": "Flameblast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Concentrated Area"
+    },
+    {
+      "id": "Burgeon II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 52,
+      "targetSkill": "Flameblast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Burgeon II"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 52,
+      "targetSkill": "Flameblast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Considered Casting"
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 53,
+      "targetSkill": "Flameblast",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Controlled Destruction"
+    },
+    {
+      "id": "Oil Grenade",
+      "type": "skill",
+      "requiredGemLevel": 9,
+      "minCharLevel": 31,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Oil Grenade"
+    },
+    {
+      "id": "Short Fuse II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 52,
+      "targetSkill": "Oil Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Short Fuse II"
+    },
+    {
+      "id": "Nova Projectiles I",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 52,
+      "targetSkill": "Oil Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Nova Projectiles I"
+    },
+    {
+      "id": "Multishot II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 52,
+      "targetSkill": "Oil Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot II"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 52,
+      "targetSkill": "Oil Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Encroaching Ground",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 85,
+      "targetSkill": "Oil Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Encroaching Ground"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "maxCharLevel": 51,
+      "targetSkill": "Oil Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Potent Exposure"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frost Bomb"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Frost Bomb",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Potent Exposure"
+    },
+    {
+      "id": "Overabundance II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 53,
+      "targetSkill": "Frost Bomb",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Overabundance II"
+    },
+    {
+      "id": "Spell Echo",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 53,
+      "targetSkill": "Frost Bomb",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Spell Echo"
+    },
+    {
+      "id": "Elemental Weakness",
+      "type": "skill",
+      "requiredGemLevel": 7,
+      "minCharLevel": 52,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Weakness"
+    },
+    {
+      "id": "Heightened Curse",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 52,
+      "targetSkill": "Elemental Weakness",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heightened Curse"
+    },
+    {
+      "id": "Focused Curse",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 52,
+      "targetSkill": "Elemental Weakness",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Focused Curse"
+    },
+    {
+      "id": "Efficiency II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 53,
+      "targetSkill": "Elemental Weakness",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Efficiency II"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 85,
+      "targetSkill": "Elemental Weakness",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Tornado",
+      "type": "skill",
+      "requiredGemLevel": 11,
+      "minCharLevel": 52,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Tornado"
+    },
+    {
+      "id": "Expand",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 52,
+      "targetSkill": "Tornado",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Expand"
+    },
+    {
+      "id": "Advancing Storm",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 52,
+      "targetSkill": "Tornado",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Advancing Storm"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 52,
+      "targetSkill": "Tornado",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Cast on Dodge",
+      "type": "spirit",
+      "requiredGemLevel": 14,
+      "minCharLevel": 58,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cast on Dodge"
+    },
+    {
+      "id": "Tornado",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 52,
+      "targetSkill": "Cast on Dodge",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Tornado"
+    },
+    {
+      "id": "Advancing Storm",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 52,
+      "targetSkill": "Cast on Dodge",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Advancing Storm"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 52,
+      "targetSkill": "Cast on Dodge",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Boundless Energy II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 85,
+      "targetSkill": "Cast on Dodge",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Boundless Energy II"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 53,
+      "targetSkill": "Cast on Dodge",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Mana Remnants",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 85,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mana Remnants"
+    },
+    {
+      "id": "Khatal's Rejuvenation",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 85,
+      "targetSkill": "Mana Remnants",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Khatal's Rejuvenation"
+    },
+    {
+      "id": "Harmonic Remnants II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 85,
+      "targetSkill": "Mana Remnants",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Harmonic Remnants II"
+    },
+    {
+      "id": "Crossbow Shot",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "maxCharLevel": 14,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Crossbow Shot"
+    },
+    {
+      "id": "Multishot I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Crossbow Shot",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot I"
+    },
+    {
+      "id": "Explosive Grenade",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "maxCharLevel": 51,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Explosive Grenade"
+    },
+    {
+      "id": "Multishot I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Explosive Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot I"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Explosive Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Multishot II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Explosive Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot II"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Explosive Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Short Fuse I",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Explosive Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Short Fuse I"
+    },
+    {
+      "id": "Flash Grenade",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 6,
+      "maxCharLevel": 51,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Flash Grenade"
+    },
+    {
+      "id": "Multishot II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Flash Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot II"
+    },
+    {
+      "id": "Multishot I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Flash Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot I"
+    },
+    {
+      "id": "Brutality I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Flash Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Brutality I"
+    },
+    {
+      "id": "Gas Grenade",
+      "type": "skill",
+      "requiredGemLevel": 5,
+      "minCharLevel": 14,
+      "maxCharLevel": 51,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Gas Grenade"
+    },
+    {
+      "id": "Multishot I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Gas Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot I"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Gas Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Multishot II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Gas Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Multishot II"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 15,
+      "targetSkill": "Gas Grenade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Herald of Ash",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 10,
+      "maxCharLevel": 51,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Herald of Ash"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 15,
+      "targetSkill": "Herald of Ash",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area I"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 6,
+      "maxCharLevel": 51,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pounce"
+    },
+    {
+      "id": "Cooldown Recovery I",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 15,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cooldown Recovery I"
+    }
+  ]
+}

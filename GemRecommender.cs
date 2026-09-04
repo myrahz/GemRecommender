@@ -11,7 +11,7 @@ using Newtonsoft.Json;
 
 namespace GemRecommender;
 
-public class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
+public partial class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
 {
     // ── State ─────────────────────────────────────────────────────────────────
 
@@ -30,7 +30,28 @@ public class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
         bool              IsUpgrade,
         int               CurrentEquippedLevel,
         string?           SupportToRemove,
-        InventoryGemInfo? InventoryGem = null);  // non-null when equipping from inventory
+        InventoryGemInfo? InventoryGem = null,   // non-null when equipping from inventory
+        string?           BlockedReason = null,  // non-null when the gem cannot be slotted at all
+        BlockKind?        Block         = null); // why, when BlockedReason is set
+
+    /// <summary>
+    /// Why a support gem could not be socketed. The reason string is for the user; this is
+    /// for us, so ShouldReportBlock can tell a real problem from a sequencing artifact
+    /// without matching on message text, and so the overlay can word a normal wait
+    /// differently from a fault.
+    /// </summary>
+    private enum BlockKind
+    {
+        NoTargetSkill,      // build data problem — the entry names no skill to attach to
+        TargetNotEquipped,  // target skill missing; harmless if that skill is still pending
+        NoFreeSocket,       // needs the player to free a socket — always actionable
+        Outranked,          // full, and every socketed support ranks higher; just wait for a socket
+    }
+
+    // Resolves "what character level do I need for this gem?" through the tier tables in
+    // GemRules (skill/spirit) and the settings (support), with an optional per-gem
+    // MinLevel override from the CSVs.
+    private readonly GemLevelResolver _levels = new();
 
     private List<RecommendationSlot> _recommendations = [];
     private int _recommendationIndex = 0;
@@ -41,22 +62,8 @@ public class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
         @"^Uncut (Skill|Support|Spirit) Gem \(Level (\d+)\)$",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    // Matches a trailing Roman-numeral tier suffix, e.g. " I", " II", " III", " IV"
-    private static readonly Regex TierSuffixRegex = new(
-        @" ([IVX]+)$", RegexOptions.Compiled);
-
-    // Minimum character level required to use an uncut gem of the given tier (index = tier - 1).
-    private static readonly int[] UncutTierRequiredLevel =
-        [0, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64, 66, 72, 78, 84, 90];
-
-    private static int RequiredLevelForTier(int tier)
-        => UncutTierRequiredLevel[Math.Clamp(tier - 1, 0, UncutTierRequiredLevel.Length - 1)];
-
-    private static string GetFamilyBaseName(string gemId)
-    {
-        var m = TierSuffixRegex.Match(gemId);
-        return m.Success ? gemId[..m.Index] : gemId;
-    }
+    // Tier tables, family naming and availability rules live in GemRules so the
+    // progression planner and this recommender cannot drift apart. See GemRules.cs.
 
     // ── ImGui overlay flags ───────────────────────────────────────────────────
     // NoInputs is intentionally absent so navigation arrows and combo can be clicked.
@@ -94,6 +101,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     public override bool Initialise()
     {
         LoadGemDatabase();
+        PushMasterLevels();
         LoadBuildsFolder();
 
         Settings.ReloadData.OnPressed += ReloadAll;
@@ -107,15 +115,42 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             ImportDotBuildFiles,
             SaveBuildDefinition,
             RenameBuild,
-            DuplicateBuild);
+            DuplicateBuild,
+            ReadCharacterLevel,
+            () => _levels);
 
         return true;
     }
 
     public override void DrawSettings()
     {
+        SyncGemLevels();
         base.DrawSettings();
         _menu?.DrawConfiguration();
+    }
+
+    // ── Gem level data ────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Keeps <see cref="_levels"/> current with the support tier table from settings.
+    /// Cheap enough to call every frame — the resolver only bumps its version on a real change.
+    /// </summary>
+    private void SyncGemLevels()
+    {
+        _levels.UpdateSupportTierLevels(
+        [
+            Settings.SupportTier1MinLevel.Value,
+            Settings.SupportTier2MinLevel.Value,
+            Settings.SupportTier3MinLevel.Value,
+            Settings.SupportTier4MinLevel.Value,
+            Settings.SupportTier5MinLevel.Value,
+        ]);
+
+        _levels.UpdateSocketRules(
+            Settings.SocketsBaseMaxSupports.Value,
+            Settings.SocketsLevelFor3.Value,
+            Settings.SocketsLevelFor4.Value,
+            Settings.SocketsLevelFor5.Value);
     }
 
     // ── Render ────────────────────────────────────────────────────────────────
@@ -125,15 +160,23 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (!Settings.Enable) return;
         if (GameController == null) return;
 
-        // Hide the overlay whenever any left panel is open that isn't the Skills window
+        SyncGemLevels();
+
         var ui = GameController.IngameState?.IngameUi;
-        if (
-            (ui?.OpenLeftPanel?.IsVisible == true && ui?.SkillPanel?.IsVisible != true) 
+
+        // A gem-cutting window is a panel in its own right, so the gate below would blank the
+        // overlay exactly when the gem-cutting highlights are being used — and with the arrows
+        // gone you would be stuck on whichever recommendation was selected when it opened.
+        var gemcuttingOpen = Settings.HighlightGemcuttingWindow.Value && IsGemcuttingWindowOpen();
+
+        // Hide the overlay whenever any left panel is open that isn't the Skills window
+        if (!gemcuttingOpen && (
+            (ui?.OpenLeftPanel?.IsVisible == true && ui?.SkillPanel?.IsVisible != true)
             || ui?.TreePanel?.IsVisible == true
             || ui?.WorldMap?.IsVisible == true
             || ui?.PurchaseWindowHideout?.IsVisible == true
             || ui?.RitualWindow?.IsVisible == true
-        ) return;
+        )) return;
 
                 // Detect build selection change from the settings panel dropdown
         if (_lastSelectedBuild != Settings.SelectedBuild.Value)
@@ -142,11 +185,14 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             LoadSelectedBuild();
         }
 
-        // Only recalculate when the inventory or Skill Panel is open.
+        // Only recalculate when the inventory or Skill Panel is open — and never while a
+        // gem-cutting window is: the Skill Panel is closed there, so a rebuild would read zero
+        // equipped gems and replace the very list the window was opened to act on. Freezing it
+        // is also what keeps the highlight on one gem while you cut it.
         var inventoryVisible  = ui?.InventoryPanel[ExileCore2.Shared.Enums.InventoryIndex.PlayerInventory]?.IsVisible == true;
         var skillPanelVisible = ui?.SkillPanel?.IsVisible == true;
 
-        if (inventoryVisible || skillPanelVisible || !_hasCachedState)
+        if ((!gemcuttingOpen && (inventoryVisible || skillPanelVisible)) || !_hasCachedState)
         {
             _cachedPlayer    = BuildPlayerState();
             _recommendations = BuildRecommendations(_cachedPlayer);
@@ -167,7 +213,11 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(6f, 5f));
 
         ImGui.SetNextWindowPos(new Vector2(Settings.WindowX, Settings.WindowY), ImGuiCond.Always);
-        ImGui.SetNextWindowSize(new Vector2(Settings.WindowWidth, 0), ImGuiCond.Always);
+
+        // Compact mode leaves the width to AlwaysAutoResize, so the window shrinks to the single
+        // line instead of holding the configured width as a mostly empty bar.
+        if (!Settings.CompactMode.Value)
+            ImGui.SetNextWindowSize(new Vector2(Settings.WindowWidth, 0), ImGuiCond.Always);
 
         ImGui.Begin("##GemRecommender", OverlayFlags);
         DrawOverlayContent(player);
@@ -177,16 +227,23 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         ImGui.PopStyleColor();
 
         DrawInventoryHighlights();
+        DrawGemcuttingHighlights();
     }
 
     // ── Overlay content ───────────────────────────────────────────────────────
 
     private void DrawOverlayContent(PlayerState player)
     {
-        ImGui.TextColored(ColGold, "  Gem Advisor");
+        var compact = Settings.CompactMode.Value;
+
+        if (!compact)
+        {
+            ImGui.TextColored(ColGold, "  Gem Advisor");
+            ToggleCompactIfClicked("Click to shrink to one line");
+        }
 
         // ── Build selector ────────────────────────────────────────────────
-        if (_buildFiles.Count > 0)
+        if (!compact && _buildFiles.Count > 0)
         {
             var buildNames = _buildFiles.Select(b => b.DisplayName).ToArray();
             var currentIdx = Math.Max(0,
@@ -203,7 +260,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             }
         }
 
-        ImGui.Separator();
+        if (!compact) ImGui.Separator();
 
         if (_loadError != null)
         {
@@ -226,6 +283,8 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (_recommendations.Count == 0)
         {
             ImGui.TextColored(ColNone, "  No recommendations.");
+            if (compact) return;
+
             ImGui.TextWrapped("  Put uncut gems in inventory -- they must meet gem level and character level requirements.");
             ImGui.Separator();
             DrawProgress(player);
@@ -244,17 +303,53 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         ImGui.SameLine();
         ImGui.TextColored(ColNone, $"{_recommendationIndex + 1}/{_recommendations.Count}");
+        // In compact mode the counter is the only chrome left, so it carries the way back.
+        if (compact) ToggleCompactIfClicked("Click for the full view");
         ImGui.SameLine();
 
         if (!hasNext) ImGui.BeginDisabled();
         if (ImGui.ArrowButton("##next", ImGuiDir.Right)) _recommendationIndex++;
         if (!hasNext) ImGui.EndDisabled();
 
+        if (compact)
+        {
+            DrawCompactLine(slot);
+            return;
+        }
+
         ImGui.SameLine();
         ImGui.TextColored(TypeColor(slot.BuildGem.Type), $"  {slot.BuildGem.Label}");
 
+        DrawRecommendationDetail(slot);
+
+        ImGui.Separator();
+        DrawProgress(player);
+    }
+
+    /// <summary>
+    /// The action / target / removal lines for one recommendation. Full mode draws this straight
+    /// into the window; compact mode draws the very same call inside the (i) tooltip, which is
+    /// what keeps the two wordings identical instead of merely similar.
+    /// </summary>
+    private void DrawRecommendationDetail(RecommendationSlot slot)
+    {
         // ── Action line ───────────────────────────────────────────────────
-        if (slot.InventoryGem != null)
+        if (slot.BlockedReason != null)
+        {
+            // Being outranked is the plan working, not a fault: the sockets hold higher-priority
+            // supports and this one is next in line. Say so plainly instead of raising an error.
+            if (slot.Block == BlockKind.Outranked)
+            {
+                ImGui.TextColored(ColNone, "  Waiting for a socket");
+                ImGui.TextWrapped($"  {slot.BlockedReason}");
+            }
+            else
+            {
+                ImGui.TextColored(ColErr, "  [!] Blocked");
+                ImGui.TextWrapped($"  {slot.BlockedReason}");
+            }
+        }
+        else if (slot.InventoryGem != null)
         {
             ImGui.TextColored(TypeColor(slot.BuildGem.Type),
                 $"  Equip from inventory  Lv.{slot.InventoryGem.Level}");
@@ -279,9 +374,76 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         {
             ImGui.TextColored(ColErr, $"  Remove: {slot.SupportToRemove}");
         }
+    }
 
-        ImGui.Separator();
-        DrawProgress(player);
+    /// <summary>
+    /// One-line rendering: marker, gem, target skill, level delta, a -1 when a support has to come
+    /// out, and an (i) carrying the full text. Continues the nav row, so it opens with SameLine.
+    ///
+    /// ASCII only — ImGui's default font atlas stops at U+00FF, so arrows and icon glyphs draw as
+    /// blank boxes.
+    /// </summary>
+    private void DrawCompactLine(RecommendationSlot slot)
+    {
+        var colour = TypeColor(slot.BuildGem.Type);
+
+        // Brightness carries "is there something to do here", which is the question you are asking
+        // while playing. Gem type keeps the colour only while the row is actionable; once it is
+        // just news, the whole row goes grey so it reads as skippable at a glance.
+        var actionable = slot.BlockedReason == null;
+
+        void Seg(string text, Vector4 segColour)
+        {
+            ImGui.SameLine();
+            if (actionable) ImGui.TextColored(segColour, text);
+            else            ImGui.TextDisabled(text);
+        }
+
+        Seg($" {SlotVerb(slot)} ", ColNone);
+        Seg(slot.BuildGem.Label, colour);
+
+        if (GemRules.IsSupport(slot.BuildGem) && !string.IsNullOrWhiteSpace(slot.BuildGem.TargetSkill))
+            Seg($"> {slot.BuildGem.TargetSkill}", ColNone);
+
+        // For an upgrade the level delta is the whole point, so it stays on the line.
+        if (slot.IsUpgrade)
+        {
+            var to = slot.InventoryGem?.Level ?? slot.UncutToUse?.Level;
+            if (to != null)
+                Seg($" Lv.{slot.CurrentEquippedLevel}>{to}", ColNone);
+        }
+
+        // Losing a socketed support is destructive, so it is never hidden behind the tooltip, and
+        // it names the gem rather than just counting it. Amber, not red: this is a cost of the
+        // action, and red made it look like something had gone wrong.
+        if (!string.IsNullOrWhiteSpace(slot.SupportToRemove))
+            Seg($" -{slot.SupportToRemove}", ColGold);
+
+        ImGui.SameLine();
+        ImGui.TextDisabled(" (i)");
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.BeginTooltip();
+            // Without a wrap position the TextWrapped reasons stretch the tooltip off-screen.
+            ImGui.PushTextWrapPos(ImGui.GetFontSize() * 25f);
+            ImGui.TextColored(colour, slot.BuildGem.Label);
+            DrawRecommendationDetail(slot);
+            ImGui.PopTextWrapPos();
+            ImGui.EndTooltip();
+        }
+    }
+
+    /// <summary>
+    /// Flips compact mode when the item just drawn is clicked. ImGui text is not a hit-target on
+    /// its own, so this is the hover idiom used elsewhere in the plugin.
+    /// </summary>
+    private void ToggleCompactIfClicked(string hint)
+    {
+        if (!ImGui.IsItemHovered()) return;
+
+        ImGui.SetTooltip(hint);
+        if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+            Settings.CompactMode.Value = !Settings.CompactMode.Value;
     }
 
     private void DrawProgress(PlayerState player)
@@ -300,8 +462,15 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (_build == null) return [];
 
         var charLevel = player.CharacterLevel;
+
+        // The support tier table forecasts when an uncut support of each tier turns up; it is
+        // not a property of the item. A support sitting in the bag has already outrun the
+        // forecast and can be spent now, so it stays in the pool whatever the character level.
+        // Skill and spirit uncut gems keep their gate — those tiers carry a real level
+        // requirement on the gem they create.
         var uncutPool = ScanInventoryUncutGems()
-            .Where(u => charLevel >= RequiredLevelForTier(u.Level))
+            .Where(u => IsSupportType(u.Type)
+                     || charLevel >= _levels.RequiredLevelForUncut(u.Type, u.Level))
             .ToList();
 
         // Family suppression: for each family+targetSkill group, only the
@@ -317,6 +486,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             if (buildGem.ItemOnly) continue;  // obtained from items only; cannot be crafted
             if (IsGemSatisfied(player, buildGem)) continue;
             if (!RecommendationEngine.MeetsCharLevelCondition(buildGem, charLevel)) continue;
+            if (!MeetsGemLevelRequirement(buildGem, charLevel, player, uncutPool)) continue;
             if (suppressedByFamily.Contains(buildGem.Id)) continue;
 
             var equippedInfo = player.EquippedSkillGems
@@ -331,6 +501,20 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         var slots         = new List<RecommendationSlot>();
         var remainingPool = uncutPool.ToList();
 
+        // Working copy of socket state. Allocations inside Pass 1 must see each other:
+        // reading FreeSockets straight off the frame snapshot hands the same single free
+        // socket to every support targeting that skill.
+        var socketState = player.EquippedSkillGems.ToDictionary(
+            e => e.Name,
+            e => new EquippedSkillGemInfo
+            {
+                Name            = e.Name,
+                Level           = e.Level,
+                MaxSockets      = e.MaxSockets,
+                CurrentSupports = [.. e.CurrentSupports],
+            },
+            StringComparer.OrdinalIgnoreCase);
+
         // Pass 1: allocate to missing gems
         // Inventory gems are checked first (no uncut cost); fall back to uncut pool.
         // Highest uncut level wins so higher-priority build gems get the best gems.
@@ -340,8 +524,17 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (buildGem.Type.Equals("support", StringComparison.OrdinalIgnoreCase))
             {
-                if (!TryGetSupportSlot(buildGem, player, out supportToRemove))
+                if (!TryGetSupportSlot(buildGem, socketState, out supportToRemove,
+                                       out var blocked, out var blockKind))
+                {
+                    // Keep an actionable block in the list rather than dropping it. Silently
+                    // removing a gem you ranked highly makes a lower-priority one look like it
+                    // jumped the queue, with nothing on screen explaining why. Blocks that
+                    // cannot be acted on are dropped instead — see ShouldReportBlock.
+                    if (ShouldReportBlock(buildGem, blockKind, player, remainingPool))
+                        slots.Add(new RecommendationSlot(buildGem, null, false, 0, null, null, blocked, blockKind));
                     continue;
+                }
             }
 
             // Prefer equipping an existing inventory gem over creating from an uncut
@@ -352,6 +545,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (invGem != null)
             {
+                ReserveSocket(socketState, buildGem, supportToRemove);
                 slots.Add(new RecommendationSlot(buildGem, null, false, 0, supportToRemove, invGem));
                 continue;
             }
@@ -369,17 +563,21 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (uncut == null) continue;
 
+            ReserveSocket(socketState, buildGem, supportToRemove);
             remainingPool.Remove(uncut);
             slots.Add(new RecommendationSlot(buildGem, uncut, false, 0, supportToRemove));
         }
 
-        // Pass 2: allocate remaining uncut gems to upgrades (use highest available)
+        // Pass 2: allocate remaining uncut gems to upgrades (use highest available,
+        // but never past maxGemLevel — overshooting the cap defeats the point of setting it)
         foreach (var (buildGem, equippedInfo) in upgrades)
         {
+            var cap = buildGem.MaxGemLevel ?? int.MaxValue;
+
             // Check for a better version of this gem already in inventory
             var invGem = player.InventoryGems
                 .Where(g => g.Name.Equals(buildGem.Id, StringComparison.OrdinalIgnoreCase))
-                .Where(g => g.Level > equippedInfo.Level)
+                .Where(g => g.Level > equippedInfo.Level && g.Level <= cap)
                 .OrderByDescending(g => g.Level)
                 .FirstOrDefault();
 
@@ -391,7 +589,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             var uncut = remainingPool
                 .Where(u => u.Type.Equals(buildGem.Type, StringComparison.OrdinalIgnoreCase))
-                .Where(u => u.Level > equippedInfo.Level)
+                .Where(u => u.Level > equippedInfo.Level && u.Level <= cap)
                 .OrderByDescending(u => u.Level)
                 .FirstOrDefault();
 
@@ -402,7 +600,9 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         }
 
         // Pass 3: offer upgrades for already-completed gems using leftover uncut gems.
-        // maxGemLevel is intentionally ignored here — it is a "done" threshold, not an upgrade cap.
+        // maxGemLevel is a hard cap, not merely a "done" threshold: a gem that has reached
+        // it is finished and gets no further offers, and no upgrade may push a gem past it.
+        // Gems with no cap are unaffected and still soak up leftover uncut gems.
         foreach (var buildGem in _build.Gems)
         {
             if (buildGem.ItemOnly) continue;
@@ -417,10 +617,14 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (equippedInfo == null) continue;
 
+            // Already at (or past) the requested level — this gem is finished.
+            var cap = buildGem.MaxGemLevel ?? int.MaxValue;
+            if (equippedInfo.Level >= cap) continue;
+
             // Check for a better inventory copy first
             var invGem = player.InventoryGems
                 .Where(g => g.Name.Equals(buildGem.Id, StringComparison.OrdinalIgnoreCase))
-                .Where(g => g.Level > equippedInfo.Level)
+                .Where(g => g.Level > equippedInfo.Level && g.Level <= cap)
                 .OrderByDescending(g => g.Level)
                 .FirstOrDefault();
 
@@ -432,7 +636,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             var uncut = remainingPool
                 .Where(u => u.Type.Equals(buildGem.Type, StringComparison.OrdinalIgnoreCase))
-                .Where(u => u.Level > equippedInfo.Level)
+                .Where(u => u.Level > equippedInfo.Level && u.Level <= cap)
                 .OrderByDescending(u => u.Level)
                 .FirstOrDefault();
 
@@ -442,32 +646,82 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             slots.Add(new RecommendationSlot(buildGem, uncut, true, equippedInfo.Level, null));
         }
 
-        // Sort by priority category, then by build order within each category.
-        // Cat 0 = equip from inventory, no clearing needed  (ready to slot)
-        // Cat 1 = equip from inventory, needs socket clear
-        // Cat 2 = prioritizeOverEmptySockets                (create/upgrade, high priority)
-        // Cat 3 = new gem, socket is free                   (create from uncut)
-        // Cat 4 = new gem but needs support removal         (support swap)
-        // Cat 5 = skill/spirit upgrade (below maxGemLevel or beyond)
+        // Build order IS priority (README: "The order of entries inside the gems array
+        // defines priority"). The only things allowed above it are actions that cost no
+        // uncut gem — equipping a copy already in your bag competes for no resource, so
+        // burying it behind 30 gems you cannot afford yet helps nobody.
+        //
+        // Three bands, in order: gems you do not have, gems you are improving, then things you
+        // cannot act on at all. Build rank only breaks ties inside a band.
+        //
+        //   NEW GEM          Cat 0 = equip from inventory, socket already free
+        //                    Cat 1 = equip from inventory, needs a socket cleared
+        //                    Cat 2 = prioritizeOverEmptySockets — per-gem "pin above the rest"
+        //                    Cat 3 = everything else, e.g. create from an uncut gem
+        //
+        //   UPGRADE          Cat 4..7 = the same four, for a gem already equipped
+        //
+        //   NOT ACTIONABLE   Cat 8 = blocked — a problem you may be able to fix
+        //                    Cat 9 = waiting for a socket — correct and queued, nothing to do
+        //
+        // A missing gem is a capability you do not have yet; an upgrade is one you already have,
+        // only smaller. So every new gem outranks every upgrade, and prioritizeOverEmptySockets
+        // pins within a band rather than across it — it cannot lift an upgrade over a gem you
+        // are still missing.
+        //
+        // Likewise a high-priority gem you can do nothing about is not the next thing to do, so
+        // it must not sit above one you can: that is what put two "waiting for socket" notes
+        // ahead of a free socket to fill. Among those, a fixable problem beats a passive wait.
+        //
+        // Note this deliberately does not promote "socket is free" over "needs a support
+        // removed"; that reordering is what made a gem at index 16 outrank one at index 11.
         slots.Sort((a, b) =>
         {
-            static int Category(RecommendationSlot s)
-            {
-                var fromInv = s.InventoryGem != null;
-                if (fromInv && s.SupportToRemove == null) return 0;
-                if (fromInv) return 1;
-                if (s.BuildGem.PrioritizeOverEmptySockets) return 2;
-                if (s.IsUpgrade) return 5;
-                if (s.SupportToRemove != null) return 4;
-                return 3;
-            }
-
-            var catDiff = Category(a) - Category(b);
+            var catDiff = SlotCategory(a) - SlotCategory(b);
             if (catDiff != 0) return catDiff;
             return _build.Gems.IndexOf(a.BuildGem) - _build.Gems.IndexOf(b.BuildGem);
         });
 
         return slots;
+    }
+
+    /// <summary>
+    /// Sort band for a recommendation — see the category table in BuildRecommendations.
+    /// Lower sorts first; build order breaks ties within a band.
+    /// </summary>
+    private static int SlotCategory(RecommendationSlot s)
+    {
+        if (s.BlockedReason != null)
+            return s.Block == BlockKind.Outranked ? 9 : 8;
+
+        // Missing gems occupy 0..3, upgrades the same four one band down.
+        var band = s.IsUpgrade ? 4 : 0;
+
+        if (s.InventoryGem != null) return band + (s.SupportToRemove == null ? 0 : 1);
+        if (s.BuildGem.PrioritizeOverEmptySockets) return band + 2;
+        return band + 3;
+    }
+
+    /// <summary>
+    /// What to do about this slot, for compact mode. Names the item you reach for, so the verb is
+    /// the first thing you act on: USE spends an uncut gem, EQUIP takes a created copy already in
+    /// the bag, UPG levels up something equipped. WAIT and BLOCK are not actions.
+    ///
+    /// UPG deliberately wins over EQUIP for an upgrade sourced from inventory — there the level
+    /// delta is the content, not where the gem came from.
+    ///
+    /// There is no SWAP: a removal is shown by naming the gem being dropped, which says more and
+    /// keeps the verb about the source. Draws the same distinction as <see cref="SlotCategory"/>'s
+    /// bands, so the two must be changed together.
+    /// </summary>
+    private static string SlotVerb(RecommendationSlot s)
+    {
+        if (s.BlockedReason != null)
+            return s.Block == BlockKind.Outranked ? "WAIT " : "BLOCK";
+
+        if (s.IsUpgrade)             return "UPG  ";
+        if (s.InventoryGem != null)  return "EQUIP";
+        return "USE  ";
     }
 
     // Support gems with a targetSkill are only "satisfied" when that specific support is
@@ -495,7 +749,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         var familyGroups = _build.Gems
             .GroupBy(g => (
-                Base:   GetFamilyBaseName(g.Id).ToLowerInvariant(),
+                Base:   GemRules.GetFamilyBaseName(g.Id).ToLowerInvariant(),
                 Target: g.TargetSkill?.ToLowerInvariant() ?? ""))
             .Where(g => g.Count() > 1); // single-member groups are not families
 
@@ -522,14 +776,9 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                 }
 
                 if (!RecommendationEngine.MeetsCharLevelCondition(gem, charLevel)) continue;
+                if (!MeetsGemLevelRequirement(gem, charLevel, player, uncutPool)) continue;
 
-                var inInventory = player.InventoryGems
-                    .Any(inv => inv.Name.Equals(gem.Id, StringComparison.OrdinalIgnoreCase));
-                var craftable = uncutPool
-                    .Any(u => u.Type.Equals(gem.Type, StringComparison.OrdinalIgnoreCase)
-                           && u.Level >= (gem.RequiredGemLevel ?? 1));
-
-                if (inInventory || craftable)
+                if (HasObtainableSource(gem, player, uncutPool))
                 {
                     winner = gem;
                     break;
@@ -552,26 +801,143 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
     // ── Support socket helpers ────────────────────────────────────────────────
 
-    private bool TryGetSupportSlot(GemEntry supportGem, PlayerState player, out string? supportToRemove)
+    /// <summary>
+    /// Decides whether <paramref name="supportGem"/> can be socketed, reading and honouring
+    /// <paramref name="socketState"/> — the running copy Pass 1 mutates as it allocates.
+    /// On failure <paramref name="blockedReason"/> explains why, so the gem can be shown as
+    /// blocked instead of silently vanishing from the list.
+    /// </summary>
+    private bool TryGetSupportSlot(
+        GemEntry supportGem,
+        Dictionary<string, EquippedSkillGemInfo> socketState,
+        out string? supportToRemove,
+        out string? blockedReason,
+        out BlockKind blockKind)
     {
         supportToRemove = null;
-        if (string.IsNullOrWhiteSpace(supportGem.TargetSkill)) return false;
+        blockedReason   = null;
+        blockKind       = default;
 
-        var targetSkill = player.EquippedSkillGems
-            .FirstOrDefault(e => e.Name.Equals(supportGem.TargetSkill, StringComparison.OrdinalIgnoreCase));
+        if (string.IsNullOrWhiteSpace(supportGem.TargetSkill))
+        {
+            blockedReason = "no targetSkill set";
+            blockKind     = BlockKind.NoTargetSkill;
+            return false;
+        }
 
-        if (targetSkill == null) return false;
+        if (!socketState.TryGetValue(supportGem.TargetSkill, out var targetSkill))
+        {
+            blockedReason = $"'{supportGem.TargetSkill}' is not equipped";
+            blockKind     = BlockKind.TargetNotEquipped;
+            return false;
+        }
 
         if (targetSkill.FreeSockets > 0) return true;
 
-        // All sockets used — look for something removable:
+        // All sockets used — look for something removable, cheapest sacrifice first:
         // 1. A support not in the build plan at all
         supportToRemove = FindNonBuildSupportToRemove(targetSkill);
         if (supportToRemove != null) return true;
 
         // 2. A lower-priority family member being superseded by this gem
         supportToRemove = FindFamilyMemberToReplace(supportGem, targetSkill);
-        return supportToRemove != null;
+        if (supportToRemove != null) return true;
+
+        // 3. Any lower-priority build support on this skill. Build order is priority, so a
+        //    support that outranks one already socketed is entitled to take its place.
+        supportToRemove = FindLowerPrioritySupportToReplace(supportGem, targetSkill);
+        if (supportToRemove != null) return true;
+
+        // Nothing may be evicted. If that is because every socketed support outranks this one,
+        // the plan is simply ahead of the socket count — a wait, not a fault.
+        if (IsOutrankedByAllSocketed(supportGem, targetSkill))
+        {
+            // ASCII only: ImGui's default font atlas stops at U+00FF, so an em-dash here draws
+            // as a blank box in game.
+            blockedReason = $"needs socket {targetSkill.CurrentSupports.Count + 1} on "
+                          + $"'{targetSkill.Name}' - held by {string.Join(", ", targetSkill.CurrentSupports)}";
+            blockKind     = BlockKind.Outranked;
+            return false;
+        }
+
+        blockedReason = $"'{targetSkill.Name}' has no free socket and nothing removable";
+        blockKind     = BlockKind.NoFreeSocket;
+        return false;
+    }
+
+    /// <summary>
+    /// Decides whether a block is worth putting on screen. A block only means something if the
+    /// player can act on it now, so two cases are filtered out as noise:
+    ///
+    ///   * No gem to slot anyway. Pass 1 skips an unobtainable support silently when it is not
+    ///     blocked, so warning about the socket for one that cannot even be created yet raises
+    ///     a problem the player would never otherwise have heard about, and cannot fix.
+    ///   * The target skill is itself still a pending build gem. That block resolves itself the
+    ///     moment the skill is acquired, and the skill already has its own entry saying to get
+    ///     it. (A target skill absent from the build entirely is still reported — that one is a
+    ///     genuine build-data problem.)
+    ///
+    /// <see cref="BlockKind.Outranked"/> is not filtered here: it is a normal wait rather than a
+    /// problem, and the gem stays listed so you can see it is queued. The overlay words it
+    /// differently — see the draw code.
+    /// </summary>
+    private bool ShouldReportBlock(
+        GemEntry supportGem,
+        BlockKind kind,
+        PlayerState player,
+        IEnumerable<UncutGemInfo> availablePool)
+    {
+        if (!Settings.ShowBlockedGems.Value) return false;
+        if (!HasObtainableSource(supportGem, player, availablePool)) return false;
+
+        if (kind == BlockKind.TargetNotEquipped && IsInBuild(supportGem.TargetSkill))
+            return false;
+
+        return true;
+    }
+
+    /// <summary>
+    /// True if the gem could be created right now — a copy already sits in inventory, or the
+    /// available uncut pool holds one of the right type at a high enough level.
+    /// </summary>
+    private static bool HasObtainableSource(
+        GemEntry gem,
+        PlayerState player,
+        IEnumerable<UncutGemInfo> availablePool)
+    {
+        var inInventory = player.InventoryGems
+            .Any(inv => inv.Name.Equals(gem.Id, StringComparison.OrdinalIgnoreCase));
+
+        var craftable = availablePool
+            .Any(u => u.Type.Equals(gem.Type, StringComparison.OrdinalIgnoreCase)
+                   && u.Level >= (gem.RequiredGemLevel ?? 1));
+
+        return inInventory || craftable;
+    }
+
+    /// <summary>True if the build plan contains a gem with this id.</summary>
+    private bool IsInBuild(string? gemId) =>
+        !string.IsNullOrWhiteSpace(gemId) &&
+        (_build?.Gems.Any(g => g.Id.Equals(gemId, StringComparison.OrdinalIgnoreCase)) ?? false);
+
+    /// <summary>
+    /// Books the socket this recommendation will occupy, so later gems in the same pass see
+    /// it as taken. Without this every support aimed at one skill is handed the same slot.
+    /// </summary>
+    private static void ReserveSocket(
+        Dictionary<string, EquippedSkillGemInfo> socketState,
+        GemEntry supportGem,
+        string? supportToRemove)
+    {
+        if (!GemRules.IsSupport(supportGem) || string.IsNullOrWhiteSpace(supportGem.TargetSkill))
+            return;
+        if (!socketState.TryGetValue(supportGem.TargetSkill, out var info)) return;
+
+        if (supportToRemove != null)
+            info.CurrentSupports.RemoveAll(x =>
+                x.Equals(supportToRemove, StringComparison.OrdinalIgnoreCase));
+
+        info.CurrentSupports.Add(supportGem.Id);
     }
 
     private string? FindNonBuildSupportToRemove(EquippedSkillGemInfo skillInfo)
@@ -594,17 +960,89 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     {
         if (_build == null) return null;
 
-        var myBase = GetFamilyBaseName(supportGem.Id);
+        var myBase = GemRules.GetFamilyBaseName(supportGem.Id);
         var myTier = supportGem.RequiredGemLevel ?? 1;
 
         var lowerTierIds = _build.Gems
-            .Where(g => GetFamilyBaseName(g.Id).Equals(myBase, StringComparison.OrdinalIgnoreCase)
+            .Where(g => GemRules.GetFamilyBaseName(g.Id).Equals(myBase, StringComparison.OrdinalIgnoreCase)
                      && (g.TargetSkill?.Equals(skillInfo.Name, StringComparison.OrdinalIgnoreCase) ?? false)
                      && (g.RequiredGemLevel ?? 1) < myTier)
             .Select(g => g.Id)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         return skillInfo.CurrentSupports.FirstOrDefault(lowerTierIds.Contains);
+    }
+
+    /// <summary>
+    /// Finds the socketed build support that <paramref name="supportGem"/> should displace: the
+    /// lowest-priority one it outranks, or null if it outranks none of them.
+    ///
+    /// Build order is priority (README), so a support listed above one already in a socket is
+    /// entitled to that socket. The *lowest* ranked occupant is chosen rather than the first
+    /// match, so the gem you lose is always the one you cared about least.
+    ///
+    /// This cannot oscillate: only a strictly lower-ranked gem is ever removed, so the gem that
+    /// was displaced can never turn round and displace the gem that took its socket.
+    /// </summary>
+    private string? FindLowerPrioritySupportToReplace(GemEntry supportGem, EquippedSkillGemInfo skillInfo)
+    {
+        if (_build == null) return null;
+
+        var myRank = _build.Gems.IndexOf(supportGem);
+        if (myRank < 0) return null;
+
+        string? worst     = null;
+        var     worstRank = myRank;
+
+        foreach (var socketed in skillInfo.CurrentSupports)
+        {
+            var rank = SocketedBuildRank(socketed, skillInfo.Name);
+            if (rank > worstRank)
+            {
+                worstRank = rank;
+                worst     = socketed;
+            }
+        }
+
+        return worst;
+    }
+
+    /// <summary>
+    /// True when every socketed support is a build support for this skill that ranks above
+    /// <paramref name="supportGem"/> — i.e. the sockets are correctly occupied and this gem is
+    /// simply next in the queue. An occupant that cannot be resolved to a build entry does not
+    /// count, since that is a state <see cref="FindNonBuildSupportToRemove"/> should have handled.
+    /// </summary>
+    private bool IsOutrankedByAllSocketed(GemEntry supportGem, EquippedSkillGemInfo skillInfo)
+    {
+        if (_build == null || skillInfo.CurrentSupports.Count == 0) return false;
+
+        var myRank = _build.Gems.IndexOf(supportGem);
+        if (myRank < 0) return false;
+
+        foreach (var socketed in skillInfo.CurrentSupports)
+        {
+            var rank = SocketedBuildRank(socketed, skillInfo.Name);
+            if (rank < 0 || rank > myRank) return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Build-order rank of a socketed support id, matched on id *and* target skill the same way
+    /// <see cref="FindNonBuildSupportToRemove"/> matches. -1 when it is not a build support here.
+    /// </summary>
+    private int SocketedBuildRank(string socketedId, string skillName)
+    {
+        if (_build == null) return -1;
+
+        var entry = _build.Gems.FirstOrDefault(g =>
+            GemRules.IsSupport(g) &&
+            g.Id.Equals(socketedId, StringComparison.OrdinalIgnoreCase) &&
+            (g.TargetSkill?.Equals(skillName, StringComparison.OrdinalIgnoreCase) ?? false));
+
+        return entry == null ? -1 : _build.Gems.IndexOf(entry);
     }
 
     // ── Inventory scan ────────────────────────────────────────────────────────
@@ -932,8 +1370,52 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     private void ReloadAll()
     {
         LoadGemDatabase();
+        PushMasterLevels();
         LoadBuildsFolder();
     }
+
+    // ── Level sources ─────────────────────────────────────────────────────────
+
+    /// <summary>Pushes the CSV MinLevel column into the resolver as the master table.</summary>
+    private void PushMasterLevels()
+    {
+        var master = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var d in _database)
+            if (d.MinLevel > 0 && !string.IsNullOrWhiteSpace(d.GemName))
+                master[d.GemName] = d.MinLevel;
+        _levels.SetMasterLevels(master);
+    }
+
+    /// <summary>
+    /// True when the character can put this gem to use now.
+    ///
+    /// The timeline and the recommender resolve levels through the same
+    /// <see cref="GemLevelResolver"/>, but they answer different questions and diverge here
+    /// on purpose. For a support the tier table is a forecast — "a T2 uncut support turns up
+    /// around level 16" — which the timeline needs because it plans over levels it cannot
+    /// observe. The recommender can see the bag: holding the gem disproves the forecast, so a
+    /// support gated only by the tier table is admitted as soon as it is really obtainable.
+    ///
+    /// A hand-authored MinLevel from the CSV is a per-gem requirement rather than a forecast,
+    /// so it is never lifted — hence the check on <see cref="GemLevelSource"/>.
+    /// </summary>
+    private bool MeetsGemLevelRequirement(
+        GemEntry gem,
+        int charLevel,
+        PlayerState player,
+        IEnumerable<UncutGemInfo> availablePool)
+    {
+        var required = _levels.Explain(gem.Id, gem.Type, gem.RequiredGemLevel ?? 1);
+
+        if (required.Source == GemLevelSource.SupportTable
+            && HasObtainableSource(gem, player, availablePool))
+            return true;
+
+        return charLevel >= required.Level;
+    }
+
+    private static bool IsSupportType(string? type)
+        => type != null && type.Equals("support", StringComparison.OrdinalIgnoreCase);
 
     // ── .build import ─────────────────────────────────────────────────────────
 
@@ -950,6 +1432,20 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         catch { return []; }
     }
 
+    /// <summary>
+    /// The character level a .build file's name implies for everything inside it, or 0 when
+    /// it names no band. The file name wins; the build's own <c>name</c> field is a fallback
+    /// for files renamed after export (and carries the untruncated title).
+    /// </summary>
+    private int DotBuildLevelFloor(string path, DotBuildFile file)
+    {
+        if (!Settings.ImportInferLevelFromName) return 0;
+
+        var hint = BuildFileNames.LevelHint(System.IO.Path.GetFileNameWithoutExtension(path), _levels)
+                ?? BuildFileNames.LevelHint(file.Name, _levels);
+        return hint?.Level ?? 0;
+    }
+
     // Merges one or more .build files and writes a single .json build.
     // Returns null on success, or an error string on failure.
     public string? ImportDotBuildFiles(string[] paths)
@@ -958,52 +1454,20 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         {
             if (paths.Length == 0) return "No files selected.";
 
-            var allDotBuilds = new List<DotBuildFile>();
+            SyncGemLevels(); // act -> level goes through the support tier table
+
+            // Each file is one level band, and only its NAME says which — see BuildFileNames.
+            // The floor travels with the file, so a gem appearing in several of them keeps the
+            // earliest band it was seen in.
+            var sources = new List<DotBuildMerge.Source>();
             foreach (var p in paths)
             {
                 var db = JsonConvert.DeserializeObject<DotBuildFile>(File.ReadAllText(p));
-                if (db != null) allDotBuilds.Add(db);
+                if (db != null) sources.Add(new DotBuildMerge.Source(db, DotBuildLevelFloor(p, db)));
             }
-            if (allDotBuilds.Count == 0) return "No valid .build files found.";
+            if (sources.Count == 0) return "No valid .build files found.";
 
-            // Merge skills: group by ID, take min of level_interval[0] and max of [1],
-            // union support_skills (by ID with same merge rule).
-            var mergedSkills = allDotBuilds
-                .SelectMany(b => b.Skills)
-                .GroupBy(s => s.Id, StringComparer.OrdinalIgnoreCase)
-                .Select(group =>
-                {
-                    var list = group.ToList();
-                    var mergedSupports = list
-                        .SelectMany(s => s.SupportSkills)
-                        .GroupBy(s => s.Id, StringComparer.OrdinalIgnoreCase)
-                        .Select(sg =>
-                        {
-                            var sl = sg.ToList();
-                            return new DotBuildSkill
-                            {
-                                Id            = sg.Key,
-                                LevelInterval =
-                                [
-                                    sl.Min(s => s.LevelInterval.Count > 0 ? s.LevelInterval[0] : 0),
-                                    sl.Max(s => s.LevelInterval.Count > 1 ? s.LevelInterval[1] : 100),
-                                ],
-                            };
-                        })
-                        .ToList();
-
-                    return new DotBuildSkill
-                    {
-                        Id            = group.Key,
-                        LevelInterval =
-                        [
-                            list.Min(s => s.LevelInterval.Count > 0 ? s.LevelInterval[0] : 0),
-                            list.Max(s => s.LevelInterval.Count > 1 ? s.LevelInterval[1] : 100),
-                        ],
-                        SupportSkills = mergedSupports,
-                    };
-                })
-                .ToList();
+            var mergedSkills = DotBuildMerge.MergeSkills(sources);
 
             var gems = new List<GemEntry>();
             foreach (var skill in mergedSkills)
@@ -1044,12 +1508,12 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             }
 
             if (gems.Count == 0)
-                return "No gems could be resolved — make sure the game files are loaded.";
+                return "No gems could be resolved - make sure the game files are loaded.";
 
             string buildName;
             if (paths.Length == 1)
             {
-                var name = allDotBuilds[0].Name;
+                var name = sources[0].Build.Name;
                 buildName = string.IsNullOrWhiteSpace(name)
                     ? System.IO.Path.GetFileNameWithoutExtension(paths[0])
                     : SanitizeFilename(name);

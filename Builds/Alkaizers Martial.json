@@ -1,0 +1,400 @@
+{
+  "gems": [
+    {
+      "id": "Frozen Locus",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frozen Locus"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cold Attunement"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 0,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area I"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Glacial Cascade",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Glacial Cascade"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Concentrated Area"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Elemental Focus",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Focus"
+    },
+    {
+      "id": "Longshot II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Longshot II"
+    },
+    {
+      "id": "Herald of Ice",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Herald of Ice"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area I"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Herald of Ice",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Cold Attunement"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Pounce"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Rage I"
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 23,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Freezing Mark"
+    },
+    {
+      "id": "Mark for Death II",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Pounce",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mark for Death II"
+    },
+    {
+      "id": "Quarterstaff Strike",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Quarterstaff Strike"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Quarterstaff Strike",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Freeze",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Freeze"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Frost Bomb"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 1,
+      "targetSkill": "Frost Bomb",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Potent Exposure"
+    },
+    {
+      "id": "Time of Need",
+      "type": "spirit",
+      "requiredGemLevel": 8,
+      "minCharLevel": 27,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Time of Need"
+    },
+    {
+      "id": "Clarity I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Time of Need",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Clarity I"
+    },
+    {
+      "id": "Attrition",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Attrition"
+    },
+    {
+      "id": "Whirling Assault",
+      "type": "skill",
+      "requiredGemLevel": 11,
+      "minCharLevel": 42,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Whirling Assault"
+    },
+    {
+      "id": "Heft",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Assault",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heft"
+    },
+    {
+      "id": "Heavy Swing",
+      "type": "support",
+      "requiredGemLevel": 4,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Assault",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Heavy Swing"
+    },
+    {
+      "id": "Ancestral Call II",
+      "type": "support",
+      "requiredGemLevel": 5,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Assault",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Ancestral Call II"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Whirling Assault",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Magnified Area II"
+    },
+    {
+      "id": "Tempest Bell",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "minCharLevel": 7,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Tempest Bell"
+    },
+    {
+      "id": "Overabundance I",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Tempest Bell",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Overabundance I"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Tempest Bell",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament I"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "minCharLevel": 0,
+      "targetSkill": "Tempest Bell",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Elemental Armament II"
+    },
+    {
+      "id": "Lightning Attunement",
+      "type": "support",
+      "requiredGemLevel": 1,
+      "minCharLevel": 1,
+      "targetSkill": "Tempest Bell",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Lightning Attunement"
+    },
+    {
+      "id": "Mantra of Destruction",
+      "type": "skill",
+      "requiredGemLevel": 9,
+      "minCharLevel": 32,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Mantra of Destruction"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 1,
+      "targetSkill": "Mantra of Destruction",
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Prolonged Duration II"
+    },
+    {
+      "id": "Herald of Ash",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "minCharLevel": 11,
+      "prioritizeOverEmptySockets": false,
+      "ItemOnly": false,
+      "Label": "Herald of Ash"
+    }
+  ]
+}
