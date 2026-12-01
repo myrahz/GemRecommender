@@ -11,10 +11,10 @@ public class GemRecommenderSettings : ISettings
     public ToggleNode Enable { get; set; } = new(true);
 
     // ── Overlay appearance ────────────────────────────────────────────────────
-    public RangeNode<int> WindowX         { get; set; } = new(10,  0, 4000);
-    public RangeNode<int> WindowY         { get; set; } = new(300, 0, 4000);
-    public RangeNode<int> WindowWidth     { get; set; } = new(340, 120, 900);
-    public RangeNode<int> BackgroundPadding { get; set; } = new(8,  0, 40);
+    public RangeNode<int> WindowX         { get; set; } = new(0,   0, 4000);
+    public RangeNode<int> WindowY         { get; set; } = new(85,  0, 4000);
+    public RangeNode<int> WindowWidth     { get; set; } = new(352, 120, 900);
+    public RangeNode<int> BackgroundPadding { get; set; } = new(3,  0, 40);
 
     public ColorNode BackgroundColor  { get; set; } = new(Color.FromArgb(215, 12, 12, 12));
     public ColorNode DefaultTextColor { get; set; } = new(Color.FromArgb(220, 220, 220));
@@ -29,10 +29,21 @@ public class GemRecommenderSettings : ISettings
     // suppresses blocks you could not act on yet.
     public ToggleNode ShowBlockedGems { get; set; } = new(true);
 
+    // Block a recommendation when your Str / Dex / Int cannot support the gem: a skill or
+    // spirit gem needs enough of its attribute for its level, and you may socket one support
+    // of a colour per 5 points of that attribute. Needs Data\gem_attributes.csv (the in-game
+    // "Export gem attributes" button writes it); without the file nothing is checked.
+    public ToggleNode CheckAttributeRequirements { get; set; } = new(true);
+
+    // Show "Stage N/M  Lv a-b  x/y in place" under the progress line: the band of the progression
+    // plan the character is in, and how many of that band's gems they already have. Hovering
+    // it opens the list of what is still missing.
+    public ToggleNode ShowStageLine { get; set; } = new(true);
+
     // Collapse each recommendation to a single marker-coded line, dropping the title, build
     // selector and progress counter. Hovering the (i) shows exactly what full mode would have
     // rendered. Also toggled by clicking the overlay title, or the n/m counter when compact.
-    public ToggleNode CompactMode { get; set; } = new(false);
+    public ToggleNode CompactMode { get; set; } = new(true);
 
     // ── Data file paths ───────────────────────────────────────────────────────
     public TextNode BuildsFolderPath   { get; set; } = new(@"Builds");
@@ -76,9 +87,14 @@ public class GemRecommenderSettings : ISettings
     public ToggleNode      DebugPlayerLevelMode  { get; set; } = new(false);
     public RangeNode<int>  DebugPlayerLevel      { get; set; } = new(1, 1, 100);
 
+    // DebugCaptureOverlay: opens a live window showing exactly what the equipped-skill-gem,
+    // inventory and uncut-gem scans read this frame — for verifying capture is working
+    // correctly (or diagnosing why it isn't) without digging through logs.
+    public ToggleNode DebugCaptureOverlay { get; set; } = new(false);
+
     // ── Inventory highlight ───────────────────────────────────────────────────
     public ColorNode      ColorBorder      { get; set; } = new(Color.DeepPink);
-    public RangeNode<int> BorderThickness  { get; set; } = new(5, 1, 10);
+    public RangeNode<int> BorderThickness  { get; set; } = new(3, 1, 10);
 
     // ── Gem-cutting window highlight ──────────────────────────────────────────
     // Master switch for the whole gem-cutting feature, clipboard included. It also decides
@@ -123,7 +139,7 @@ public class GemRecommenderSettings : ISettings
     // is a real requirement rather than a forecast: the advisor never overrides it.
     public RangeNode<int> SupportTier1MinLevel { get; set; } = new(1,  1, 100);
     public RangeNode<int> SupportTier2MinLevel { get; set; } = new(16, 1, 100);
-    public RangeNode<int> SupportTier3MinLevel { get; set; } = new(33, 1, 100);
+    public RangeNode<int> SupportTier3MinLevel { get; set; } = new(26, 1, 100);
     public RangeNode<int> SupportTier4MinLevel { get; set; } = new(46, 1, 100);
     public RangeNode<int> SupportTier5MinLevel { get; set; } = new(54, 1, 100);
 

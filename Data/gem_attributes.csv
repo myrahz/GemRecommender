@@ -1,0 +1,1121 @@
+Name;Str;Dex;Int
+Ice Nova;0;0;100
+Leap Slam;100;0;0
+Molten Crash;0;0;0
+Shield Charge;100;0;0
+Detonate Dead;0;0;100
+Volatile Dead;0;0;100
+Fire Attunement;100;0;0
+Rapid Attacks I;0;100;0
+Rapid Attacks II;0;100;0
+Rapid Attacks III;0;100;0
+Multishot I;0;100;0
+Multishot II;0;100;0
+Nova Projectiles I;0;100;0
+Projectile Acceleration I;0;100;0
+Projectile Acceleration II;0;100;0
+Projectile Acceleration III;0;100;0
+Cold Attunement;0;0;100
+Heightened Accuracy I;0;100;0
+Heightened Accuracy II;0;100;0
+Magnified Area I;0;0;100
+Magnified Area II;0;0;100
+Lightning Attunement;0;100;0
+Raise Zombie;0;0;100
+Efficiency I;100;0;0
+Efficiency II;100;0;0
+Supercritical;0;0;100
+Knockback;100;0;0
+Life Leech I;100;0;0
+Life Leech II;100;0;0
+Life Leech III;100;0;0
+Mana Leech;0;0;100
+Oisín's Oath;0;0;100
+Chaos Attunement;0;0;100
+Flicker Strike;0;50;50
+Spark;0;0;100
+Pierce I;0;100;0
+Pierce II;0;100;0
+Pierce III;0;100;0
+Spectre: {0};0;0;100
+Frost Wall;0;0;100
+Enervating Nova;0;0;100
+Heavy Swing;100;0;0
+Rapid Casting I;0;0;100
+Rapid Casting II;0;0;100
+Rapid Casting III;0;0;100
+Temporal Chains;0;0;100
+Enfeeble;0;0;100
+Sniper's Mark;0;100;0
+Despair;0;0;100
+Lightning Warp;0;0;100
+His Vile Intrusion;0;0;100
+Armour Breaker;100;0;0
+Rain of Arrows;0;100;0
+Concentrated Area;0;0;100
+Bloodlust;100;0;0
+Firestorm;0;0;100
+Falling Thunder;0;50;50
+Power Siphon;0;0;100
+Lightning Arrow;0;100;0
+Discipline;25;0;75
+Shockwave Totem;100;0;0
+Blind I;0;100;0
+Blind II;0;100;0
+Valako's Charge;0;0;0
+Arc;0;0;100
+Arctic Armour;0;0;100
+Fire Penetration I;100;0;0
+Fire Penetration II;100;0;0
+Cold Penetration;0;0;100
+Lightning Penetration;0;100;0
+Chain I;0;100;0
+Chain II;0;100;0
+Chain III;0;100;0
+Fork;0;100;0
+Flammability;0;0;100
+Hypothermia;0;0;100
+Conductivity;0;0;100
+Elemental Weakness;0;0;100
+Incinerate;0;0;100
+Spell Echo;0;0;100
+Elemental Army;0;0;100
+Projectile Deceleration I;0;100;0
+Projectile Deceleration II;0;100;0
+Vilenta's Propulsion;0;0;100
+Purity of Fire;25;0;75
+Purity of Ice;25;0;75
+Purity of Lightning;25;0;75
+Impurity;25;0;75
+Flameblast;0;0;100
+Barrage;0;100;0
+Ball Lightning;0;0;100
+Bone Offering;0;0;100
+Herald of Ash;100;0;0
+Herald of Ice;0;50;50
+Herald of Thunder;0;100;0
+Blasphemy;0;0;100
+Infernal Cry;100;0;0
+Ice Bite I;0;0;100
+Ice Bite II;0;0;100
+Bhatair's Vengeance;0;0;100
+Freeze;0;0;100
+Shock;0;100;0
+Shattering Spite;0;0;0
+Righteous Descent;0;0;0
+Rolling Magma;50;0;50
+Frost Bomb;0;0;100
+Orb of Storms;0;0;100
+Earthquake;100;0;0
+Contagion;0;0;100
+Wither;0;0;100
+Essence Drain;0;0;100
+Controlled Destruction;0;0;100
+Sunder;100;0;0
+Frostbolt;0;0;100
+Elemental Focus;0;0;100
+Dark Pact;0;0;100
+Abyssal Pact;0;0;100
+Skeletal Sniper;0;0;100
+Skeletal Reaver;0;0;100
+Skeletal Brute;0;0;100
+Skeletal Sniper;0;0;100
+Skeletal Frost Mage;0;0;100
+Skeletal Storm Mage;0;0;100
+Skeletal Arsonist;0;0;100
+Skeletal Cleric;0;0;100
+Azmerian Wolf;0;0;0
+Mist Raven;0;0;0
+Spiraling Conspiracy;0;0;100
+Wildfire;0;0;100
+Bleed I;100;0;0
+Bleed II;100;0;0
+Bleed III;100;0;0
+Bleed IV;100;0;0
+Poison I;0;100;0
+Poison II;0;100;0
+Poison III;0;100;0
+Maim;0;100;0
+Immolate;100;0;0
+Lasting Shock;0;100;0
+Brutality I;100;0;0
+Brutality II;100;0;0
+Brutality III;100;0;0
+Momentum;0;100;0
+Arcane Surge;0;0;100
+Vulnerability;0;0;100
+Withering Touch;0;0;100
+Soulrend;0;0;100
+Expand;0;0;100
+Unleash;0;0;100
+Zarokh's Revolt;0;0;100
+Close Combat I;0;100;0
+Close Combat II;0;100;0
+Rage I;100;0;0
+Rage II;100;0;0
+Rage III;100;0;0
+Plague Bearer;0;100;0
+Feeding Frenzy I;0;0;100
+Feeding Frenzy II;0;0;100
+Meat Shield I;100;0;0
+Meat Shield II;100;0;0
+Brutus' Brain;100;0;0
+Infernal Legion I;100;0;0
+Infernal Legion II;100;0;0
+Infernal Legion III;100;0;0
+Siege Ballista;50;50;0
+Second Wind I;0;100;0
+Second Wind II;0;100;0
+Second Wind III;0;100;0
+Seismic Cry;100;0;0
+Earthshatter;100;0;0
+Sigil of Power;0;0;100
+Rite of Restoration;0;0;0
+Flame Wall;0;0;100
+Impending Doom;0;0;100
+Hexblast;0;0;100
+Exsanguinate;0;0;100
+Reap;0;0;100
+Lifetap;100;0;0
+Atalui's Bloodletting;100;0;0
+Behead I;100;0;0
+Behead II;100;0;0
+Einhar's Beastrite;100;0;0
+Execute I;100;0;0
+Execute II;100;0;0
+Execute III;100;0;0
+Boneshatter;100;0;0
+Eye of Winter;0;0;100
+Tornado;50;0;50
+Overcharge;0;100;0
+Lightning Conduit;0;0;100
+Galvanic Field;0;0;100
+Volcanic Fissure;100;0;0
+Rapid Assault;0;100;0
+Disengage;0;100;0
+Blood Hunt;0;100;0
+Whirling Slash;0;100;0
+Spearfield;0;100;0
+Demon Magus;0;0;100
+Lightning Spear;0;100;0
+Glacial Lance;0;100;0
+Whirling Assault;0;50;50
+Rolling Slam;100;0;0
+Escape Shot;0;100;0
+Supercharged Slam;100;0;0
+Wind Blast;0;50;50
+Wave of Frost;0;50;50
+Ice Strike;0;50;50
+Jagged Ground I;100;0;0
+Jagged Ground II;100;0;0
+Inexorable Critical I;0;0;100
+Inexorable Critical II;0;0;100
+Ruthless;100;0;0
+Compressed Duration I;100;0;0
+Compressed Duration II;100;0;0
+Fist of War I;100;0;0
+Fist of War II;100;0;0
+Fist of War III;100;0;0
+Unbreakable;100;0;0
+Prolonged Duration I;100;0;0
+Prolonged Duration II;100;0;0
+Prolonged Duration III;100;0;0
+Impact Shockwave;100;0;0
+Hex Bloom;0;0;100
+Glacial Cascade;0;50;50
+Comet;0;0;100
+Consecrate;50;0;50
+Artillery Ballista;50;50;0
+Mana Tempest;0;0;100
+His Dark Horizon;0;0;100
+Killing Palm;0;50;50
+Crushing Fear;0;0;0
+Shattering Palm;0;50;50
+Volcano;50;0;50
+Wolf Pack;50;0;50
+Cackling Companions;0;0;0
+Frost Nexus;0;0;100
+Frozen Vortex;0;0;100
+Spiral Volley;0;100;0
+Maul;0;0;0
+Rend;0;0;0
+Pounce;50;0;50
+Lightning Bolt;0;0;100
+Rampage;50;0;50
+Enervation;0;40;60
+Shock Siphon;0;0;100
+Unleash;0;0;100
+Shock Conduction;0;0;100
+Shock Conduction II;0;0;100
+Deep Freeze;0;0;100
+Thunderstorm;50;0;50
+Chance to Freeze;0;60;40
+Ignite I;100;0;0
+Ignite II;100;0;0
+Ignite III;100;0;0
+Searing Flame I;100;0;0
+Searing Flame II;100;0;0
+Eternal Flame I;100;0;0
+Eternal Flame II;100;0;0
+Eternal Flame III;100;0;0
+Essence Harvest;0;0;100
+Furious Slam;50;0;50
+Ferocious Roar;50;0;50
+Cast on Shock;0;0;100
+Invocation;0;0;100
+Cast on Freeze;0;0;100
+Cast on Ignite;0;0;100
+Cast on Elemental Ailment;0;0;100
+Cast on Melee Kill;50;0;50
+Cast on Death;0;50;50
+Cast on Critical;0;0;100
+Cast when Stunned;0;0;100
+Cast when Damage Taken;50;0;50
+Exploit Weakness;100;0;0
+Devastate;100;0;0
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;33;33;34
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;100
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Coming Soon;0;0;0
+Barrier Invocation;0;50;50
+Cast on Dodge;0;50;50
+Cast while Channelling;0;0;100
+Cast on Melee Stun;100;0;0
+Enraged Warcry I;100;0;0
+Enraged Warcry II;100;0;0
+Lingering Illusion;0;50;50
+Ghost Dance;0;50;50
+Bind Spectre;0;0;100
+Shroud;0;0;0
+Summon Companion;0;0;0
+Ancestral Warrior Totem;100;0;0
+Spell Totem;50;0;50
+Explosive Grenade;50;50;0
+Flash Grenade;50;50;0
+Oil Grenade;50;50;0
+Gas Grenade;50;50;0
+Voltaic Grenade;50;50;0
+Pain Offering;0;0;100
+Tempest Flurry;0;50;50
+Staggering Palm;0;50;50
+Charged Staff;0;50;50
+Siphoning Strike;0;50;50
+Tempest Bell;0;50;50
+Chaos Bolt;0;0;100
+Coiling Bolts;0;0;100
+Frozen Locus;0;50;50
+Bonestorm;0;0;100
+Bone Cage;0;0;100
+Spreading Frost;0;0;100
+Neural Overload;0;100;0
+Pinpoint Critical;0;0;100
+Perpetual Charge;0;0;100
+Corrosion;0;100;0
+Unearth;0;0;100
+Detonating Arrow;0;100;0
+Poisonburst Arrow;0;100;0
+Firebolt;0;0;100
+Toxic Growth;0;100;0
+Stormcaller Arrow;0;100;0
+Phantasmal Arrow;0;0;0
+Lightning Rod;0;100;0
+Snipe;0;100;0
+Gas Arrow;0;100;0
+Solar Orb;0;0;100
+Fireball;0;0;100
+Electrocuting Arrow;0;100;0
+Snap;0;0;100
+Perfect Strike;100;0;0
+Raise Shield;0;0;0
+Resonating Shield;100;0;0
+Mana Remnants;0;0;100
+Sanguine Revelry;0;0;0
+Magma Barrier;100;0;0
+Freezing Shards;0;0;100
+Vine Arrow;0;100;0
+Rhoa Mount;0;100;0
+Bursting Plague;0;100;0
+Decompose;0;0;100
+Fortress I;0;0;100
+Fortress II;0;0;100
+Ahn's Citadel;0;0;100
+Frostfire;0;0;100
+Stormfire;0;0;100
+Overabundance I;0;100;0
+Overabundance II;0;100;0
+Overabundance III;0;100;0
+Electrocute;0;100;0
+Eonyr's Thunder;0;100;0
+Raging Spirits;0;0;100
+Energy Barrier;0;0;100
+Wind Wave;0;100;0
+Biting Frost I;0;0;100
+Biting Frost II;0;0;100
+Elemental Discharge;0;0;100
+Hourglass;0;0;100
+Fiery Death;0;0;100
+Twister;0;100;0
+Detonate Minion;0;100;0
+Explosive Spear;0;100;0
+Elemental Siphon;0;100;0
+Thunderous Leap;0;100;0
+Wind Dancer;0;100;0
+Deadly Herald;0;100;0
+Infusion;0;100;0
+Mana Flare;0;0;100
+Lockdown;0;100;0
+Stun I;100;0;0
+Stun II;100;0;0
+Stun III;100;0;0
+Mobility;0;100;0
+Pin I;0;100;0
+Pin II;0;100;0
+Pin III;0;100;0
+Ambush;0;0;100
+Profane Ritual;0;0;100
+Soul Offering;0;0;100
+Dark Effigy;0;0;100
+Bounty I;0;100;0
+Bounty II;0;100;0
+Mana Bounty;0;100;0
+Life Bounty;0;100;0
+Skeletal Warrior;0;0;100
+Minion Instability;0;0;100
+Break Endurance;100;0;0
+Heightened Curse;0;0;100
+Corpse Conservation;0;0;100
+Decaying Hex;0;0;100
+Focused Curse;0;0;100
+Ritualistic Curse;0;0;100
+Minion Pact I;0;0;100
+Minion Pact II;0;0;100
+Last Gasp;0;0;100
+Tecrod's Revenge;0;0;100
+Life Drain;0;100;0
+Soul Drain;0;100;0
+Grim Feast;0;0;100
+Innervate;0;100;0
+Cast on Minion Death;0;0;100
+Escalating Poison;0;100;0
+Charge Profusion I;0;100;0
+Charge Profusion II;0;100;0
+Premeditation;100;0;0
+Murderous Intent;0;100;0
+Scavenged Plating;100;0;0
+Spinning Inferno;100;0;0
+Mana Drain;0;0;100
+Bone Blast;0;0;100
+Blink;0;0;100
+Black Powder Blitz;0;0;0
+Molten Blast;100;0;0
+Malice;25;0;75
+Hydra Familiar;0;0;100
+Hammer of the Gods;100;0;0
+Living Bomb;0;0;100
+Untether;0;0;100
+Stampede;100;0;0
+Shield Wall;100;0;0
+Fortifying Cry;100;0;0
+Ember Fusillade;0;0;100
+His Scattering Calamity;0;0;100
+High Velocity Rounds;50;50;0
+Fragmentation Rounds;50;50;0
+Siege Cascade;50;50;0
+Armour Piercing Rounds;50;50;0
+Explosive Shot;50;50;0
+Incendiary Shot;50;50;0
+Rapid Shot;50;50;0
+Glacial Bolt;50;50;0
+Permafrost Bolts;50;50;0
+Hailstorm Rounds;50;50;0
+Ice Shards;50;50;0
+Plasma Blast;50;50;0
+Galvanic Shards;50;50;0
+Stormblast Bolts;50;50;0
+Shockburst Rounds;50;50;0
+Raging Cry;100;0;0
+Armour Demolisher I;100;0;0
+Armour Demolisher II;100;0;0
+Uruk's Smelting;100;0;0
+Rageforged I;100;0;0
+Rageforged II;100;0;0
+Punch;0;0;0
+Quarterstaff Strike;0;0;0
+Flail Strike;0;0;0
+Sword Slash;0;0;0
+Sword Slash;0;0;0
+Sword Slash;0;0;0
+Axe Slash;0;0;0
+Axe Slash;0;0;0
+Axe Slash;0;0;0
+Mace Strike;0;0;0
+Mace Strike;0;0;0
+Mace Strike;0;0;0
+Claw Stab;0;0;0
+Claw Stab;0;0;0
+Dagger Stab;0;0;0
+Dagger Stab;0;0;0
+Spear Stab;0;0;0
+Spear Stab;0;0;0
+Spear Throw;0;0;0
+Bow Shot;0;0;0
+Crossbow Shot;0;0;0
+Grenade;0;0;0
+Playtest Attack;0;0;0
+Playtest Slam;0;0;0
+Playtest Spell;0;0;0
+Life Remnants;0;0;0
+Explosive Concoction;0;0;0
+Fulminating Concoction;0;0;0
+Shattering Concoction;0;0;0
+Acidic Concoction;0;0;0
+Bleeding Concoction;0;0;0
+Meditate;0;0;0
+Elemental Storm;0;0;0
+Unbound Avatar;0;0;0
+Summon Infernal Hound;0;0;0
+Navira, the Last Mirage;0;0;0
+Navira's Fracturing;0;0;0
+Navira's Well;0;0;0
+Ruzhan, the Blazing Sword;0;0;0
+Ruzhan's Trap;0;0;0
+Ruzhan's Reckoning;0;0;0
+Ruzhan's Fury;0;0;0
+Kelari, the Tainted Sands;0;0;0
+Kelari's Deception;0;0;0
+Kelari's Judgment;0;0;0
+Kelari's Malediction;0;0;0
+Align Fate;0;0;0
+Moment of Vulnerability;0;0;0
+Temporal Rift;0;0;0
+Time Freeze;0;0;0
+Time Snap;0;0;0
+Encase in Jade;0;0;0
+Demon Form;0;0;0
+Sorcery Ward;0;0;0
+Into the Breach;0;0;0
+Ancestral Spirits;0;0;0
+Ritual Sacrifice;0;0;0
+Blood Boil;0;0;0
+Vivid Stampede;0;0;0
+Wild Protector;0;0;0
+Hollow Form;0;0;0
+Hollow Focus;0;0;0
+Hollow Resonance;0;0;0
+Mirage Deadeye;0;0;0
+Inevitable Agony;0;0;0
+Called Shots;0;0;0
+Fire Spell on Hit;0;0;0
+Manifest Weapon;0;0;0
+Temper Weapon;0;0;0
+Supporting Fire;0;0;0
+Unleash;0;0;0
+Void Illusion;0;0;0
+Armour Explosion;100;0;0
+Stomping Ground;100;0;0
+Crescendo I;0;0;100
+Crescendo II;0;0;100
+Crescendo III;0;0;100
+Fire Exposure;100;0;0
+Lightning Exposure;0;100;0
+Cold Exposure;0;0;100
+Deadly Poison I;0;100;0
+Deadly Poison II;0;100;0
+Deep Cuts I;100;0;0
+Deep Cuts II;100;0;0
+Corrupting Cry I;100;0;0
+Corrupting Cry II;100;0;0
+Paquate's Pact;100;0;0
+Window of Opportunity I;0;100;0
+Window of Opportunity II;0;100;0
+Fire Mastery;0;0;100
+Cold Mastery;0;0;100
+Lightning Mastery;0;0;100
+Chaos Mastery;0;0;100
+Physical Mastery;0;0;100
+Minion Mastery;0;0;100
+Shockchain Arrow;0;100;0
+Vaulting Impact;0;50;50
+Storm Wave;0;50;50
+Mantra of Destruction;0;50;50
+Swift Affliction I;0;100;0
+Swift Affliction II;0;100;0
+Swift Affliction III;0;100;0
+Intense Agony;0;0;100
+Drain Ailments;0;0;100
+Chaotic Freeze;0;0;100
+Hinder;0;0;100
+Fusillade;0;100;0
+Combo Finisher I;0;100;0
+Combo Finisher II;0;100;0
+Ailith's Chimes;0;100;0
+Slow Potency;0;100;0
+Precision I;0;100;0
+Precision II;0;100;0
+Clarity I;0;0;100
+Clarity II;0;0;100
+Vitality I;100;0;0
+Vitality II;100;0;0
+Herbalism I;100;0;0
+Herbalism II;100;0;0
+Cannibalism I;100;0;0
+Cannibalism II;100;0;0
+Decompose;0;0;0
+Soulbreaker;0;0;100
+Rupture;100;0;0
+Culling Strike I;0;100;0
+Culling Strike II;0;100;0
+Spell Cascade;0;0;100
+Armour Break I;100;0;0
+Armour Break II;100;0;0
+Armour Break III;100;0;0
+Longshot I;0;100;0
+Longshot II;0;100;0
+Daze;0;100;0
+Break Posture;0;100;0
+Dazing Cry;100;0;0
+Cursed Ground;0;0;100
+Doedre's Undoing;0;0;100
+Hayoxi's Fulmination;0;0;100
+Zerphi's Infamy;100;0;0
+Helbrym's Hide;100;0;0
+Elemental Armament I;100;0;0
+Elemental Armament II;100;0;0
+Elemental Armament III;100;0;0
+Cooldown Recovery I;0;100;0
+Cooldown Recovery II;0;100;0
+Elemental Expression;0;0;0
+Ice Shot;0;100;0
+War Banner;50;50;0
+Defiance Banner;50;50;0
+Dread Banner;50;50;0
+Freezing Mark;0;50;50
+Voltaic Mark;0;100;0
+Hand of Chayula;0;50;50
+Time of Need;75;0;25
+Elemental Invocation;0;50;50
+Attrition;50;50;0
+Elemental Conflux;0;0;100
+Emergency Reload;50;50;0
+Font of Blood;100;0;0
+Font of Mana;0;0;100
+Font of Rage;100;0;0
+Aftershock I;100;0;0
+Aftershock II;100;0;0
+Aftershock III;100;0;0
+Tectonic Slams;100;0;0
+Cluster Grenade;50;50;0
+Tornado Shot;0;100;0
+Blink;0;0;0
+Charge Regulation;0;50;50
+Holy Descent;100;0;0
+Burning Inscription;0;0;100
+Shard Scavenger;50;50;0
+Double Barrel I;100;0;0
+Double Barrel II;100;0;0
+Double Barrel III;100;0;0
+Ratha's Assault;0;100;0
+Auto Reload;100;0;0
+Ammo Conservation I;0;100;0
+Ammo Conservation II;0;100;0
+Ammo Conservation III;0;100;0
+Arjun's Medal;0;100;0
+Nimble Reload;0;100;0
+Fresh Clip I;100;0;0
+Fresh Clip II;100;0;0
+Sacrificial Lamb I;0;0;100
+Sacrificial Lamb II;0;0;100
+Overwhelming Presence;100;0;0
+Alchemist's Boon;0;100;0
+Reaper's Invocation;0;50;50
+Sacrifice;0;0;100
+Archmage;0;0;100
+Magnetic Salvo;0;100;0
+Freezing Salvo;0;100;0
+Berserk;100;0;0
+Herald of Plague;0;100;0
+Herald of Blood;50;50;0
+Withering Presence;0;0;100
+Ravenous Swarm;0;0;100
+Mirage Archer;0;100;0
+Combat Frenzy;0;100;0
+Cast on Block;0;0;0
+Curse on Block;0;50;50
+Gathering Storm;0;50;50
+Branching Fissures I;100;0;0
+Branching Fissures II;100;0;0
+Upheaval I;100;0;0
+Upheaval II;100;0;0
+Kaom's Madness;100;0;0
+Lasting Ground;100;0;0
+Ricochet I;0;100;0
+Ricochet II;0;100;0
+Ricochet III;0;100;0
+Urgent Totems I;100;0;0
+Urgent Totems II;100;0;0
+Urgent Totems III;100;0;0
+Long Fuse I;100;0;0
+Long Fuse II;100;0;0
+Payload;0;100;0
+Potent Exposure;0;0;100
+Reinforced Totems I;100;0;0
+Reinforced Totems II;100;0;0
+Considered Casting;0;0;100
+Wildshards I;0;0;100
+Wildshards II;0;0;100
+Sione's Temper;0;0;100
+Icicle;0;0;100
+Glacier;0;0;100
+Heft;100;0;0
+Rising Tempest;0;0;100
+Extraction;0;0;100
+Astral Projection;0;0;100
+Practiced Combo;0;100;0
+Leverage;0;100;0
+Culmination I;0;100;0
+Culmination II;0;100;0
+Potential;0;0;100
+Expanse;0;0;100
+Excise;0;0;100
+Execrate;0;0;100
+Energy Retention;0;0;100
+Ferocity;0;100;0
+Sacrificial Offering;0;0;100
+Guatelitzi's Ablation;0;0;100
+Danse Macabre;0;0;100
+Energy Capacitor;0;0;100
+Boundless Energy I;0;0;100
+Boundless Energy II;0;0;100
+Harmonic Remnants I;0;0;100
+Harmonic Remnants II;0;0;100
+Fluke;0;0;100
+Ixchel's Torment;0;0;100
+Zenith I;0;0;100
+Zenith II;0;0;100
+Bidding I;0;0;100
+Bidding II;0;0;100
+Bidding III;0;0;100
+Commandment;0;0;100
+Flow;0;100;0
+Adhesive Grenades I;0;100;0
+Adhesive Grenades II;0;100;0
+Adhesive Grenades III;0;100;0
+Retaliate I;100;0;0
+Retaliate II;100;0;0
+Tremors;100;0;0
+Salvo;0;100;0
+Cadence;0;100;0
+Volt;0;100;0
+Bone Shrapnel;0;0;100
+Alignment I;0;100;0
+Alignment II;0;100;0
+Alignment III;0;100;0
+Derange;0;0;100
+Charged Shots I;0;100;0
+Charged Shots II;0;100;0
+Profanity I;0;0;100
+Profanity II;0;0;100
+Burgeon I;0;0;100
+Burgeon II;0;0;100
+Steadfast I;100;0;0
+Steadfast II;100;0;0
+Flamepierce;100;0;0
+Freezefork;0;0;100
+Stormchain;0;100;0
+Verglas;0;0;100
+Embitter;0;0;100
+Battershout;100;0;0
+Nadir;0;0;100
+Abiding Hex;0;0;100
+Rusted Spikes;100;0;0
+Crazed Minions;0;0;100
+Spectral Volley;0;100;0
+Rally;100;0;0
+Hoarfrost;0;0;100
+Deathmarch;0;0;100
+Acrimony;0;0;100
+Concoct I;100;0;0
+Concoct II;100;0;0
+Ambrosia;0;0;100
+Ambrosia II;0;0;100
+Persistent Ground I;100;0;0
+Persistent Ground II;100;0;0
+Persistent Ground III;100;0;0
+Selfless Remnants;100;0;0
+Remnant Potency I;100;0;0
+Remnant Potency II;100;0;0
+Remnant Potency III;100;0;0
+Reverberate;100;0;0
+Clash;100;0;0
+Malady;0;100;0
+Dazzle;0;100;0
+Syzygy;100;0;0
+Unyielding;100;0;0
+Desperation;100;0;0
+Overextend;0;100;0
+Excoriate;0;100;0
+Unbending;0;0;100
+Retreat I;0;100;0
+Retreat II;0;100;0
+Retreat III;0;100;0
+Pursuit I;0;100;0
+Pursuit II;0;100;0
+Pursuit III;0;100;0
+Overreach;0;100;0
+Commiserate;0;100;0
+Blindside;0;100;0
+Hit and Run;0;100;0
+Crackling Barrier;0;0;100
+Defy I;100;0;0
+Defy II;100;0;0
+Volatility;0;0;100
+Muster;0;0;100
+Hulking Minions;0;0;100
+Caltrops;0;100;0
+Haemocrystals;100;0;0
+Spar;100;0;0
+Dauntless;100;0;0
+Magnetic Remnants;0;0;100
+Ancestral Call I;100;0;0
+Ancestral Call II;100;0;0
+Ancestral Call III;100;0;0
+Quill Burst;100;0;0
+Unsteady Tempo;100;0;0
+Ancestral Aid;100;0;0
+Shocking Leap;0;100;0
+Barbs I;100;0;0
+Barbs II;100;0;0
+Barbs III;100;0;0
+Rime;0;0;100
+Arms Length;100;0;0
+Charm Bounty;0;100;0
+Thornskin I;100;0;0
+Thornskin II;100;0;0
+Mysticism I;0;0;100
+Mysticism II;0;0;100
+Direstrike I;100;0;0
+Direstrike II;100;0;0
+Upwelling I;0;0;100
+Upwelling II;0;0;100
+Warm Blooded;0;100;0
+Cool Headed;100;0;0
+Strong Hearted;0;0;100
+Untouchable;0;100;0
+Refraction I;100;0;0
+Refraction II;100;0;0
+Refraction III;100;0;0
+Cirel's Cultivation;100;0;0
+Greatwood II;100;0;0
+Splinter Totem I;100;0;0
+Splinter Totem II;100;0;0
+Unabating;100;0;0
+Punch Through;0;100;0
+Rip;100;0;0
+Tear;100;0;0
+Brink I;100;0;0
+Brink II;100;0;0
+Tireless;100;0;0
+Volcanic Eruption;100;0;0
+First Blood;100;0;0
+Frenzied Riposte;0;100;0
+Hobble;0;100;0
+Heightened Charges;0;100;0
+Incision;100;0;0
+Catharsis;0;0;100
+Delayed Gratification;0;100;0
+Loyalty;0;0;100
+Romira's Requital;0;0;100
+Rearm I;0;100;0
+Rearm II;0;100;0
+Delayed Reaction;0;100;0
+Volatile Power;0;0;100
+Gambleshot;0;0;100
+Unerring Power;0;100;0
+Impale;0;100;0
+Perfection;0;100;0
+Deliberation;0;100;0
+See Red;100;0;0
+Short Fuse I;100;0;0
+Short Fuse II;100;0;0
+Undermine;100;0;0
+Outmaneuver;0;100;0
+Mark for Death;100;0;0
+Mark for Death II;100;0;0
+Tumult;0;100;0
+Admixture;0;100;0
+Stoicism I;100;0;0
+Stoicism II;100;0;0
+Relentless Rage;100;0;0
+Brambleslam;100;0;0
+Inhibitor;0;100;0
+Static Shocks;0;0;100
+Ember Fusillade;0;0;100
+Spark;0;0;100
+Hardy Totems I;100;0;0
+Hardy Totems II;100;0;0
+Tawhoa's Tending;100;0;0
+Encroaching Ground;0;0;100
+Lightning Bolt;0;0;100
+Herald of Ash;0;0;0
+Herald of Ice;0;0;0
+Herald of Thunder;0;0;0
+Withering Presence;0;0;0
+Whirlwind Lance;0;100;0
+Primal Strikes;0;100;0
+Cull The Weak;0;100;0
+Fangs of Frost;0;100;0
+Wind Serpent's Fury;0;100;0
+Rake;0;100;0
+Bloodhound's Mark;0;100;0
+Tame Beast;0;100;0
+Spear of Solaris;0;100;0
+Storm Lance;0;100;0
+Parry;0;0;0
+Elemental Sundering;0;100;0
+Companion: {0};0;100;0
+Cast on Charm Use;0;0;0
+Trinity;0;50;50
+Trail of Caltrops;0;100;0
+Elemental Surge;0;0;0
+Chaotic Surge;0;0;0
+Thundergod's Wrath;0;0;0
+Convalescence;0;0;100
+Removed Skill;0;0;0
+Gemini Surge;0;0;0
+Wing Blast;50;0;50
+Bursting Fen Toad;0;0;0
+Oil Barrage;50;0;50
+Iron Ward;100;0;0
+Flame Breath;50;0;50
+Entangle;50;0;50
+Ice Fragments;0;0;0
+Shred;0;0;0
+Fury of the Mountain;50;0;50
+Cross Slash;50;0;50
+Icestorm;0;0;100
+Pinnacle of Power;0;0;0
+Requiem;0;0;0
+Lunar Assault;50;0;50
+Heart of Ice;0;0;100
+Primal Avatar;50;0;50
+Devour;50;0;50
+Thrashing Vines;50;0;50
+Lunar Blessing;50;0;50
+Arctic Howl;50;0;50
+Living Lightning;0;0;100
+Living Lightning II;0;0;100
+Frozen Spite;0;100;0
+Electromagnetism;0;0;100
+Dominus' Grasp;0;100;0
+Flame Pillar;100;0;0
+Streamlined Rounds;0;100;0
+Perfected Endurance;0;100;0
+Enduring Impact I;100;0;0
+Enduring Impact II;100;0;0
+Crater;100;0;0
+Vanguard I;100;0;0
+Vanguard II;100;0;0
+Crystalline Shards;0;0;100
+Skittering Stone I;100;0;0
+Skittering Stone II;100;0;0
+Dialla's Desire;0;0;100
+Kalisa's Crescendo;0;0;100
+Durability;0;100;0
+Xoph's Pyre;100;0;0
+Esh's Radiance;0;0;100
+Tul's Stillness;0;100;0
+Uul-Netol's Embrace;100;0;0
+Rakiata's Flow;0;100;0
+Rigwald's Ferocity;0;100;0
+Uhtred's Exodus;100;0;0
+Uhtred's Omen;100;0;0
+Uhtred's Augury;100;0;0
+Daresso's Passion;100;0;0
+Atziri's Allure;0;0;100
+Atziri's Call;0;0;100
+Atziri's Communion;0;0;100
+Atziri's Impatience;0;100;0
+Tacati's Ire;0;100;0
+Zarokh's Refrain;0;0;100
+Garukhan's Resolve;0;100;0
+Kurgal's Leash;0;0;100
+Kulemak's Dominion;0;0;100
+Amanamu's Tithe;100;0;0
+Varashta's Blessing;0;0;100
+Arbiter's Ignition;0;0;100
+Arakaali's Lust;0;100;0
+Dreamer's Knell;0;100;0
+Tasalio's Rhythm;0;100;0
+Xibaqua's Rending;0;0;100
+Khatal's Rejuvenation;0;0;100
+Morgana's Tempest;0;0;100
+Forge Hammer;100;0;0
+Fulmination;0;0;100
+Mortar Cannon;50;50;0
+Ancestral Cry;100;0;0
+Primal Bounty;0;0;0
+Feast of Flesh;0;0;100
+Toxic Domain;0;100;0
+Navira's Oasis;0;0;0
+Spellslinger;0;0;100
+Ice-Tipped Arrows;0;100;0
+Crackling Palm;0;0;0
+Future-Past;0;0;0
+Runic Tempering;0;0;0
+His Winnowing Flame;0;0;100
+His Foul Emergence;0;0;100
+Siphon Elements;0;0;100
+Frost Darts;0;0;100
+His Grave Command;0;0;100
+Soul Crystal: {0};0;0;100
+Abyssal Apparition;0;0;0
+Creeping Chill;0;0;100
+Briarpatch;50;0;50
+Eternal Rage;100;0;0
+Savage Fury;50;0;50
+Walking Calamity;50;0;50
+The Stars Answer;0;0;0
+Apocalypse;0;0;0
+Mark of Siphoning;0;0;100
+Mark of Siphoning II;0;0;100
+Thrill of the Kill;0;0;100
+Thrill of the Kill II;0;0;100
+Exposing Cry;100;0;0
+Opening Move;100;0;0
+Accelerated Growth;0;0;100
+Accelerated Growth II;0;0;100
+Fan The Flames;100;0;0
+Fan The Flames II;100;0;0
+Coursing Current;0;0;100
+Mirror of Refraction;0;0;100
+Barkskin;50;0;50
+Feral Invocation;50;0;50
+Poison Spores;0;100;0
+Deadly Resolve;100;0;0
+Advancing Storm;0;0;100
+Echoing Cry;100;0;0
+Gorge;0;0;100
+Empowered Sparks I;0;0;100
+Empowered Sparks II;0;0;100
+Controlled Hazard;0;100;0
+Brittle Armour;0;0;100
+Rending Apex;100;0;0
+Practical Magic I;0;0;100
+Practical Magic II;0;0;100
+Blazing Critical;0;0;100
+Concussive Spells;0;0;100
+Eternal Mark;0;0;100
+Catalysing Elements;0;0;100
+Nova Projectiles II;0;100;0
+Charged Mark;0;100;0
+Minion Splash I;100;0;0
+Minion Splash II;100;0;0
+Archon of Chayula;0;0;0
+Wildwood's Gifts;0;0;0
+Starborn Onslaught;0;0;0
+Azmerian Swarms;0;0;0
+Harbinger of Madness;0;0;0
+Soaring Midnight;0;0;0
+Spirit Vessel;0;0;0
+Her Declaration;0;0;0
+Prototype Seventeen;0;0;0
+Seraph's Heart;0;0;0
+Uhtred's Rite;0;0;0
+Trickster's Shard;0;0;0
+Arbiter's Reach;0;0;0
+Tangmazu's Thurible;0;0;0
+Midnight Zenith;0;0;0
+Kinetic Bash;0;0;0
+Esh's Prowess;0;0;0
+Breachlord's Rift;0;0;0
+Breachlord's Amalgam;0;0;0
+Vruun's Aftermath;0;0;0
+Vruun's Inevitability;100;0;0
+Uhtred's Constellation;0;0;0
+Medved's Felling;0;0;0
+Vorana's Siege;0;0;0
+Styrn's Mountain;0;0;0
+Styrn's Ferocity;0;0;0
+Styrn's Anthem;0;0;0
+Catha's Brilliance;0;0;0
+Mórrigan's Insight;0;0;0
+Tul's Avalanche;0;0;0
+Virtuous Barrier;0;0;0
+Concussive Runes;0;0;0
+Leylines;0;0;0
+Frostflame Nova;0;0;0
+Hollow Shell;0;0;0
+Molten Shower;0;0;0
+Runic Infusion;0;0;0
+Runeforged Blades;0;0;0
+Powered by Verisium;0;0;0
+Refutation;0;0;0
+Repulsion;0;0;0
+Triskelion Cascade;0;0;0
+Gelid Palm;0;0;0
+Skyfall;0;0;0
+Detonate Living;0;0;0
+Animus Exchange;0;0;0
+Bitter Dead;0;0;0
+Eternal March;0;0;0
+Grim Pillars;0;0;0
+Verisium Manifestations;0;0;0
+Remnants of Kalguur;0;0;0
+Wardbound Minions;0;0;0
+Runic Extraction;0;0;0
+Fragments Of The Past;0;0;0
+Conductive Runes;0;0;0
+Herald of the Royal Queen;0;0;0
+Animus Splinters;0;0;0
+Scouring Flame;0;0;0
+Runic Reprieve;0;0;0
+Fist Of Kalguur;0;0;0
+Voltaic Barrier;0;0;0
+Healing Runes;0;0;0
+Olroth's Conviction;0;0;0
+Explosive Transmutation;0;0;0
+Rain of Blades;0;0;0
+Olroth's Hubris;0;0;0
+Smash to Smithereens;0;0;0
+Queen's Procession;0;0;0

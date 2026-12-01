@@ -1,0 +1,194 @@
+{
+  "gems": [
+    {
+      "id": "Frost Bomb",
+      "type": "skill"
+    },
+    {
+      "id": "Contagion",
+      "type": "skill"
+    },
+    {
+      "id": "Spark",
+      "type": "skill",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Essence Drain",
+      "type": "skill"
+    },
+    {
+      "id": "Volcano",
+      "type": "skill",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Pounce",
+      "type": "skill"
+    },
+    {
+      "id": "Orb of Storms",
+      "type": "skill"
+    },
+    {
+      "id": "Ember Fusillade",
+      "type": "skill"
+    },
+    {
+      "id": "Arctic Armour",
+      "type": "spirit"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Spark",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "targetSkill": "Spark",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "targetSkill": "Volcano",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Overabundance I",
+      "type": "support",
+      "targetSkill": "Volcano",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "targetSkill": "Ember Fusillade"
+    },
+    {
+      "id": "Overabundance I",
+      "type": "support",
+      "targetSkill": "Orb of Storms"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Orb of Storms"
+    },
+    {
+      "id": "Swift Affliction I",
+      "type": "support",
+      "targetSkill": "Essence Drain"
+    },
+    {
+      "id": "Chain I",
+      "type": "support",
+      "targetSkill": "Essence Drain"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Contagion"
+    },
+    {
+      "id": "Mana Tempest",
+      "type": "skill"
+    },
+    {
+      "id": "Rising Tempest",
+      "type": "support",
+      "targetSkill": "Ember Fusillade"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "targetSkill": "Ember Fusillade"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Contagion"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "targetSkill": "Frost Bomb"
+    },
+    {
+      "id": "Arc",
+      "type": "skill"
+    },
+    {
+      "id": "Lightning Warp",
+      "type": "skill"
+    },
+    {
+      "id": "Elemental Weakness",
+      "type": "skill"
+    },
+    {
+      "id": "Blasphemy",
+      "type": "spirit"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Arc"
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "targetSkill": "Arc"
+    },
+    {
+      "id": "Deliberation",
+      "type": "support",
+      "targetSkill": "Arc"
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Lightning Warp"
+    },
+    {
+      "id": "Spell Echo",
+      "type": "support",
+      "targetSkill": "Frost Bomb"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Blasphemy"
+    },
+    {
+      "id": "Ball Lightning",
+      "type": "skill"
+    },
+    {
+      "id": "Multishot I",
+      "type": "support",
+      "targetSkill": "Ball Lightning"
+    },
+    {
+      "id": "Projectile Acceleration I",
+      "type": "support",
+      "targetSkill": "Ball Lightning"
+    },
+    {
+      "id": "Lightning Exposure",
+      "type": "support",
+      "targetSkill": "Lightning Warp"
+    },
+    {
+      "id": "Mana Remnants",
+      "type": "spirit"
+    },
+    {
+      "id": "Second Wind II",
+      "type": "support",
+      "targetSkill": "Mana Tempest"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "gems": [
+    {
+      "id": "Glacial Cascade",
+      "type": "skill",
+      "maxCharLevel": 21,
+      "maxGemLevel": 6
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "maxCharLevel": 21,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "maxCharLevel": 15,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "maxCharLevel": 21,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Frozen Locus",
+      "type": "skill"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "maxCharLevel": 15,
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "targetSkill": "Frost Bomb"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "maxGemLevel": 4
+    },
+    {
+      "id": "Mark of Siphoning",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Herald of Ice",
+      "type": "spirit"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "maxCharLevel": 32,
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "maxCharLevel": 15,
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Ice Strike",
+      "type": "skill",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "maxCharLevel": 21,
+      "targetSkill": "Ice Strike"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "maxCharLevel": 21,
+      "targetSkill": "Ice Strike"
+    },
+    {
+      "id": "Tempest Flurry",
+      "type": "skill"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "targetSkill": "Tempest Flurry"
+    },
+    {
+      "id": "Rage II",
+      "type": "support",
+      "targetSkill": "Tempest Flurry"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "targetSkill": "Tempest Flurry"
+    },
+    {
+      "id": "Shock",
+      "type": "support",
+      "targetSkill": "Tempest Flurry"
+    },
+    {
+      "id": "Crescendo I",
+      "type": "support",
+      "targetSkill": "Tempest Flurry"
+    },
+    {
+      "id": "Crescendo II",
+      "type": "support",
+      "targetSkill": "Tempest Flurry"
+    },
+    {
+      "id": "Storm Wave",
+      "type": "skill"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Storm Wave"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Storm Wave"
+    },
+    {
+      "id": "Branching Fissures I",
+      "type": "support",
+      "targetSkill": "Storm Wave"
+    },
+    {
+      "id": "Tempest Bell",
+      "type": "skill"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "targetSkill": "Tempest Bell"
+    },
+    {
+      "id": "Rage II",
+      "type": "support",
+      "targetSkill": "Tempest Bell"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Tempest Bell"
+    },
+    {
+      "id": "Close Combat I",
+      "type": "support",
+      "targetSkill": "Tempest Bell"
+    },
+    {
+      "id": "Close Combat II",
+      "type": "support",
+      "targetSkill": "Tempest Bell"
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill"
+    }
+  ]
+}

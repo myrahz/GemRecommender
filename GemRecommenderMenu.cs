@@ -17,8 +17,10 @@ public class GemRecommenderMenu(
     Func<string, string?>                           renameBuild,
     Func<string?>                                   duplicateBuild,
     Func<int>                                       getCharacterLevel,
-    Func<GemLevelResolver>                          getLevelResolver)
+    Func<GemLevelResolver>                          getLevelResolver,
+    Func<string?>                                   exportGemAttributes)
 {
+    private string? _attrExportStatus;
     // ── Progression timeline ──────────────────────────────────────────────────
     private readonly ProgressionTimelineView _timeline =
         new(settings, getBuild, getDatabase, getCharacterLevel, getLevelResolver);
@@ -94,6 +96,9 @@ public class GemRecommenderMenu(
         ImGui.Spacing();
 
         _timeline.Draw();
+        ImGui.Spacing();
+
+        DrawGemAttributeExport();
         ImGui.Spacing();
 
         DrawDatabaseBrowser(database);
@@ -775,6 +780,20 @@ public class GemRecommenderMenu(
     }
 
     // ── Database browser ──────────────────────────────────────────────────────
+
+    private void DrawGemAttributeExport()
+    {
+        ImGui.TextColored(ColGold, "Gem attribute data");
+        ImGui.Separator();
+        if (ImGui.Button("Export gem attributes##attrexport"))
+            _attrExportStatus = exportGemAttributes();
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Reads the game's gem table and writes Data\\gem_attributes.csv\n" +
+                             "(Str / Dex / Int requirement percentages for every gem), to both\n" +
+                             "the running Temp folder and the Source folder.");
+        if (_attrExportStatus != null)
+            ImGui.TextColored(_attrExportStatus.StartsWith("Error") ? ColErr : ColSupport, _attrExportStatus);
+    }
 
     private void DrawDatabaseBrowser(List<GemDatabaseEntry> database)
     {

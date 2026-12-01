@@ -17,9 +17,13 @@ namespace GemRecommender;
 ///                   name and framed. A gem missing from the list is on another tab, so the
 ///                   "all gems" tab button is framed instead.
 ///
-///   Support         <c>SupportGemcuttingWindow</c> has no typed accessors at all. Both the
-///                   skill column and the support list are reached by walking raw child
-///                   indices read off the live element tree — see the constants below.
+///   Support         <c>SupportGemcuttingWindow</c> is a <see cref="GemcuttingWindow"/> too, so
+///                   its on-screen tiles come from <c>VisibleGems</c>. The skill column on the
+///                   left is still reached by walking raw child indices read off the live
+///                   element tree — see the constants below.
+///
+/// Tile names are read straight from game memory (see <see cref="ReadTileGemName"/>), because
+/// the tiles expose no text and the typed <c>Gem</c> accessor is null on the current client.
 ///
 /// Everything here is read-only: it draws frames and copies text, and never sends input to the
 /// game. "Click this" is the instruction, not something the plugin does for you.
@@ -46,6 +50,121 @@ public partial class GemRecommender
     /// index. Kept small: this runs per tile, per frame, over remote memory.
     /// </summary>
     private const int EntryLabelSearchDepth = 2;
+
+    // ── Gem tile memory layout ────────────────────────────────────────────────
+    // Read off the tile constructor (FUN_140dc2010 in the 0.5.x client) and confirmed against a
+    // live tile. The tile draws its name through a separate label whose text is not the
+    // element's own Text, so Text/TextNoTags are empty and GemcuttingWindowGem.Gem is null.
+    // The name is reachable from the tile's gem data instead:
+    //   tile + 0x508  -> gem data
+    //   data + 0x0    -> gem record
+    //   record + 0x20 -> UTF-16 display name   (record + 0x0 is the metadata path)
+    // Plain offsets into game memory: a client patch that moves them makes the read return
+    // null, which falls back to the label search rather than throwing.
+
+    private const int TileGemDataOffset   = 0x508;
+    private const int GemRecordNameOffset = 0x20;
+    private const long MinPlausiblePointer = 0x10000;
+
+    /// <summary>
+    /// The display name of the gem a cutting-window tile stands for, or null when the layout
+    /// above does not hold (patched client, torn read, tile not yet populated).
+    /// </summary>
+    private static string? ReadTileGemName(Element tile)
+    {
+        try
+        {
+            var mem = tile.M;
+
+            var data = mem.Read<long>(tile.Address + TileGemDataOffset);
+            if (data < MinPlausiblePointer) return null;
+
+            var record = mem.Read<long>(data);
+            if (record < MinPlausiblePointer) return null;
+
+            var namePtr = mem.Read<long>(record + GemRecordNameOffset);
+            if (namePtr < MinPlausiblePointer) return null;
+
+            var name = mem.ReadStringU(namePtr, 128);
+            return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>How deep <see cref="GemTiles"/> looks for tiles when <c>VisibleGems</c> is empty.</summary>
+    private const int TileScanDepth = 9;
+
+    private const int TileChildCount = 5;
+
+    /// <summary>
+    /// The gem tiles currently on screen in <paramref name="window"/>.
+    ///
+    /// <c>VisibleGems</c> is the first choice. It is empty for the skill window on the current
+    /// client, so the fallback scans the visible part of the tree for the tile's signature
+    /// instead — five children, the first being the <c>GemBgFrame</c> art — rather than trusting
+    /// an index path. Only visible elements are entered, which skips the hidden pool of tiles.
+    /// </summary>
+    private static List<Element> GemTiles(GemcuttingWindow window)
+    {
+        var result = new List<Element>();
+
+        try
+        {
+            foreach (var gem in window.VisibleGems ?? [])
+                if (gem != null) result.Add(gem);
+        }
+        catch
+        {
+            // fall through to the scan
+        }
+
+        if (result.Count > 0) return result;
+
+        CollectTiles(window, TileScanDepth, result);
+        return result;
+    }
+
+    private static void CollectTiles(Element element, int depth, List<Element> into)
+    {
+        try
+        {
+            var children = element.Children;
+            if (children == null) return;
+
+            if (children.Count == TileChildCount && IsTile(element))
+            {
+                into.Add(element);
+                return;
+            }
+
+            if (depth <= 0) return;
+
+            foreach (var child in children)
+                if (child != null && child.IsVisible)
+                    CollectTiles(child, depth - 1, into);
+        }
+        catch
+        {
+            // A torn read mid-frame just means one tile fewer this frame.
+        }
+    }
+
+    private static bool IsTile(Element element)
+    {
+        var frame = element.Children?[0];
+        var art   = frame?.TextureName;
+        return art != null && art.Contains("GemBgFrame", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>True when <paramref name="tile"/> is the gem called <paramref name="name"/>.</summary>
+    private static bool TileIsGem(Element tile, string name)
+    {
+        var read = ReadTileGemName(tile);
+        return read != null && string.Equals(read, name, StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>
     /// How much taller than the shortest row the selected skill has to be before the
@@ -155,9 +274,8 @@ public partial class GemRecommender
     /// </summary>
     private void DrawSkillGemcutting(GemcuttingWindow window, string gemName)
     {
-        foreach (var gem in window.VisibleGems ?? [])
+        foreach (var gem in GemTiles(window))
         {
-            if (gem == null) continue;
             if (!GemcuttingGemIs(gem, gemName)) continue;
 
             DrawHighlight(gem, Settings.ColorBorder.Value);
@@ -182,11 +300,17 @@ public partial class GemRecommender
     /// accessor is authoritative; the label search behind it is the fallback for a tile whose
     /// dat row cannot be read.
     /// </summary>
-    private static bool GemcuttingGemIs(GemcuttingWindowGem gem, string name)
+    private static bool GemcuttingGemIs(Element gem, string name)
     {
+        // Memory read first: the typed Gem accessor and the label both come back empty on the
+        // current client. A readable name is authoritative either way.
+        var read = ReadTileGemName(gem);
+        if (read != null)
+            return string.Equals(read, name, StringComparison.OrdinalIgnoreCase);
+
         try
         {
-            var baseName = gem.Gem?.ItemType?.BaseName;
+            var baseName = (gem as GemcuttingWindowGem)?.Gem?.ItemType?.BaseName;
             if (!string.IsNullOrWhiteSpace(baseName))
                 return string.Equals(baseName, name, StringComparison.OrdinalIgnoreCase);
         }
@@ -215,7 +339,10 @@ public partial class GemRecommender
         // Asked as "is the selected row this skill?" rather than "what skill is selected?" —
         // reading the name back out would need the label's exact index, which is the one thing
         // that keeps moving.
-        if (!string.IsNullOrWhiteSpace(target) && !EntryIsNamed(selectedRow, target))
+        // No visible skill rows means the skill column is not part of this view (or its path
+        // moved), so there is nothing to select first. Skip straight to the support tile
+        // rather than returning with nothing drawn.
+        if (skillRows.Count > 0 && !string.IsNullOrWhiteSpace(target) && !EntryIsNamed(selectedRow, target))
         {
             foreach (var row in skillRows)
             {
@@ -227,6 +354,17 @@ public partial class GemRecommender
             return;
         }
 
+        // VisibleGems is exactly the tiles on screen, in screen order. The raw container behind
+        // it holds a recycled pool of a hundred hidden tiles per tier.
+        foreach (var tile in GemTiles(window))
+        {
+            if (!TileIsGem(tile, slot.BuildGem.Id)) continue;
+
+            DrawHighlight(tile, Settings.ColorBorder.Value);
+            return;
+        }
+
+        // Fallback for a client whose tile layout no longer matches the offsets above.
         foreach (var entry in SupportGemEntries(window))
         {
             if (!EntryIsNamed(entry, slot.BuildGem.Id)) continue;

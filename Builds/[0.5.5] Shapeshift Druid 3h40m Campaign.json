@@ -1,0 +1,203 @@
+{
+  "gems": [
+    {
+      "id": "Frost Bomb",
+      "type": "skill"
+    },
+    {
+      "id": "Contagion",
+      "type": "skill"
+    },
+    {
+      "id": "Volcano",
+      "type": "skill"
+    },
+    {
+      "id": "Essence Drain",
+      "type": "skill"
+    },
+    {
+      "id": "Pounce",
+      "type": "skill"
+    },
+    {
+      "id": "Herald of Ash",
+      "type": "spirit"
+    },
+    {
+      "id": "Wing Blast",
+      "type": "skill",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Devour",
+      "type": "skill",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Volcano"
+    },
+    {
+      "id": "Overabundance I",
+      "type": "support",
+      "targetSkill": "Volcano",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Chain I",
+      "type": "support",
+      "targetSkill": "Essence Drain",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Swift Affliction I",
+      "type": "support",
+      "targetSkill": "Essence Drain",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Contagion"
+    },
+    {
+      "id": "Cross Slash",
+      "type": "skill",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Voltaic Mark",
+      "type": "skill",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Rend",
+      "type": "skill",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Herald of Thunder",
+      "type": "spirit",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Cross Slash",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Rend",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "targetSkill": "Cross Slash",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Cross Slash",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Mark for Death",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Rend",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Herald of Ash",
+      "minCharLevel": 22
+    },
+    {
+      "id": "Oil Barrage",
+      "type": "skill",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Lingering Illusion",
+      "type": "spirit",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Retreat II",
+      "type": "support",
+      "targetSkill": "Oil Barrage",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Oil Barrage",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Close Combat I",
+      "type": "support",
+      "targetSkill": "Rend",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Rend",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Oil Barrage",
+      "minCharLevel": 32
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Voltaic Mark",
+      "minCharLevel": 41
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Freezing Mark",
+      "minCharLevel": 41
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "minCharLevel": 41
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "targetSkill": "Cross Slash",
+      "minCharLevel": 52
+    },
+    {
+      "id": "Deadly Herald",
+      "type": "support",
+      "targetSkill": "Herald of Ash",
+      "minCharLevel": 52
+    }
+  ]
+}

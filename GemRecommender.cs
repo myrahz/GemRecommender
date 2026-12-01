@@ -32,7 +32,10 @@ public partial class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
         string?           SupportToRemove,
         InventoryGemInfo? InventoryGem = null,   // non-null when equipping from inventory
         string?           BlockedReason = null,  // non-null when the gem cannot be slotted at all
-        BlockKind?        Block         = null); // why, when BlockedReason is set
+        BlockKind?        Block         = null,  // why, when BlockedReason is set
+        string?           HoldForGem    = null,  // upgrade only: a missing gem this same uncut gem is waiting on
+        string?           HoldReason    = null,  // why that gem cannot be cut yet
+        string?           MoveFromSkill = null); // support only: a retired copy socketed in this skill is taken out and reused
 
     /// <summary>
     /// Why a support gem could not be socketed. The reason string is for the user; this is
@@ -46,7 +49,12 @@ public partial class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
         TargetNotEquipped,  // target skill missing; harmless if that skill is still pending
         NoFreeSocket,       // needs the player to free a socket — always actionable
         Outranked,          // full, and every socketed support ranks higher; just wait for a socket
+        Attributes,         // not enough Str / Dex / Int for this gem or support colour
     }
+
+    // Per-gem attribute percentages from Data\gem_attributes.csv (see GemAttributeExport.cs).
+    // Empty when the file has not been exported yet, which switches attribute checks off.
+    private Dictionary<string, AttrPct> _gemAttributes = new(StringComparer.OrdinalIgnoreCase);
 
     // Resolves "what character level do I need for this gem?" through the tier tables in
     // GemRules (skill/spirit) and the settings (support), with an optional per-gem
@@ -57,6 +65,13 @@ public partial class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
     private int _recommendationIndex = 0;
     private PlayerState _cachedPlayer = new();
     private bool _hasCachedState = false;
+
+    // Last successful read of the Skill Panel rows, kept so gem state survives the panel
+    // being closed (switching zones, closing it to move around) instead of asking the user
+    // to reopen it every frame just to re-confirm what it already told us.
+    private List<EquippedSkillGemInfo> _cachedEquippedSkillGems = [];
+    private List<UncutGemInfo> _lastUncutPool = [];
+    private bool _hasEquippedGemCache = false;
 
     private static readonly Regex UncutGemRegex = new(
         @"^Uncut (Skill|Support|Spirit) Gem \(Level (\d+)\)$",
@@ -101,6 +116,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     public override bool Initialise()
     {
         LoadGemDatabase();
+        LoadGemAttributes();   // without this the attribute check has no data until Reload/Export is pressed
         PushMasterLevels();
         LoadBuildsFolder();
 
@@ -117,7 +133,8 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             RenameBuild,
             DuplicateBuild,
             ReadCharacterLevel,
-            () => _levels);
+            () => _levels,
+            ExportGemAttributes);
 
         return true;
     }
@@ -161,6 +178,12 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (GameController == null) return;
 
         SyncGemLevels();
+
+        // Independent of every panel/gating check below — it exists specifically to show
+        // capture state while poking at those panels, so it must not disappear along with
+        // the main overlay.
+        if (Settings.DebugCaptureOverlay.Value)
+            DrawDebugCaptureWindow();
 
         var ui = GameController.IngameState?.IngameUi;
 
@@ -276,14 +299,26 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         if (!player.SkillPanelOpen)
         {
-            ImGui.TextColored(ColNone, "  Open the Skill Panel to update gem state.");
+            ImGui.TextColored(ColNone, "  Open the Skill Panel once so gem state can be read.");
             return;
         }
 
         if (_recommendations.Count == 0)
         {
             ImGui.TextColored(ColNone, "  No recommendations.");
-            if (compact) return;
+
+            if (compact)
+            {
+                // Nothing to cut is exactly when the stage board matters most: it is what
+                // separates "this band is finished" from "the gems left need a level you do
+                // not have". Compact mode has no progress line to hang (p) off, so it goes
+                // here. This line is also the only chrome left, so it carries the way back —
+                // otherwise a compact overlay with no recommendations is a dead end.
+                ToggleCompactIfClicked("Click for the full view");
+                ImGui.SameLine();
+                DrawStageHint(player);
+                return;
+            }
 
             ImGui.TextWrapped("  Put uncut gems in inventory -- they must meet gem level and character level requirements.");
             ImGui.Separator();
@@ -313,7 +348,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         if (compact)
         {
-            DrawCompactLine(slot);
+            DrawCompactLine(slot, player);
             return;
         }
 
@@ -349,6 +384,11 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                 ImGui.TextWrapped($"  {slot.BlockedReason}");
             }
         }
+        else if (slot.MoveFromSkill != null)
+        {
+            ImGui.TextColored(TypeColor(slot.BuildGem.Type),
+                $"  Move from {slot.MoveFromSkill} (retired there)");
+        }
         else if (slot.InventoryGem != null)
         {
             ImGui.TextColored(TypeColor(slot.BuildGem.Type),
@@ -356,7 +396,16 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         }
         else if (slot.UncutToUse != null)
         {
-            var actionLabel = slot.IsUpgrade ? "Upgrade:" : "Use:";
+            // This uncut gem is also what a missing gem is waiting on. New gems outrank upgrades,
+            // so holding it is listed first and the upgrade is offered as the alternative.
+            if (slot.HoldForGem != null)
+            {
+                ImGui.TextColored(ColGold, $"  Hold this gem for {slot.HoldForGem}");
+                ImGui.TextWrapped($"  {slot.HoldReason}");
+            }
+
+            var actionLabel = (slot.HoldForGem != null ? "or " : "")
+                            + (slot.IsUpgrade ? "Upgrade:" : "Use:");
             ImGui.TextColored(TypeColor(slot.UncutToUse.Type),
                 $"  {actionLabel} Uncut {CapFirst(slot.UncutToUse.Type)} Gem  Lv.{slot.UncutToUse.Level}");
 
@@ -378,12 +427,13 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
     /// <summary>
     /// One-line rendering: marker, gem, target skill, level delta, a -1 when a support has to come
-    /// out, and an (i) carrying the full text. Continues the nav row, so it opens with SameLine.
+    /// out, an (i) carrying the full text, and a (p) carrying the stage board for your level.
+    /// Continues the nav row, so it opens with SameLine.
     ///
     /// ASCII only — ImGui's default font atlas stops at U+00FF, so arrows and icon glyphs draw as
     /// blank boxes.
     /// </summary>
-    private void DrawCompactLine(RecommendationSlot slot)
+    private void DrawCompactLine(RecommendationSlot slot, PlayerState player)
     {
         var colour = TypeColor(slot.BuildGem.Type);
 
@@ -416,8 +466,15 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // Losing a socketed support is destructive, so it is never hidden behind the tooltip, and
         // it names the gem rather than just counting it. Amber, not red: this is a cost of the
         // action, and red made it look like something had gone wrong.
+        if (slot.MoveFromSkill != null)
+            Seg($" from {slot.MoveFromSkill}", ColGold);
+
         if (!string.IsNullOrWhiteSpace(slot.SupportToRemove))
             Seg($" -{slot.SupportToRemove}", ColGold);
+
+        // The same uncut gem is wanted by a gem that is blocked for now; keep that visible.
+        if (slot.HoldForGem != null)
+            Seg($" | or hold: {slot.HoldForGem}", ColGold);
 
         ImGui.SameLine();
         ImGui.TextDisabled(" (i)");
@@ -431,6 +488,9 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             ImGui.PopTextWrapPos();
             ImGui.EndTooltip();
         }
+
+        ImGui.SameLine();
+        DrawStageHint(player);
     }
 
     /// <summary>
@@ -453,6 +513,287 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         var owned = _build.Gems.Count(g =>
             player.OwnedGems.Contains(g.Id, StringComparer.OrdinalIgnoreCase));
         ImGui.TextColored(ColNone, $"  {owned}/{total} build gems obtained");
+        ImGui.SameLine();
+        DrawStageHint(player);
+        DrawAttributeStatus(player);
+        DrawStageLine(player);
+    }
+
+    /// <summary>
+    /// One dim line with the attributes the plugin actually read and whether the attribute
+    /// check is running. When a recommendation ignores attributes, this says why: the setting
+    /// is off, Data\gem_attributes.csv is missing, or the stats could not be read.
+    /// </summary>
+    private void DrawAttributeStatus(PlayerState player)
+    {
+        string state;
+        if (!Settings.CheckAttributeRequirements.Value) state = "check OFF (setting)";
+        else if (_gemAttributes.Count == 0)             state = "check OFF (no gem_attributes.csv - press Export)";
+        else if (player.Strength + player.Dexterity + player.Intelligence <= 0)
+                                                        state = "check OFF (attributes unreadable)";
+        else                                            state = "check on";
+
+        ImGui.TextDisabled(
+            $"  Str {player.Strength}  Dex {player.Dexterity}  Int {player.Intelligence}  -  {state}");
+    }
+
+    /// <summary>
+    /// Always-visible list of only the gems still missing for the character's current stage,
+    /// capped at a few rows. Same missing test as the (p) tooltip (ItemOnly excluded,
+    /// IsGemSatisfied decides). Draws nothing once the stage is complete.
+    /// </summary>
+    private void DrawStageLine(PlayerState player)
+    {
+        if (!Settings.ShowStageLine.Value || player.CharacterLevel <= 0) return;
+
+        var plan  = EnsureStagePlan();
+        var level = player.CharacterLevel;
+        var stage = plan.Stages.FirstOrDefault(s => level >= s.LevelFrom && level <= s.LevelTo);
+        if (stage == null) return;
+
+        var rows = new List<StageEntry>();
+        foreach (var sk in stage.Skills)
+        {
+            rows.Add(new StageEntry(sk.StageRank, sk.Priority, sk.Gem, sk.Tier,
+                                    sk.Change, sk.ReplacesLabel, sk.ItemOnly));
+            rows.AddRange(sk.Supports);
+        }
+        rows.AddRange(stage.Orphans);
+
+        // A support can only be socketed into a skill that is already equipped, so one whose
+        // target skill is not up yet is left out entirely; it appears once the skill is cut.
+        // Supports with no target skill are unaffected.
+        var missing = rows
+            .Where(r => !r.ItemOnly && !IsGemSatisfied(player, r.Gem))
+            .Where(r => !GemRules.IsSupport(r.Gem)
+                     || string.IsNullOrWhiteSpace(r.Gem.TargetSkill)
+                     || player.EquippedSkillGems.Any(e =>
+                            e.Name.Equals(r.Gem.TargetSkill, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+        if (missing.Count == 0) return;   // nothing to show when the step is complete
+
+        // The stage band already guarantees the character level is high enough, so the only
+        // thing that can still stop a missing gem is attributes. Each row says whether it is
+        // blocked by them and why; supports also say which skill they go into.
+        var socketState = player.EquippedSkillGems
+            .GroupBy(s => s.Name, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+        var items = missing.Select(r =>
+        {
+            string? reason;
+            if (GemRules.IsSupport(r.Gem))
+            {
+                reason = SupportColourBlock(r.Gem, null, socketState, player);
+            }
+            else
+            {
+                // Check against the uncut gems actually held (same pool the recommender uses),
+                // so the level checked is the one that would be cut. With none held, fall back
+                // to the tier's own level, the lowest the gem can be cut at.
+                var minLevel   = Math.Max(1, r.Tier);
+                var candidates = _lastUncutPool
+                    .Where(u => u.Type.Equals(r.Gem.Type, StringComparison.OrdinalIgnoreCase)
+                             && u.Level >= minLevel)
+                    .ToList();
+                reason = candidates.Count > 0
+                    ? PickByAttributes(r.Gem, candidates, player).Reason
+                    : AttributeShortfall(r.Gem, minLevel, player);
+            }
+            return (Row: r, Reason: reason);
+        }).ToList();
+
+        ImGui.TextColored(ColGold, $"  Missing ({stage.LevelLabel}):");
+
+        const int maxRows = 10;
+        var shown = 0;
+
+        foreach (var (title, isSupport) in new[] { ("SKILLS", false), ("SUPPORTS", true) })
+        {
+            // Equippable gems first, attribute-locked ones after them.
+            var group = items
+                .Where(i => GemRules.IsSupport(i.Row.Gem) == isSupport)
+                .OrderBy(i => i.Reason != null)
+                .ToList();
+            if (group.Count == 0 || shown >= maxRows) continue;
+
+            ImGui.TextColored(ColNone, "  " + title);
+            foreach (var (r, reason) in group)
+            {
+                if (shown >= maxRows) break;
+                ImGui.TextColored(TypeColor(r.Gem.Type), $"    {r.Gem.Label}");
+                if (isSupport && !string.IsNullOrWhiteSpace(r.Gem.TargetSkill))
+                {
+                    ImGui.SameLine();
+                    ImGui.TextColored(ColNone, $" -> {r.Gem.TargetSkill}");
+                }
+                if (reason != null)
+                {
+                    ImGui.SameLine();
+                    ImGui.TextColored(ColErr, " [!] " + reason);
+                }
+                shown++;
+            }
+        }
+
+        var rest = missing.Count - shown;
+        if (rest > 0) ImGui.TextDisabled($"    +{rest} more");
+    }
+
+    // ── Stage hint ────────────────────────────────────────────────────────────
+
+    // Plan behind the (p) tooltip. Deliberately separate from the settings-panel timeline's
+    // cache and always built uncoalesced: the tooltip answers "which band am I standing in
+    // right now", and a merged band would list gems from levels the character has not
+    // reached. Invalidated on the same signals the timeline uses — LoadSelectedBuild hands
+    // out a fresh BuildDefinition on every save, so a reference check catches edits.
+    private ProgressionPlan  _stagePlan = ProgressionPlan.Empty;
+    private BuildDefinition? _stagePlanBuild;
+    private int              _stagePlanLevelVersion = -1;
+    private bool             _stagePlanValid;
+
+    private ProgressionPlan EnsureStagePlan()
+    {
+        if (_stagePlanValid
+            && ReferenceEquals(_build, _stagePlanBuild)
+            && _levels.Version == _stagePlanLevelVersion)
+            return _stagePlan;
+
+        _stagePlan             = ProgressionPlanner.Build(_build, _database, _levels, 0);
+        _stagePlanBuild        = _build;
+        _stagePlanLevelVersion = _levels.Version;
+        _stagePlanValid        = true;
+        return _stagePlan;
+    }
+
+    /// <summary>
+    /// The (p) marker: hover for the progression stage covering the character's current level
+    /// and which of that stage's gems are not in place yet. Callers position it — this opens
+    /// with the text, not a SameLine.
+    ///
+    /// The plan is built only once the marker is hovered. The overlay redraws every frame and
+    /// nothing else on the live path needs a plan, so an unhovered (p) costs nothing.
+    ///
+    /// ASCII only, like the rest of the overlay — ImGui's default font atlas stops at U+00FF.
+    /// </summary>
+    private void DrawStageHint(PlayerState player)
+    {
+        ImGui.TextDisabled(" (p)");
+        if (!ImGui.IsItemHovered()) return;
+
+        ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(ImGui.GetFontSize() * 28f);
+        DrawStageHintBody(player);
+        ImGui.PopTextWrapPos();
+        ImGui.EndTooltip();
+    }
+
+    private void DrawStageHintBody(PlayerState player)
+    {
+        var level = player.CharacterLevel;
+        if (level <= 0)
+        {
+            ImGui.TextColored(ColErr, "Character level unavailable.");
+            return;
+        }
+
+        var plan  = EnsureStagePlan();
+        var stage = plan.Stages.FirstOrDefault(s => level >= s.LevelFrom && level <= s.LevelTo);
+
+        if (stage == null)
+        {
+            ImGui.TextColored(ColNone, "No progression stage covers this level.");
+            return;
+        }
+
+        ImGui.TextColored(ColGold, stage.LevelLabel);
+        ImGui.SameLine();
+        ImGui.TextColored(ColNone,
+            $"  stage {stage.Index + 1} of {plan.Stages.Count}  -  you are Lv {level}");
+
+        ImGui.TextColored(ColNone,
+            stage.MaxSupportTier > 0
+                ? $"uncut <= T{stage.MaxSkillTier} skill / T{stage.MaxSupportTier} support  -  {stage.MaxSupports} sockets"
+                : $"uncut <= T{stage.MaxSkillTier} skill, no support tier yet  -  {stage.MaxSupports} sockets");
+
+        ImGui.Separator();
+
+        // Same reading order as the Stages tab, so a "(n)" here is the same "(n)" there.
+        var rows = new List<StageEntry>();
+        foreach (var sk in stage.Skills)
+        {
+            rows.Add(new StageEntry(sk.StageRank, sk.Priority, sk.Gem, sk.Tier,
+                                    sk.Change, sk.ReplacesLabel, sk.ItemOnly));
+            rows.AddRange(sk.Supports);
+        }
+        rows.AddRange(stage.Orphans);
+
+        // ItemOnly gems are dropped rather than listed as missing: they cannot be cut, and
+        // ExileCore2 does not report an item-granted skill as equipped, so they would sit in
+        // the list forever. IsGemSatisfied is the recommender's own test, so this cannot
+        // disagree with what the overlay is offering.
+        var tracked  = rows.Where(r => !r.ItemOnly).ToList();
+        var missing  = tracked.Where(r => !IsGemSatisfied(player, r.Gem)).ToList();
+        var fromItem = rows.Count - tracked.Count;
+
+        if (missing.Count == 0)
+        {
+            ImGui.TextColored(ColSupport, $"All {tracked.Count} gems for this stage are in place.");
+        }
+        else
+        {
+            ImGui.TextColored(ColGold, $"Missing {missing.Count} of {tracked.Count}:");
+
+            const int maxRows = 16;
+            var shown = 0;
+
+            foreach (var type in new[] { "skill", "spirit", "support" })
+            {
+                var group = missing
+                    .Where(r => r.Gem.Type.Equals(type, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                if (group.Count == 0 || shown >= maxRows) continue;
+
+                ImGui.TextColored(TypeColor(type), $"  {type.ToUpperInvariant()}");
+
+                foreach (var r in group)
+                {
+                    if (shown >= maxRows) break;
+                    shown++;                       // counts rows drawn, so "+N more" is exact
+                    DrawStageHintRow(player, r);
+                }
+            }
+
+            if (missing.Count > shown)
+                ImGui.TextDisabled($"  +{missing.Count - shown} more");
+        }
+
+        if (fromItem > 0)
+        {
+            ImGui.Separator();
+            ImGui.TextDisabled($"{fromItem} more granted by items - not tracked");
+        }
+    }
+
+    private static void DrawStageHintRow(PlayerState player, StageEntry row)
+    {
+        ImGui.TextColored(ColNone, $"    ({row.StageRank})");
+        ImGui.SameLine(0f, 5f);
+        ImGui.TextColored(TypeColor(row.Gem.Type), row.Gem.Label);
+        ImGui.SameLine();
+        ImGui.TextColored(ColNone, $"  T{row.Tier}");
+
+        if (!GemRules.IsSupport(row.Gem) || string.IsNullOrWhiteSpace(row.Gem.TargetSkill))
+            return;
+
+        // A support whose skill is not up yet cannot be socketed at all, which is a different
+        // job from "go cut this" — say which skill is holding it back.
+        var targetUp = player.EquippedSkillGems.Any(
+            e => e.Name.Equals(row.Gem.TargetSkill, StringComparison.OrdinalIgnoreCase));
+
+        ImGui.SameLine();
+        if (targetUp) ImGui.TextColored(ColNone, $"  -> {row.Gem.TargetSkill}");
+        else          ImGui.TextColored(ColErr,  $"  needs {row.Gem.TargetSkill}");
     }
 
     // ── Recommendation builder ────────────────────────────────────────────────
@@ -462,6 +803,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (_build == null) return [];
 
         var charLevel = player.CharacterLevel;
+        _recCharLevel = charLevel;
 
         // The support tier table forecasts when an uncut support of each tier turns up; it is
         // not a property of the item. A support sitting in the bag has already outrun the
@@ -472,6 +814,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             .Where(u => IsSupportType(u.Type)
                      || charLevel >= _levels.RequiredLevelForUncut(u.Type, u.Level))
             .ToList();
+        _lastUncutPool = uncutPool;   // read by the stage list so it checks the level you can really cut
 
         // Family suppression: for each family+targetSkill group, only the
         // highest-priority non-owned eligible gem may be recommended.
@@ -501,6 +844,22 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         var slots         = new List<RecommendationSlot>();
         var remainingPool = uncutPool.ToList();
 
+        // Uncut gems a missing gem is waiting on: its attributes are short, but the gem would
+        // otherwise be cut. Getting a new gem outranks upgrading one, so an upgrade that would
+        // spend a held gem must say so and offer holding it. A lower-priority missing gem that CAN
+        // be cut now still takes the uncut gem in Pass 1, which removes it from the pool, so a
+        // hold only survives when nothing else new could use it.
+        var holds = new List<(GemEntry Gem, UncutGemInfo Uncut, string Reason)>();
+
+        RecommendationSlot UpgradeSlot(GemEntry gem, UncutGemInfo uncut, int currentLevel)
+        {
+            var hold = holds.FirstOrDefault(h => ReferenceEquals(h.Uncut, uncut));
+            return hold.Gem == null
+                ? new RecommendationSlot(gem, uncut, true, currentLevel, null)
+                : new RecommendationSlot(gem, uncut, true, currentLevel, null,
+                                         HoldForGem: hold.Gem.Label, HoldReason: hold.Reason);
+        }
+
         // Working copy of socket state. Allocations inside Pass 1 must see each other:
         // reading FreeSockets straight off the frame snapshot hands the same single free
         // socket to every support targeting that skill.
@@ -518,8 +877,17 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // Pass 1: allocate to missing gems
         // Inventory gems are checked first (no uncut cost); fall back to uncut pool.
         // Highest uncut level wins so higher-priority build gems get the best gems.
+        //
+        // Two sweeps. Filling an EMPTY socket is always better than evicting a support, so a
+        // support that can only be placed by replacing another is deferred to the second sweep.
+        // Without this, a higher-ranked replacement could spend the one uncut gem a lower-ranked
+        // support needed for an empty socket, and that support would silently vanish.
+        var deferredEvictions = new HashSet<GemEntry>(ReferenceEqualityComparer.Instance);
+        for (var sweep = 0; sweep < 2; sweep++)
         foreach (var (buildGem, _) in missing)
         {
+            if (sweep == 1 && !deferredEvictions.Contains(buildGem)) continue;
+
             string? supportToRemove = null;
 
             if (buildGem.Type.Equals("support", StringComparison.OrdinalIgnoreCase))
@@ -535,6 +903,39 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                         slots.Add(new RecommendationSlot(buildGem, null, false, 0, null, null, blocked, blockKind));
                     continue;
                 }
+
+                if (sweep == 0 && supportToRemove != null)
+                {
+                    deferredEvictions.Add(buildGem);
+                    continue;
+                }
+            }
+
+            var isSupport = buildGem.Type.Equals("support", StringComparison.OrdinalIgnoreCase);
+
+            // A retired copy of this very support (maxCharLevel passed) sitting on another skill is
+            // reused rather than cut anew: take it out there, socket it here. Same gem, so the
+            // colour budget is unchanged and no uncut gem is spent.
+            if (isSupport && TryFindRetiredCopy(buildGem, socketState, out var moveFrom))
+            {
+                socketState[moveFrom].CurrentSupports.RemoveAll(x =>
+                    x.Equals(buildGem.Id, StringComparison.OrdinalIgnoreCase));
+                ReserveSocket(socketState, buildGem, supportToRemove);
+                slots.Add(new RecommendationSlot(buildGem, null, false, 0, supportToRemove,
+                                                 MoveFromSkill: moveFrom));
+                continue;
+            }
+
+            // A support is limited by colour: one per 5 points of its attribute, across all skills.
+            if (isSupport)
+            {
+                var colourBlock = SupportColourBlock(buildGem, supportToRemove, socketState, player);
+                if (colourBlock != null)
+                {
+                    if (HasObtainableSource(buildGem, player, remainingPool))
+                        AddAttributeBlock(slots, buildGem, false, 0, colourBlock);
+                    continue;
+                }
             }
 
             // Prefer equipping an existing inventory gem over creating from an uncut
@@ -545,6 +946,13 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (invGem != null)
             {
+                var invShort = isSupport ? null : AttributeShortfall(buildGem, invGem.Level, player);
+                if (invShort != null)
+                {
+                    AddAttributeBlock(slots, buildGem, false, 0, invShort);
+                    continue;
+                }
+
                 ReserveSocket(socketState, buildGem, supportToRemove);
                 slots.Add(new RecommendationSlot(buildGem, null, false, 0, supportToRemove, invGem));
                 continue;
@@ -552,14 +960,42 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             // No inventory gem — try to create from an uncut gem.
             // Supports: use the lowest sufficient uncut gem (preserve high-tier gems for skill/spirit).
-            // Skill/spirit: use the highest available (higher-priority gems earn the best uncut).
-            var isSupport = buildGem.Type.Equals("support", StringComparison.OrdinalIgnoreCase);
+            // Skill/spirit: use the highest available (higher-priority gems earn the best uncut),
+            // but only one whose level your attributes can carry.
             var candidates = remainingPool
                 .Where(u => u.Type.Equals(buildGem.Type, StringComparison.OrdinalIgnoreCase))
-                .Where(u => u.Level >= (buildGem.RequiredGemLevel ?? 1));
-            var uncut = isSupport
-                ? candidates.OrderBy(u => u.Level).FirstOrDefault()
-                : candidates.OrderByDescending(u => u.Level).FirstOrDefault();
+                .Where(u => u.Level >= (buildGem.RequiredGemLevel ?? 1))
+                .ToList();
+
+            UncutGemInfo? uncut;
+            if (isSupport)
+            {
+                uncut = candidates.OrderBy(u => u.Level).FirstOrDefault();
+            }
+            else
+            {
+                var (pick, why) = PickByAttributes(buildGem, candidates, player);
+                if (pick == null)
+                {
+                    if (why != null)
+                    {
+                        AddAttributeBlock(slots, buildGem, false, 0, why);
+
+                        // Each blocked gem claims the lowest-level uncut gem not already claimed by a
+                        // higher-priority blocked gem, so two blocked gems and two uncut gems hold one
+                        // each. With fewer uncut gems than blocked gems the extras claim nothing.
+                        var heldGem = candidates
+                            .Where(c => !holds.Any(h => ReferenceEquals(h.Uncut, c)))
+                            .OrderBy(c => c.Level)
+                            .FirstOrDefault();
+                        if (heldGem != null)
+                            holds.Add((buildGem, heldGem,
+                                       AttributeShortfall(buildGem, heldGem.Level, player) ?? why));
+                    }
+                    continue;
+                }
+                uncut = pick;
+            }
 
             if (uncut == null) continue;
 
@@ -583,20 +1019,32 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (invGem != null)
             {
+                var invShort = AttributeShortfall(buildGem, invGem.Level, player);
+                if (invShort != null)
+                {
+                    AddAttributeBlock(slots, buildGem, true, equippedInfo.Level, invShort);
+                    continue;
+                }
+
                 slots.Add(new RecommendationSlot(buildGem, null, true, equippedInfo.Level, null, invGem));
                 continue;
             }
 
-            var uncut = remainingPool
+            var upgradeCandidates = remainingPool
                 .Where(u => u.Type.Equals(buildGem.Type, StringComparison.OrdinalIgnoreCase))
                 .Where(u => u.Level > equippedInfo.Level && u.Level <= cap)
-                .OrderByDescending(u => u.Level)
-                .FirstOrDefault();
+                .ToList();
 
-            if (uncut == null) continue;
+            var (uncut, upgradeWhy) = PickByAttributes(buildGem, upgradeCandidates, player);
+            if (uncut == null)
+            {
+                if (upgradeWhy != null)
+                    AddAttributeBlock(slots, buildGem, true, equippedInfo.Level, upgradeWhy);
+                continue;
+            }
 
             remainingPool.Remove(uncut);
-            slots.Add(new RecommendationSlot(buildGem, uncut, true, equippedInfo.Level, null));
+            slots.Add(UpgradeSlot(buildGem, uncut, equippedInfo.Level));
         }
 
         // Pass 3: offer upgrades for already-completed gems using leftover uncut gems.
@@ -628,22 +1076,27 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                 .OrderByDescending(g => g.Level)
                 .FirstOrDefault();
 
+            // Leftover upgrades are opportunistic, so one your attributes cannot carry is simply
+            // not offered. Showing it as blocked would raise a fault for every finished gem
+            // whenever a spare uncut gem is lying around.
             if (invGem != null)
             {
+                if (AttributeShortfall(buildGem, invGem.Level, player) != null) continue;
+
                 slots.Add(new RecommendationSlot(buildGem, null, true, equippedInfo.Level, null, invGem));
                 continue;
             }
 
-            var uncut = remainingPool
+            var leftoverCandidates = remainingPool
                 .Where(u => u.Type.Equals(buildGem.Type, StringComparison.OrdinalIgnoreCase))
                 .Where(u => u.Level > equippedInfo.Level && u.Level <= cap)
-                .OrderByDescending(u => u.Level)
-                .FirstOrDefault();
+                .ToList();
 
+            var (uncut, _) = PickByAttributes(buildGem, leftoverCandidates, player);
             if (uncut == null) continue;
 
             remainingPool.Remove(uncut);
-            slots.Add(new RecommendationSlot(buildGem, uncut, true, equippedInfo.Level, null));
+            slots.Add(UpgradeSlot(buildGem, uncut, equippedInfo.Level));
         }
 
         // Build order IS priority (README: "The order of entries inside the gems array
@@ -697,7 +1150,8 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // Missing gems occupy 0..3, upgrades the same four one band down.
         var band = s.IsUpgrade ? 4 : 0;
 
-        if (s.InventoryGem != null) return band + (s.SupportToRemove == null ? 0 : 1);
+        if (s.InventoryGem != null || s.MoveFromSkill != null)
+            return band + (s.SupportToRemove == null ? 0 : 1);
         if (s.BuildGem.PrioritizeOverEmptySockets) return band + 2;
         return band + 3;
     }
@@ -721,6 +1175,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         if (s.IsUpgrade)             return "UPG  ";
         if (s.InventoryGem != null)  return "EQUIP";
+        if (s.MoveFromSkill != null) return "MOVE ";
         return "USE  ";
     }
 
@@ -940,6 +1395,52 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         info.CurrentSupports.Add(supportGem.Id);
     }
 
+    // Character level of the recommendation pass in progress; lets the removal helpers tell a
+    // retired support (maxCharLevel passed) from a live one without threading a parameter.
+    private int _recCharLevel;
+
+    /// <summary>
+    /// True when <paramref name="supportId"/> is socketed in <paramref name="skillName"/> only by
+    /// build entries whose maxCharLevel is already behind the character. Such a gem has served its
+    /// purpose and is the cheapest thing to take out. An entry with no maxCharLevel never retires.
+    /// </summary>
+    private bool IsRetiredSupport(string supportId, string skillName)
+    {
+        if (_build == null) return false;
+
+        var entries = _build.Gems
+            .Where(g => GemRules.IsSupport(g)
+                     && g.Id.Equals(supportId, StringComparison.OrdinalIgnoreCase)
+                     && (g.TargetSkill?.Equals(skillName, StringComparison.OrdinalIgnoreCase) ?? false))
+            .ToList();
+
+        return entries.Count > 0
+            && entries.All(g => g.MaxCharLevel != null && _recCharLevel > g.MaxCharLevel);
+    }
+
+    /// <summary>
+    /// Looks for a retired copy of <paramref name="wanted"/> socketed on some other skill, so it
+    /// can be moved instead of a new gem being cut.
+    /// </summary>
+    private bool TryFindRetiredCopy(
+        GemEntry wanted,
+        Dictionary<string, EquippedSkillGemInfo> socketState,
+        out string fromSkill)
+    {
+        fromSkill = "";
+        foreach (var (name, info) in socketState)
+        {
+            if (name.Equals(wanted.TargetSkill, StringComparison.OrdinalIgnoreCase)) continue;
+            if (!info.CurrentSupports.Any(s => s.Equals(wanted.Id, StringComparison.OrdinalIgnoreCase)))
+                continue;
+            if (!IsRetiredSupport(wanted.Id, name)) continue;
+
+            fromSkill = name;
+            return true;
+        }
+        return false;
+    }
+
     private string? FindNonBuildSupportToRemove(EquippedSkillGemInfo skillInfo)
     {
         if (_build == null) return null;
@@ -950,8 +1451,9 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             .Select(g => g.Id)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        return skillInfo.CurrentSupports
-            .FirstOrDefault(s => !buildSupports.Contains(s));
+        // Retired supports go first, then anything the build never mentions for this skill.
+        return skillInfo.CurrentSupports.FirstOrDefault(s => IsRetiredSupport(s, skillInfo.Name))
+            ?? skillInfo.CurrentSupports.FirstOrDefault(s => !buildSupports.Contains(s));
     }
 
     // Finds a lower-tier family member currently socketed into skillInfo that should
@@ -1248,6 +1750,89 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         }
     }
 
+    // ── Debug capture window ──────────────────────────────────────────────────
+
+    /// <summary>
+    /// Live, uncached view of exactly what the three capture scans read this frame — the
+    /// same private methods the recommender itself relies on, called fresh every time this
+    /// draws rather than through <see cref="_cachedPlayer"/>. That is the point: it must show
+    /// the truth right now, including "nothing captured" states, not a throttled snapshot.
+    /// Deliberately bypasses DebugGemMode/DebugPlayerLevelMode so it always reports the real
+    /// game read even while those are faking data for the recommender itself.
+    /// </summary>
+    private void DrawDebugCaptureWindow()
+    {
+        var ui              = GameController?.IngameState?.IngameUi;
+        var skillPanelOpen  = ui?.SkillPanel?.IsVisible == true;
+        var inventoryPanel  = ui?.InventoryPanel[ExileCore2.Shared.Enums.InventoryIndex.PlayerInventory];
+        var inventoryOpen   = inventoryPanel?.IsVisible == true;
+        var invRawCount     = inventoryOpen
+            ? inventoryPanel?.VisibleInventoryItems?.Count ?? 0
+            : inventoryPanel?.ServerInventory?.Items?.Count ?? 0;
+
+        int realCharLevel;
+        try { realCharLevel = GameController?.Player?.GetComponent<Player>()?.Level ?? 0; }
+        catch { realCharLevel = 0; }
+
+        var equipped    = ReadEquippedSkillGems();
+        var createdGems = ScanInventoryCreatedGems();
+        var uncutGems   = ScanInventoryUncutGemsFromGame();
+
+        var open = Settings.DebugCaptureOverlay.Value;
+        ImGui.SetNextWindowSize(new Vector2(440, 0), ImGuiCond.FirstUseEver);
+        if (ImGui.Begin("Gem Recommender - Debug Capture", ref open))
+        {
+            ImGui.TextColored(ColGold, "Panel state");
+            ImGui.Text($"  Skill Panel:      {(skillPanelOpen ? "OPEN" : "closed")}");
+            ImGui.Text($"  Inventory Panel:  {(inventoryOpen ? "OPEN" : "closed")}"
+                + $"  ({(inventoryOpen ? "visible items" : "server inventory")}, {invRawCount} raw item(s))");
+            ImGui.Text($"  Character Level:  {realCharLevel}");
+            if (Settings.DebugPlayerLevelMode.Value)
+                ImGui.TextColored(ColErr, $"  DebugPlayerLevelMode ON -> recommender uses {Settings.DebugPlayerLevel.Value} instead");
+            if (Settings.DebugGemMode.Value)
+                ImGui.TextColored(ColErr, "  DebugGemMode ON -> recommender uses a fake uncut gem, not the scan below");
+
+            ImGui.Separator();
+            ImGui.TextColored(ColGold, $"Equipped Skill Gems ({equipped?.Count ?? 0})");
+            if (equipped == null)
+            {
+                ImGui.TextColored(ColNone, "  Skill Panel not open / rows unavailable - nothing captured.");
+            }
+            else if (equipped.Count == 0)
+            {
+                ImGui.TextColored(ColNone, "  none found");
+            }
+            else
+            {
+                foreach (var g in equipped)
+                {
+                    ImGui.TextColored(ColSkill, $"  {g.Name}");
+                    ImGui.SameLine();
+                    ImGui.TextColored(ColNone, $"  Lv.{g.Level}  Sockets: {g.CurrentSupports.Count}/{g.MaxSockets}");
+                    if (g.CurrentSupports.Count > 0)
+                        ImGui.TextColored(ColSupport, $"      -> {string.Join(", ", g.CurrentSupports)}");
+                }
+            }
+
+            ImGui.Separator();
+            ImGui.TextColored(ColGold, $"Inventory - Created Gems ({createdGems.Count})");
+            if (createdGems.Count == 0)
+                ImGui.TextColored(ColNone, "  none found");
+            foreach (var g in createdGems)
+                ImGui.TextColored(ColNone, $"  {g.Name}  Lv.{g.Level}  Sockets: {g.Sockets}");
+
+            ImGui.Separator();
+            ImGui.TextColored(ColGold, $"Inventory - Uncut Gems ({uncutGems.Count})");
+            if (uncutGems.Count == 0)
+                ImGui.TextColored(ColNone, "  none found");
+            foreach (var g in uncutGems)
+                ImGui.TextColored(TypeColor(g.Type), $"  Uncut {CapFirst(g.Type)} Gem  Lv.{g.Level}");
+        }
+        ImGui.End();
+
+        Settings.DebugCaptureOverlay.Value = open;
+    }
+
     // ── Data loading ──────────────────────────────────────────────────────────
 
     private void LoadGemDatabase()
@@ -1367,9 +1952,24 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         }
     }
 
+    private void LoadGemAttributes()
+    {
+        var path = ResolvePath(Path.Combine("Data", GemAttributesFileName));
+        if (!File.Exists(path))
+        {
+            _gemAttributes = new(StringComparer.OrdinalIgnoreCase);
+            return;
+        }
+
+        _gemAttributes = GemAttributes.LoadFromCsv(path, out var error);
+        if (error != null)
+            LogError($"[GemRecommender] gem attributes: {error}");
+    }
+
     private void ReloadAll()
     {
         LoadGemDatabase();
+        LoadGemAttributes();
         PushMasterLevels();
         LoadBuildsFolder();
     }
@@ -1475,7 +2075,10 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                 var skillName = MetadataToBaseName(skill.Id);
                 if (string.IsNullOrWhiteSpace(skillName)) continue;
 
-                var minChar  = skill.LevelInterval.Count > 0 ? skill.LevelInterval[0] : 0;
+                // minCharLevel is deliberately NOT imported (neither level_interval nor the file-name
+                // band): availability is gated by the gem tier tables, and the user wants imported
+                // builds free of per-gem minimum levels.
+                const int minChar = 0;
                 int? maxChar = skill.LevelInterval.Count > 1 && skill.LevelInterval[1] < 100
                                ? skill.LevelInterval[1] : null;
 
@@ -1492,7 +2095,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                     var supName = MetadataToBaseName(sup.Id);
                     if (string.IsNullOrWhiteSpace(supName)) continue;
 
-                    var supMin  = sup.LevelInterval.Count > 0 ? sup.LevelInterval[0] : 0;
+                    const int supMin = 0; // see minChar above
                     int? supMax = sup.LevelInterval.Count > 1 && sup.LevelInterval[1] < 100
                                   ? sup.LevelInterval[1] : null;
 
@@ -1673,8 +2276,23 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
     private PlayerState BuildPlayerState()
     {
-        var skillGems     = ReadEquippedSkillGems(); // null = Skill Panel not open
+        var skillGems = ReadEquippedSkillGems(); // null = Skill Panel not open right now
+
+        if (skillGems != null)
+        {
+            _cachedEquippedSkillGems = skillGems;
+            _hasEquippedGemCache     = true;
+        }
+        else if (_hasEquippedGemCache)
+        {
+            // Panel is closed this frame, but we've captured it before -- reuse that read
+            // instead of treating "closed" as "unknown". It's replaced the moment the panel
+            // is opened again, which is exactly when gems actually change.
+            skillGems = _cachedEquippedSkillGems;
+        }
+
         var inventoryGems = ScanInventoryCreatedGems();
+        var attrs         = ReadAttributes();
         var owned         = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         if (skillGems != null)
@@ -1721,8 +2339,27 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             EquippedSkillGems = skillGems ?? [],
             InventoryGems     = usableInventoryGems,
             CharacterLevel    = ReadCharacterLevel(),
+            Strength          = attrs.Str,
+            Dexterity         = attrs.Dex,
+            Intelligence      = attrs.Int,
             SkillPanelOpen    = skillGems != null,
         };
+    }
+
+    /// <summary>Current Str / Dex / Int, or zeros when the stats cannot be read.</summary>
+    private (int Str, int Dex, int Int) ReadAttributes()
+    {
+        try
+        {
+            var stats = GameController?.Player?.GetComponent<Stats>()?.StatDictionary;
+            if (stats == null) return (0, 0, 0);
+
+            stats.TryGetValue(ExileCore2.Shared.Enums.GameStat.Strength,     out var s);
+            stats.TryGetValue(ExileCore2.Shared.Enums.GameStat.Dexterity,    out var d);
+            stats.TryGetValue(ExileCore2.Shared.Enums.GameStat.Intelligence, out var n);
+            return (s, d, n);
+        }
+        catch { return (0, 0, 0); }
     }
 
     // Returns null when the Skill Panel is not open / rows are unavailable.
@@ -1731,10 +2368,14 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         var result = new List<EquippedSkillGemInfo>();
         try
         {
-            
-            var beforerows = GameController?.IngameState?.IngameUi?.SkillPanel?.GetChildFromIndices(2,0,1,1);
-            if (beforerows?.ChildCount == 0) return null;
-            var rows = GameController?.IngameState?.IngameUi?.SkillPanel?.Rows;
+            // Only a visible panel holds trustworthy rows. A closed panel can expose empty or
+            // stale rows, which would otherwise overwrite the equipped-gem cache.
+            var skillPanel = GameController?.IngameState?.IngameUi?.SkillPanel;
+            if (skillPanel?.IsVisible != true) return null;
+
+            var beforerows = skillPanel.GetChildFromIndices(2,0,1,1);
+            if (beforerows == null || beforerows.ChildCount == 0) return null;
+            var rows = skillPanel.Rows;
             if (rows == null) return null;
 
 
@@ -1773,6 +2414,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         catch (Exception ex)
         {
             LogError($"[GemRecommender] ReadEquippedSkillGems: {ex.Message}");
+            return null; // never let a partial read replace the cache
         }
         return result;
     }

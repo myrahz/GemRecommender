@@ -1,0 +1,163 @@
+{
+  "gems": [
+    {
+      "id": "Glacial Cascade",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "maxGemLevel": 6,
+      "minCharLevel": 1
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "minCharLevel": 1,
+      "maxCharLevel": 13,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Frozen Locus",
+      "type": "skill",
+      "requiredGemLevel": 1,
+      "maxGemLevel": 5,
+      "minCharLevel": 1
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "minCharLevel": 1,
+      "maxCharLevel": 31,
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "minCharLevel": 1,
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "requiredGemLevel": 2,
+      "maxGemLevel": 5,
+      "minCharLevel": 1
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "requiredGemLevel": 3,
+      "maxGemLevel": 3,
+      "minCharLevel": 6
+    },
+    {
+      "id": "Herald of Ice",
+      "type": "spirit",
+      "requiredGemLevel": 4,
+      "maxGemLevel": 7,
+      "minCharLevel": 10
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "minCharLevel": 10,
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 14,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Elemental Armament I",
+      "type": "support",
+      "minCharLevel": 14,
+      "maxCharLevel": 31,
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 14,
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 14,
+      "targetSkill": "Frost Bomb"
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "support",
+      "requiredGemLevel": 7,
+      "minCharLevel": 22,
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Mark of Siphoning",
+      "type": "support",
+      "requiredGemLevel": 2,
+      "minCharLevel": 14,
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Ice Strike",
+      "type": "skill",
+      "requiredGemLevel": 9,
+      "minCharLevel": 14
+    },
+    {
+      "id": "Tempest Bell",
+      "type": "skill",
+      "minCharLevel": 14
+    },
+    {
+      "id": "Cold Attunement",
+      "type": "support",
+      "minCharLevel": 32,
+      "targetSkill": "Glacial Cascade"
+    },
+    {
+      "id": "Ice Bite I",
+      "type": "support",
+      "minCharLevel": 32,
+      "targetSkill": "Frozen Locus"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 32,
+      "targetSkill": "Ice Strike"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "requiredGemLevel": 3,
+      "minCharLevel": 32,
+      "targetSkill": "Ice Strike"
+    },
+    {
+      "id": "Crescendo II",
+      "type": "support",
+      "minCharLevel": 32,
+      "targetSkill": "Ice Strike"
+    },
+    {
+      "id": "Wind Dancer",
+      "type": "spirit",
+      "requiredGemLevel": 11,
+      "maxGemLevel": 11,
+      "minCharLevel": 32
+    }
+  ]
+}

@@ -93,8 +93,21 @@ public class PlayerState
     public List<EquippedSkillGemInfo> EquippedSkillGems { get; set; } = [];
     public List<InventoryGemInfo>     InventoryGems     { get; set; } = [];
     public int                        CharacterLevel     { get; set; }
+
+    /// <summary>
+    /// Current attribute totals (gear included). All three zero means they could not be read,
+    /// and attribute checks are skipped instead of blocking everything.
+    /// </summary>
+    public int                        Strength           { get; set; }
+    public int                        Dexterity          { get; set; }
+    public int                        Intelligence       { get; set; }
+
     public UncutGemInfo?              UncutGem           { get; set; }
-    /// <summary>False when the Skill Panel rows could not be read (panel not open).</summary>
+    /// <summary>
+    /// False only until the Skill Panel has been read successfully at least once. After that,
+    /// gem state is cached across panel-closed frames, so this stays true even while the
+    /// panel is currently closed.
+    /// </summary>
     public bool                       SkillPanelOpen     { get; set; } = true;
 }
 
