@@ -48,6 +48,7 @@ public partial class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
         NoTargetSkill,      // build data problem — the entry names no skill to attach to
         TargetNotEquipped,  // target skill missing; harmless if that skill is still pending
         NoFreeSocket,       // needs the player to free a socket — always actionable
+        NoFreeRow,          // skill/spirit gem needs an empty Skill Panel row and nothing can be removed
         Outranked,          // full, and every socketed support ranks higher; just wait for a socket
         Attributes,         // not enough Str / Dex / Int for this gem or support colour
     }
@@ -72,6 +73,11 @@ public partial class GemRecommender : BaseSettingsPlugin<GemRecommenderSettings>
     private List<EquippedSkillGemInfo> _cachedEquippedSkillGems = [];
     private List<UncutGemInfo> _lastUncutPool = [];
     private bool _hasEquippedGemCache = false;
+
+    // Empty Skill Panel rows from the same read, cached alongside the gems for the same reason.
+    // -1 until a read has succeeded.
+    private int _lastEmptySkillRows   = -1;
+    private int _cachedEmptySkillRows = -1;
 
     private static readonly Regex UncutGemRegex = new(
         @"^Uncut (Skill|Support|Spirit) Gem \(Level (\d+)\)$",
@@ -883,6 +889,38 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // Without this, a higher-ranked replacement could spend the one uncut gem a lower-ranked
         // support needed for an empty socket, and that support would silently vanish.
         var deferredEvictions = new HashSet<GemEntry>(ReferenceEqualityComparer.Instance);
+
+        // Skill and spirit gems each need an EMPTY Skill Panel row — a gem cannot be put in a row
+        // that is already taken. When none is free, an equipped gem that is not part of the build
+        // has to come out first. Item-granted skills (Rend, Firebolt) hold rows too but cannot be
+        // removed, so they are never offered. Allocations here must see each other, the same as
+        // sockets: two new gems must not be handed the one free row, or the one removable gem.
+        var freeRows  = player.EmptySkillRows;   // -1 = unknown, which switches the check off
+        var removable = player.EquippedSkillGems
+            .Where(e => !e.IsItemGranted && !IsInBuild(e.Name))
+            .Select(e => e.Name)
+            .ToList();
+
+        bool TryReserveRow(out string? skillToRemove, out string? blockReason)
+        {
+            skillToRemove = null;
+            blockReason   = null;
+
+            if (freeRows < 0) return true;
+            if (freeRows > 0) { freeRows--; return true; }
+
+            if (removable.Count > 0)
+            {
+                skillToRemove = removable[0];
+                removable.RemoveAt(0);
+                return true;
+            }
+
+            blockReason = "no empty skill row and nothing removable "
+                        + "(every equipped skill is in the build or comes from an item)";
+            return false;
+        }
+
         for (var sweep = 0; sweep < 2; sweep++)
         foreach (var (buildGem, _) in missing)
         {
@@ -953,8 +991,18 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                     continue;
                 }
 
+                string? invSkillToRemove = null;
+                if (!isSupport && !TryReserveRow(out invSkillToRemove, out var invRowBlock))
+                {
+                    if (ShouldReportBlock(buildGem, BlockKind.NoFreeRow, player, remainingPool))
+                        slots.Add(new RecommendationSlot(buildGem, null, false, 0, null, null,
+                                                         invRowBlock, BlockKind.NoFreeRow));
+                    continue;
+                }
+
                 ReserveSocket(socketState, buildGem, supportToRemove);
-                slots.Add(new RecommendationSlot(buildGem, null, false, 0, supportToRemove, invGem));
+                slots.Add(new RecommendationSlot(buildGem, null, false, 0,
+                                                 isSupport ? supportToRemove : invSkillToRemove, invGem));
                 continue;
             }
 
@@ -999,9 +1047,20 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             if (uncut == null) continue;
 
+            string? skillToRemove = null;
+            if (!isSupport && !TryReserveRow(out skillToRemove, out var rowBlock))
+            {
+                // Blocked before the uncut gem is spent, so it stays in the pool for the next gem.
+                if (ShouldReportBlock(buildGem, BlockKind.NoFreeRow, player, remainingPool))
+                    slots.Add(new RecommendationSlot(buildGem, null, false, 0, null, null,
+                                                     rowBlock, BlockKind.NoFreeRow));
+                continue;
+            }
+
             ReserveSocket(socketState, buildGem, supportToRemove);
             remainingPool.Remove(uncut);
-            slots.Add(new RecommendationSlot(buildGem, uncut, false, 0, supportToRemove));
+            slots.Add(new RecommendationSlot(buildGem, uncut, false, 0,
+                                             isSupport ? supportToRemove : skillToRemove));
         }
 
         // Pass 2: allocate remaining uncut gems to upgrades (use highest available,
@@ -2281,6 +2340,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (skillGems != null)
         {
             _cachedEquippedSkillGems = skillGems;
+            _cachedEmptySkillRows    = _lastEmptySkillRows;
             _hasEquippedGemCache     = true;
         }
         else if (_hasEquippedGemCache)
@@ -2343,6 +2403,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             Dexterity         = attrs.Dex,
             Intelligence      = attrs.Int,
             SkillPanelOpen    = skillGems != null,
+            EmptySkillRows    = skillGems == null ? -1 : _cachedEmptySkillRows,
         };
     }
 
@@ -2365,7 +2426,8 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     // Returns null when the Skill Panel is not open / rows are unavailable.
     private List<EquippedSkillGemInfo>? ReadEquippedSkillGems()
     {
-        var result = new List<EquippedSkillGemInfo>();
+        var result    = new List<EquippedSkillGemInfo>();
+        var emptyRows = 0;
         try
         {
             // Only a visible panel holds trustworthy rows. A closed panel can expose empty or
@@ -2381,14 +2443,44 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
             foreach (var row in rows)
             {
-                if (row?.GemElement == null) continue;
+                if (row == null) continue;
 
+                // Preferred: the gem entity. Item-granted skills (Rend, Firebolt) have no GemElement,
+                // or one without an entity, so fall back to the row's own labels, which sit at the
+                // same indices on every row: child 0 -> child 5 is the name, child 7 the level.
+                // Sockets then come from the support slots, empty ones included, which equals
+                // NumberOfSockets on a normal row.
+                var gemElement = row.GemElement;
+                var entity     = gemElement?.Entity;
 
-                var name    = row.GemElement.Entity?.GetComponent<Base>()?.Name;
-                var level   = row.GemElement.Entity?.GetComponent<SkillGem>()?.Level ?? 0;
-                var sockets = row.GemElement.Entity?.GetComponent<Sockets>()?.NumberOfSockets ?? 0;
+                // Three kinds of row, told apart by the gem element and NOT by the name label:
+                //   gem element missing         -> item-granted skill (Rend, Firebolt)
+                //   element present, entity bad -> EMPTY row. The label keeps the name of the gem
+                //                                  that was last in it, so it cannot be trusted here.
+                //   element present, entity ok  -> a real gem
+                // Checked live: removing a gem leaves its row in place with the old name showing.
+                if (gemElement != null && entity?.IsValid != true)
+                {
+                    emptyRows++;
+                    continue;
+                }
 
-                if (string.IsNullOrWhiteSpace(name)) continue;
+                var name    = entity?.GetComponent<Base>()?.Name;
+                var level   = entity?.GetComponent<SkillGem>()?.Level ?? 0;
+                var sockets = entity?.GetComponent<Sockets>()?.NumberOfSockets ?? 0;
+
+                var itemGranted = gemElement == null;
+
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    var label = row.GetChildAtIndex(0);
+                    name = label?.GetChildAtIndex(5)?.Text?.Trim();
+                    // No element and no label: not a pattern seen on a live panel, so it is
+                    // skipped rather than counted as free. A wrong "free" hides the remove prompt.
+                    if (string.IsNullOrWhiteSpace(name)) continue;
+                    _ = int.TryParse(label?.GetChildAtIndex(7)?.Text, out level);
+                    sockets = row.SupportGemElements?.Count ?? 0;
+                }
 
                 var supports = new List<string>();
                 var supportElements = row.SupportGemElements;
@@ -2408,8 +2500,11 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
                     Level           = level,
                     MaxSockets      = sockets,
                     CurrentSupports = supports,
+                    IsItemGranted   = itemGranted,
                 });
             }
+
+            _lastEmptySkillRows = emptyRows;
         }
         catch (Exception ex)
         {

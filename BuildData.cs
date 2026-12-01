@@ -84,6 +84,13 @@ public class EquippedSkillGemInfo
     public int          MaxSockets      { get; set; }
     public List<string> CurrentSupports { get; set; } = [];
     public int FreeSockets => MaxSockets - CurrentSupports.Count;
+
+    /// <summary>
+    /// True for a skill that comes from an item (Rend, Firebolt), recognised by its panel row
+    /// having no gem entity. It holds a row but cannot be unequipped, so it is never offered
+    /// for removal.
+    /// </summary>
+    public bool IsItemGranted { get; set; }
 }
 
 public class PlayerState
@@ -109,6 +116,13 @@ public class PlayerState
     /// panel is currently closed.
     /// </summary>
     public bool                       SkillPanelOpen     { get; set; } = true;
+
+    /// <summary>
+    /// Skill Panel rows with no gem in them. A new skill or spirit gem can only go in one of
+    /// these, so zero means a gem has to come out first. -1 means unknown (panel never read),
+    /// which disables the check rather than guessing the player is full.
+    /// </summary>
+    public int                        EmptySkillRows     { get; set; } = -1;
 }
 
 public class UncutGemInfo
