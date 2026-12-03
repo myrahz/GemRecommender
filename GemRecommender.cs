@@ -581,9 +581,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // The stage band already guarantees the character level is high enough, so the only
         // thing that can still stop a missing gem is attributes. Each row says whether it is
         // blocked by them and why; supports also say which skill they go into.
-        var socketState = player.EquippedSkillGems
-            .GroupBy(s => s.Name, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        var socketState = BuildSocketState(player.EquippedSkillGems);
 
         var items = missing.Select(r =>
         {
@@ -869,16 +867,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // Working copy of socket state. Allocations inside Pass 1 must see each other:
         // reading FreeSockets straight off the frame snapshot hands the same single free
         // socket to every support targeting that skill.
-        var socketState = player.EquippedSkillGems.ToDictionary(
-            e => e.Name,
-            e => new EquippedSkillGemInfo
-            {
-                Name            = e.Name,
-                Level           = e.Level,
-                MaxSockets      = e.MaxSockets,
-                CurrentSupports = [.. e.CurrentSupports],
-            },
-            StringComparer.OrdinalIgnoreCase);
+        var socketState = BuildSocketState(player.EquippedSkillGems);
 
         // Pass 1: allocate to missing gems
         // Inventory gems are checked first (no uncut cost); fall back to uncut pool.
@@ -1245,10 +1234,11 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         if (buildGem.Type.Equals("support", StringComparison.OrdinalIgnoreCase)
             && !string.IsNullOrWhiteSpace(buildGem.TargetSkill))
         {
-            var target = player.EquippedSkillGems
-                .FirstOrDefault(e => e.Name.Equals(buildGem.TargetSkill, StringComparison.OrdinalIgnoreCase));
-            return target?.CurrentSupports
-                .Any(s => s.Equals(buildGem.Id, StringComparison.OrdinalIgnoreCase)) ?? false;
+            // The same skill can sit in several rows; the support counts on any copy of it.
+            return player.EquippedSkillGems
+                .Where(e => e.Name.Equals(buildGem.TargetSkill, StringComparison.OrdinalIgnoreCase))
+                .Any(e => e.CurrentSupports
+                    .Any(s => s.Equals(buildGem.Id, StringComparison.OrdinalIgnoreCase)));
         }
         return RecommendationEngine.HasGem(player, buildGem.Id);
     }
@@ -1316,6 +1306,74 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     // ── Support socket helpers ────────────────────────────────────────────────
 
     /// <summary>
+    /// Working copy of the Skill Panel, one entry per row. The same skill gem can be equipped in
+    /// several rows (two Mace Strikes is legal), so the key is the name plus a counter for each
+    /// repeat: "Mace Strike", "Mace Strike (2)". <see cref="EquippedSkillGemInfo.Name"/> keeps
+    /// the plain name; look skills up by it through <see cref="TryResolveTargetSkill"/>.
+    /// </summary>
+    private static Dictionary<string, EquippedSkillGemInfo> BuildSocketState(
+        IEnumerable<EquippedSkillGemInfo> equipped)
+    {
+        var state = new Dictionary<string, EquippedSkillGemInfo>(StringComparer.OrdinalIgnoreCase);
+        foreach (var e in equipped)
+        {
+            var key = e.Name;
+            for (var n = 2; state.ContainsKey(key); n++)
+                key = $"{e.Name} ({n})";
+
+            state[key] = new EquippedSkillGemInfo
+            {
+                Name            = e.Name,
+                Level           = e.Level,
+                MaxSockets      = e.MaxSockets,
+                CurrentSupports = [.. e.CurrentSupports],
+                IsItemGranted   = e.IsItemGranted,
+            };
+        }
+        return state;
+    }
+
+    /// <summary>
+    /// Picks which equipped copy of <paramref name="skillName"/> a support goes into. With one
+    /// copy that is the only choice. With several, the copy the player is building wins: the one
+    /// holding the most of this skill's build supports, then the most free sockets, then the
+    /// highest level, then panel order. The pick is stable within a pass, because reserving a
+    /// build support on the chosen copy only strengthens its lead.
+    /// </summary>
+    private bool TryResolveTargetSkill(
+        Dictionary<string, EquippedSkillGemInfo> socketState,
+        string skillName,
+        out string key,
+        out EquippedSkillGemInfo info)
+    {
+        key  = "";
+        info = null!;
+
+        var buildSupports = _build?.Gems
+            .Where(g => GemRules.IsSupport(g)
+                     && (g.TargetSkill?.Equals(skillName, StringComparison.OrdinalIgnoreCase) ?? false))
+            .Select(g => g.Id)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase)
+            ?? [];
+
+        var best = socketState
+            .Where(kv => kv.Value.Name.Equals(skillName, StringComparison.OrdinalIgnoreCase))
+            .Select((kv, order) => (kv, order))
+            .OrderByDescending(x => x.kv.Value.CurrentSupports.Count(buildSupports.Contains))
+            .ThenByDescending(x => x.kv.Value.FreeSockets)
+            .ThenByDescending(x => x.kv.Value.Level)
+            .ThenBy(x => x.order)
+            .Select(x => x.kv)
+            .FirstOrDefault();
+
+        if (best.Value == null) return false;
+
+        key  = best.Key;
+        info = best.Value;
+        return true;
+    }
+
+    /// <summary>
     /// Decides whether <paramref name="supportGem"/> can be socketed, reading and honouring
     /// <paramref name="socketState"/> — the running copy Pass 1 mutates as it allocates.
     /// On failure <paramref name="blockedReason"/> explains why, so the gem can be shown as
@@ -1339,7 +1397,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             return false;
         }
 
-        if (!socketState.TryGetValue(supportGem.TargetSkill, out var targetSkill))
+        if (!TryResolveTargetSkill(socketState, supportGem.TargetSkill, out _, out var targetSkill))
         {
             blockedReason = $"'{supportGem.TargetSkill}' is not equipped";
             blockKind     = BlockKind.TargetNotEquipped;
@@ -1438,14 +1496,14 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
     /// Books the socket this recommendation will occupy, so later gems in the same pass see
     /// it as taken. Without this every support aimed at one skill is handed the same slot.
     /// </summary>
-    private static void ReserveSocket(
+    private void ReserveSocket(
         Dictionary<string, EquippedSkillGemInfo> socketState,
         GemEntry supportGem,
         string? supportToRemove)
     {
         if (!GemRules.IsSupport(supportGem) || string.IsNullOrWhiteSpace(supportGem.TargetSkill))
             return;
-        if (!socketState.TryGetValue(supportGem.TargetSkill, out var info)) return;
+        if (!TryResolveTargetSkill(socketState, supportGem.TargetSkill, out _, out var info)) return;
 
         if (supportToRemove != null)
             info.CurrentSupports.RemoveAll(x =>
@@ -1487,14 +1545,14 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         out string fromSkill)
     {
         fromSkill = "";
-        foreach (var (name, info) in socketState)
+        foreach (var (key, info) in socketState)
         {
-            if (name.Equals(wanted.TargetSkill, StringComparison.OrdinalIgnoreCase)) continue;
+            if (info.Name.Equals(wanted.TargetSkill, StringComparison.OrdinalIgnoreCase)) continue;
             if (!info.CurrentSupports.Any(s => s.Equals(wanted.Id, StringComparison.OrdinalIgnoreCase)))
                 continue;
-            if (!IsRetiredSupport(wanted.Id, name)) continue;
+            if (!IsRetiredSupport(wanted.Id, info.Name)) continue;
 
-            fromSkill = name;
+            fromSkill = key;
             return true;
         }
         return false;

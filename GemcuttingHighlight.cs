@@ -22,8 +22,9 @@ namespace GemRecommender;
 ///                   left is still reached by walking raw child indices read off the live
 ///                   element tree — see the constants below.
 ///
-/// Tile names are read straight from game memory (see <see cref="ReadTileGemName"/>), because
-/// the tiles expose no text and the typed <c>Gem</c> accessor is null on the current client.
+/// Tile names come from each tile's text label (tile -> frame -> label), matched by
+/// <see cref="EntryIsNamed"/>. No raw memory offsets: the typed <c>Gem</c> accessor is null on
+/// the current client, but the label is ordinary element text.
 ///
 /// Everything here is read-only: it draws frames and copies text, and never sends input to the
 /// game. "Click this" is the instruction, not something the plugin does for you.
@@ -39,7 +40,10 @@ public partial class GemRecommender
     // reshuffle in a future patch is what will break this feature first — hence the wider
     // scan in SupportGemEntries rather than trusting SupportListGroupIndex alone.
 
-    private static readonly int[] SupportSkillListPath  = [4, 0, 0, 1];
+    // Parent of the skill column. The row list itself is one of its children, but WHICH one
+    // moves: it has been seen at index 1 on one character and index 2 on another, with the
+    // other index left as a hidden stub. SupportSkillRows picks it by content instead.
+    private static readonly int[] SupportSkillListParentPath = [4, 0, 0];
     private static readonly int[] SupportGemListPath    = [3, 1, 0, 2];
     private const  int            SupportListGroupIndex = 3;
 
@@ -50,49 +54,6 @@ public partial class GemRecommender
     /// index. Kept small: this runs per tile, per frame, over remote memory.
     /// </summary>
     private const int EntryLabelSearchDepth = 2;
-
-    // ── Gem tile memory layout ────────────────────────────────────────────────
-    // Read off the tile constructor (FUN_140dc2010 in the 0.5.x client) and confirmed against a
-    // live tile. The tile draws its name through a separate label whose text is not the
-    // element's own Text, so Text/TextNoTags are empty and GemcuttingWindowGem.Gem is null.
-    // The name is reachable from the tile's gem data instead:
-    //   tile + 0x508  -> gem data
-    //   data + 0x0    -> gem record
-    //   record + 0x20 -> UTF-16 display name   (record + 0x0 is the metadata path)
-    // Plain offsets into game memory: a client patch that moves them makes the read return
-    // null, which falls back to the label search rather than throwing.
-
-    private const int TileGemDataOffset   = 0x508;
-    private const int GemRecordNameOffset = 0x20;
-    private const long MinPlausiblePointer = 0x10000;
-
-    /// <summary>
-    /// The display name of the gem a cutting-window tile stands for, or null when the layout
-    /// above does not hold (patched client, torn read, tile not yet populated).
-    /// </summary>
-    private static string? ReadTileGemName(Element tile)
-    {
-        try
-        {
-            var mem = tile.M;
-
-            var data = mem.Read<long>(tile.Address + TileGemDataOffset);
-            if (data < MinPlausiblePointer) return null;
-
-            var record = mem.Read<long>(data);
-            if (record < MinPlausiblePointer) return null;
-
-            var namePtr = mem.Read<long>(record + GemRecordNameOffset);
-            if (namePtr < MinPlausiblePointer) return null;
-
-            var name = mem.ReadStringU(namePtr, 128);
-            return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
-        }
-        catch
-        {
-            return null;
-        }
-    }
 
     /// <summary>How deep <see cref="GemTiles"/> looks for tiles when <c>VisibleGems</c> is empty.</summary>
     private const int TileScanDepth = 9;
@@ -152,19 +113,34 @@ public partial class GemRecommender
         }
     }
 
+    /// <summary>
+    /// True when one of the element's children carries the tile frame art. The frame is not at
+    /// a fixed index: on most tiles it is child 0, but on an owned gem offered as an upgrade
+    /// (Boneshatter, seen live) child 0 is <c>GemBgSelected</c> and the frame is child 1. Checking
+    /// every child keeps both kinds — acquire and upgrade — in the scan.
+    /// </summary>
     private static bool IsTile(Element element)
     {
-        var frame = element.Children?[0];
-        var art   = frame?.TextureName;
-        return art != null && art.Contains("GemBgFrame", StringComparison.OrdinalIgnoreCase);
+        var children = element.Children;
+        if (children == null) return false;
+
+        foreach (var child in children)
+        {
+            var art = child?.TextureName;
+            if (art != null && art.Contains("GemBgFrame", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
     }
 
-    /// <summary>True when <paramref name="tile"/> is the gem called <paramref name="name"/>.</summary>
-    private static bool TileIsGem(Element tile, string name)
-    {
-        var read = ReadTileGemName(tile);
-        return read != null && string.Equals(read, name, StringComparison.OrdinalIgnoreCase);
-    }
+    /// <summary>
+    /// True when <paramref name="tile"/> is the gem called <paramref name="name"/>. The name is a
+    /// plain text label two levels down — tile, then its <c>GemBgFrame</c> child, then the label
+    /// (the frame's other text child is the "Level 2 > Level 3" line) — which
+    /// <see cref="EntryIsNamed"/> reaches at its search depth.
+    /// </summary>
+    private static bool TileIsGem(Element tile, string name) => EntryIsNamed(tile, name);
 
     /// <summary>
     /// How much taller than the shortest row the selected skill has to be before the
@@ -297,17 +273,11 @@ public partial class GemRecommender
 
     /// <summary>
     /// True when this tile is the gem called <paramref name="name"/>. The typed <c>Gem</c>
-    /// accessor is authoritative; the label search behind it is the fallback for a tile whose
-    /// dat row cannot be read.
+    /// accessor is used when it resolves (it is null on the current client); otherwise the
+    /// tile's name label decides — see <see cref="TileIsGem"/>.
     /// </summary>
     private static bool GemcuttingGemIs(Element gem, string name)
     {
-        // Memory read first: the typed Gem accessor and the label both come back empty on the
-        // current client. A readable name is authoritative either way.
-        var read = ReadTileGemName(gem);
-        if (read != null)
-            return string.Equals(read, name, StringComparison.OrdinalIgnoreCase);
-
         try
         {
             var baseName = (gem as GemcuttingWindowGem)?.Gem?.ItemType?.BaseName;
@@ -332,7 +302,7 @@ public partial class GemRecommender
     /// </summary>
     private void DrawSupportGemcutting(GemcuttingWindow window, RecommendationSlot slot)
     {
-        var skillRows   = VisibleChildren(ChildOrNull(window, SupportSkillListPath));
+        var skillRows   = SupportSkillRows(window);
         var selectedRow = TallestRow(skillRows);
         var target      = slot.BuildGem.TargetSkill;
 
@@ -372,6 +342,24 @@ public partial class GemRecommender
             DrawHighlight(entry, Settings.ColorBorder.Value);
             return;
         }
+    }
+
+    /// <summary>
+    /// The visible skill rows in the support window's left column: the visible child of
+    /// <see cref="SupportSkillListParentPath"/> holding the most visible rows. Picking by
+    /// content rather than by index is what survives the list moving between children.
+    /// </summary>
+    private static List<Element> SupportSkillRows(Element window)
+    {
+        var best = new List<Element>();
+
+        foreach (var candidate in VisibleChildren(ChildOrNull(window, SupportSkillListParentPath)))
+        {
+            var rows = VisibleChildren(candidate);
+            if (rows.Count > best.Count) best = rows;
+        }
+
+        return best;
     }
 
     /// <summary>

@@ -1,0 +1,390 @@
+{
+  "gems": [
+    {
+      "id": "Shield Wall",
+      "type": "skill"
+    },
+    {
+      "id": "Fortifying Cry",
+      "type": "skill"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "maxCharLevel": 21,
+      "maxGemLevel": 3
+    },
+    {
+      "id": "Boneshatter",
+      "type": "skill",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Infernal Cry",
+      "type": "skill"
+    },
+    {
+      "id": "Rolling Slam",
+      "type": "skill",
+      "maxCharLevel": 21,
+      "maxGemLevel": 1
+    },
+    {
+      "id": "Mace Strike",
+      "type": "skill",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "maxCharLevel": 49,
+      "maxGemLevel": 3
+    },
+    {
+      "id": "Perfect Strike",
+      "type": "skill",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Shockwave Totem",
+      "type": "skill",
+      "maxCharLevel": 39,
+      "maxGemLevel": 3
+    },
+    {
+      "id": "Shield Charge",
+      "type": "skill",
+      "minCharLevel": 22,
+      "maxGemLevel": 3
+    },
+    {
+      "id": "Ferocious Roar",
+      "type": "skill",
+      "maxCharLevel": 49,
+      "maxGemLevel": 9
+    },
+    {
+      "id": "Sunder",
+      "type": "skill",
+      "maxGemLevel": 9
+    },
+    {
+      "id": "Leap Slam",
+      "type": "skill",
+      "maxGemLevel": 8
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill",
+      "maxGemLevel": 7
+    },
+    {
+      "id": "Herald of Ash",
+      "type": "spirit",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Scavenged Plating",
+      "type": "spirit",
+      "minCharLevel": 50
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Shield Wall"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Shield Wall"
+    },
+    {
+      "id": "Heavy Swing",
+      "type": "support",
+      "targetSkill": "Shield Wall"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "targetSkill": "Shield Wall"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Shield Wall"
+    },
+    {
+      "id": "Fire Attunement",
+      "type": "support",
+      "targetSkill": "Shield Wall"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Mace Strike",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Impact Shockwave",
+      "type": "support",
+      "targetSkill": "Boneshatter",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Fire Attunement",
+      "type": "support",
+      "targetSkill": "Mace Strike",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Brink I",
+      "type": "support",
+      "targetSkill": "Rolling Slam",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Boneshatter",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Rolling Slam",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Tireless",
+      "type": "support",
+      "targetSkill": "Infernal Cry"
+    },
+    {
+      "id": "Window of Opportunity I",
+      "type": "support",
+      "targetSkill": "Perfect Strike",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Perfect Strike",
+      "maxCharLevel": 21
+    },
+    {
+      "id": "Raging Cry",
+      "type": "support",
+      "targetSkill": "Infernal Cry"
+    },
+    {
+      "id": "Mark for Death",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Mark of Siphoning",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Urgent Totems I",
+      "type": "support",
+      "targetSkill": "Shockwave Totem",
+      "maxCharLevel": 39
+    },
+    {
+      "id": "Raging Cry",
+      "type": "support",
+      "targetSkill": "Ferocious Roar",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "targetSkill": "Shockwave Totem",
+      "maxCharLevel": 27
+    },
+    {
+      "id": "Enraged Warcry II",
+      "type": "support",
+      "targetSkill": "Fortifying Cry"
+    },
+    {
+      "id": "Enraged Warcry I",
+      "type": "support",
+      "targetSkill": "Fortifying Cry"
+    },
+    {
+      "id": "Heavy Swing",
+      "type": "support",
+      "targetSkill": "Fortifying Cry"
+    },
+    {
+      "id": "Raging Cry",
+      "type": "support",
+      "targetSkill": "Fortifying Cry"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Fortifying Cry"
+    },
+    {
+      "id": "Fire Attunement",
+      "type": "support",
+      "targetSkill": "Fortifying Cry",
+      "maxCharLevel": 39
+    },
+    {
+      "id": "Herbalism I",
+      "type": "support",
+      "targetSkill": "Herald of Ash",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Cannibalism I",
+      "type": "support",
+      "targetSkill": "Herald of Ash",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Cannibalism II",
+      "type": "support",
+      "targetSkill": "Scavenged Plating"
+    },
+    {
+      "id": "Vitality II",
+      "type": "support",
+      "targetSkill": "Scavenged Plating"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Scavenged Plating"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "targetSkill": "Shield Charge"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "targetSkill": "Shield Charge"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Shield Charge"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "targetSkill": "Shield Charge"
+    },
+    {
+      "id": "Cadence",
+      "type": "support",
+      "targetSkill": "Shield Charge"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Cadence",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Lifetap",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Holy Descent",
+      "type": "support",
+      "targetSkill": "Leap Slam"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "targetSkill": "Sunder"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "targetSkill": "Sunder"
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Sunder"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Sunder"
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "targetSkill": "Sunder"
+    },
+    {
+      "id": "Rapid Attacks II",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Rapid Attacks I",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "maxCharLevel": 49
+    },
+    {
+      "id": "Mark for Death",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Mark of Siphoning II",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Mark of Siphoning",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "targetSkill": "Infernal Cry"
+    }
+  ]
+}
