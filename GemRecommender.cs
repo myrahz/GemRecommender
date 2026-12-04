@@ -885,8 +885,11 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         // removed, so they are never offered. Allocations here must see each other, the same as
         // sockets: two new gems must not be handed the one free row, or the one removable gem.
         var freeRows  = player.EmptySkillRows;   // -1 = unknown, which switches the check off
+        // Removable: not item-granted, and either not in the build or retired (maxCharLevel passed).
+        // Gems missing from the build entirely go first, retired ones after.
         var removable = player.EquippedSkillGems
-            .Where(e => !e.IsItemGranted && !IsInBuild(e.Name))
+            .Where(e => !e.IsItemGranted && IsSkillNoLongerNeeded(e.Name))
+            .OrderBy(e => IsInBuild(e.Name) ? 1 : 0)
             .Select(e => e.Name)
             .ToList();
 
@@ -906,7 +909,7 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             }
 
             blockReason = "no empty skill row and nothing removable "
-                        + "(every equipped skill is in the build or comes from an item)";
+                        + "(every equipped skill is still used by the build or comes from an item)";
             return false;
         }
 
@@ -1533,6 +1536,24 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
 
         return entries.Count > 0
             && entries.All(g => g.MaxCharLevel != null && _recCharLevel > g.MaxCharLevel);
+    }
+
+    /// <summary>
+    /// True when the equipped skill or spirit gem is not needed by the build any more: it is
+    /// either absent from the build, or every build entry for it has a maxCharLevel the character
+    /// has already passed. Entries that are not active yet (minCharLevel ahead) still count as
+    /// needed, so a gem equipped early is never offered for removal.
+    /// </summary>
+    private bool IsSkillNoLongerNeeded(string skillName)
+    {
+        if (_build == null) return false;
+
+        var entries = _build.Gems
+            .Where(g => !GemRules.IsSupport(g)
+                     && g.Id.Equals(skillName, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        return entries.All(g => g.MaxCharLevel != null && _recCharLevel > g.MaxCharLevel);
     }
 
     /// <summary>
