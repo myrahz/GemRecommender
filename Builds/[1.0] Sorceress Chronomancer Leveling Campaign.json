@@ -1,0 +1,241 @@
+{
+  "gems": [
+    {
+      "id": "Frost Wall",
+      "type": "skill"
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill",
+      "maxGemLevel": 7
+    },
+    {
+      "id": "Ice Nova",
+      "type": "skill",
+      "minCharLevel": 14
+    },
+    {
+      "id": "Snap",
+      "type": "skill"
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill"
+    },
+    {
+      "id": "Ember Fusillade",
+      "type": "skill",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Orb of Storms",
+      "type": "skill"
+    },
+    {
+      "id": "Volcano",
+      "type": "skill",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Essence Drain",
+      "type": "skill",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Contagion",
+      "type": "skill",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Elemental Weakness",
+      "type": "skill"
+    },
+    {
+      "id": "Raging Spirits",
+      "type": "spirit",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Blasphemy",
+      "type": "spirit",
+      "minCharLevel": 31
+    },
+    {
+      "id": "Ice Bite II",
+      "type": "support",
+      "targetSkill": "Ice Nova"
+    },
+    {
+      "id": "Ice Bite I",
+      "type": "support",
+      "targetSkill": "Ice Nova"
+    },
+    {
+      "id": "Freeze",
+      "type": "support",
+      "targetSkill": "Ice Nova"
+    },
+    {
+      "id": "Rising Tempest",
+      "type": "support",
+      "targetSkill": "Ice Nova"
+    },
+    {
+      "id": "Rising Tempest",
+      "type": "support",
+      "targetSkill": "Snap"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Snap"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Snap"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "targetSkill": "Snap"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "targetSkill": "Frost Wall"
+    },
+    {
+      "id": "Rising Tempest",
+      "type": "support",
+      "targetSkill": "Frost Wall"
+    },
+    {
+      "id": "Spell Cascade",
+      "type": "support",
+      "targetSkill": "Frost Wall"
+    },
+    {
+      "id": "Deliberation",
+      "type": "support",
+      "targetSkill": "Frost Wall"
+    },
+    {
+      "id": "Considered Casting",
+      "type": "support",
+      "targetSkill": "Ember Fusillade",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "targetSkill": "Ember Fusillade",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Rising Tempest",
+      "type": "support",
+      "targetSkill": "Ember Fusillade",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Overabundance I",
+      "type": "support",
+      "targetSkill": "Frost Bomb",
+      "minCharLevel": 14
+    },
+    {
+      "id": "Spell Echo",
+      "type": "support",
+      "targetSkill": "Frost Bomb",
+      "minCharLevel": 14
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "targetSkill": "Frost Bomb",
+      "minCharLevel": 31
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Orb of Storms"
+    },
+    {
+      "id": "Overabundance I",
+      "type": "support",
+      "targetSkill": "Orb of Storms"
+    },
+    {
+      "id": "Zenith I",
+      "type": "support",
+      "targetSkill": "Essence Drain",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Swift Affliction I",
+      "type": "support",
+      "targetSkill": "Essence Drain",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Unleash",
+      "type": "support",
+      "targetSkill": "Contagion",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Contagion",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Volcano",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Controlled Destruction",
+      "type": "support",
+      "targetSkill": "Volcano",
+      "maxCharLevel": 13
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Eternal Mark",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Charged Mark",
+      "type": "support",
+      "targetSkill": "Freezing Mark"
+    },
+    {
+      "id": "Ritualistic Curse",
+      "type": "support",
+      "targetSkill": "Blasphemy"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Blasphemy"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Blasphemy"
+    }
+  ]
+}

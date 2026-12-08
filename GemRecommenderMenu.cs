@@ -18,7 +18,8 @@ public class GemRecommenderMenu(
     Func<string?>                                   duplicateBuild,
     Func<int>                                       getCharacterLevel,
     Func<GemLevelResolver>                          getLevelResolver,
-    Func<string?>                                   exportGemAttributes)
+    Func<string?>                                   exportGemAttributes,
+    Action                                          reloadFromDisk)
 {
     private string? _attrExportStatus;
     // ── Progression timeline ──────────────────────────────────────────────────
@@ -82,6 +83,9 @@ public class GemRecommenderMenu(
 
     private bool _tierBoundsInit;
     private int  _tierBoundsDbCount = -1;
+
+    /// <summary>Drops the editor's copy of the gem list so the next draw re-reads the loaded build.</summary>
+    public void InvalidateEditor() => _editorGems = null;
 
     // ── Entry point ───────────────────────────────────────────────────────────
 
@@ -230,6 +234,15 @@ public class GemRecommenderMenu(
             LoadEditorState(currentName);
 
         // ── Rename / Duplicate row ────────────────────────────────────────────
+        if (ImGui.Button("Reload from disk##reloadbuild"))
+        {
+            reloadFromDisk();
+            ImGui.Unindent(10f);
+            return;   // the editor list was just dropped; redraw next frame
+        }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Re-read the build files and gem CSVs. Unsaved editor changes are discarded.");
+
         ImGui.Text("File name:");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(180f);

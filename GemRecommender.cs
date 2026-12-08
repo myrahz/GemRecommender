@@ -140,7 +140,8 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             DuplicateBuild,
             ReadCharacterLevel,
             () => _levels,
-            ExportGemAttributes);
+            ExportGemAttributes,
+            ReloadAll);
 
         return true;
     }
@@ -255,8 +256,14 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         ImGui.PopStyleVar(3);
         ImGui.PopStyleColor();
 
-        DrawInventoryHighlights();
-        DrawGemcuttingHighlights();
+        // Until the Skill Panel has been read once, the recommendations assume nothing is
+        // equipped, so don't point at anything in the bag or the gem-cutting windows.
+        if (player.SkillPanelOpen)
+        {
+            DrawInventoryHighlights();
+            DrawGemcuttingHighlights();
+        }
+        DrawSkillPanelRemovalHighlight();
     }
 
     // ── Overlay content ───────────────────────────────────────────────────────
@@ -1888,6 +1895,54 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         }
     }
 
+    // ── Skill Panel removal highlight ─────────────────────────────────────────
+
+    /// <summary>
+    /// When the current recommendation is a skill or spirit gem that needs a row freed first,
+    /// frames the Skill Panel row holding the gem to take out. Rows are matched by the gem
+    /// entity's name, the same way ReadEquippedSkillGems reads them: empty rows (invalid entity)
+    /// keep a stale name label and item-granted rows (no gem element) cannot be removed, so
+    /// both are skipped.
+    /// </summary>
+    private void DrawSkillPanelRemovalHighlight()
+    {
+        if (_recommendations.Count == 0) return;
+
+        var current = _recommendations[_recommendationIndex];
+        if (GemRules.IsSupport(current.BuildGem)) return;
+
+        var toRemove = current.SupportToRemove;
+        if (string.IsNullOrWhiteSpace(toRemove)) return;
+
+        try
+        {
+            var skillPanel = GameController?.IngameState?.IngameUi?.SkillPanel;
+            if (skillPanel?.IsVisible != true) return;
+
+            var rows = skillPanel.Rows;
+            if (rows == null) return;
+
+            foreach (var row in rows)
+            {
+                var entity = row?.GemElement?.Entity;
+                if (entity?.IsValid != true) continue;
+
+                var name = entity.GetComponent<Base>()?.Name;
+                if (name == null || !name.Equals(toRemove, StringComparison.OrdinalIgnoreCase)) continue;
+
+                var rect = row!.GetClientRect();
+                if (rect.Width <= 0 || rect.Height <= 0) continue;
+
+                Graphics.DrawFrame(rect, Settings.ColorBorder.Value, Settings.BorderThickness.Value);
+                break; // one row per step, even if the gem is equipped twice
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError($"[GemRecommender] DrawSkillPanelRemovalHighlight: {ex.Message}");
+        }
+    }
+
     // ── Debug capture window ──────────────────────────────────────────────────
 
     /// <summary>
@@ -2110,6 +2165,9 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
         LoadGemAttributes();
         PushMasterLevels();
         LoadBuildsFolder();
+        _menu?.InvalidateEditor();   // otherwise Save would write the stale list back over the file
+        _recommendations     = [];
+        _recommendationIndex = 0;
     }
 
     // ── Level sources ─────────────────────────────────────────────────────────
