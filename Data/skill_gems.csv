@@ -41,7 +41,7 @@ Stormcaller Arrow,3,FALSE,"Attack,AoE,Projectile,Lightning,Duration,Barrageable"
 Vine Arrow,3,FALSE,"Attack,AoE,Projectile,Chaos,Duration,Barrageable,Plant",FALSE
 Barrage,5,FALSE,"Spell,Buff,Duration",FALSE
 Electrocuting Arrow,5,FALSE,"Attack,AoE,Projectile,Lightning,Duration,Barrageable",FALSE
-Ice-Tipped Arrows,5,FALSE,"Spell,Attack,Buff,AoE,Projectile,Trigger,Cold,Duration",FALSE
+Ice-Tipped Arrows,9,FALSE,"Spell,Attack,Buff,AoE,Projectile,Trigger,Cold,Duration",FALSE
 Rapid Assault,5,FALSE,"Attack,AoE,Melee,Strike,Physical,Duration",FALSE
 Spearfield,5,FALSE,"Attack,AoE,Melee,Sustained,Duration,Hazard",FALSE
 Storm Lance,5,FALSE,"Attack,AoE,Projectile,Sustained,Lightning,Duration,Barrageable",FALSE
@@ -49,14 +49,14 @@ Toxic Growth,5,FALSE,"Attack,AoE,Projectile,Chaos,Barrageable,Plant",FALSE
 Blood Hunt,7,FALSE,"Attack,AoE,Melee,Strike,Physical,Payoff",FALSE
 Gas Arrow,7,FALSE,"Attack,AoE,Projectile,Fire,Chaos,Duration,Barrageable",FALSE
 Glacial Lance,7,FALSE,"Attack,AoE,Projectile,Cold,Duration,Barrageable",FALSE
-Primal Strikes,7,FALSE,"Attack,AoE,Melee,Strike,Lightning,Payoff",FALSE
+Primal Strikes,9,FALSE,"Attack,AoE,Melee,Strike,Lightning,Payoff",FALSE
 Sniper's Mark,7,FALSE,"Mark,Duration",FALSE
 Voltaic Mark,7,FALSE,"Mark,Buff,Lightning,Duration",FALSE
 Bloodhound's Mark,9,FALSE,"Mark,Attack,AoE,Trigger,Physical,Duration,Payoff",FALSE
 Detonating Arrow,9,FALSE,"Attack,AoE,Projectile,Fire,Channelling,Detonator,Staged,Barrageable",FALSE
-Ice Shot,9,FALSE,"Attack,Projectile,Cold,Barrageable",FALSE
+Ice Shot,5,FALSE,"Attack,Projectile,Cold,Barrageable",FALSE
 Rain of Arrows,9,FALSE,"Attack,AoE,Projectile,Sustained",FALSE
-Tame Beast,9,FALSE,"Minion,Companion,Persistent,Duration",FALSE
+Tame Beast,7,FALSE,"Minion,Companion,Persistent,Duration",FALSE
 Thunderous Leap,9,FALSE,"Attack,AoE,Melee,Slam,Lightning,Detonator,Travel",FALSE
 Elemental Sundering,11,FALSE,"Attack,AoE,Melee,Lightning,Cold,Fire,Nova,Payoff",FALSE
 Shockchain Arrow,11,FALSE,"Attack,AoE,Projectile,Lightning,Chaining,Payoff,Barrageable",FALSE
@@ -118,7 +118,7 @@ Essence Drain,3,FALSE,"Spell,Projectile,Chaos,Duration",FALSE
 Fireball,3,FALSE,"Spell,AoE,Projectile,Fire",FALSE
 Frost Darts,3,FALSE,"Spell,AoE,Projectile,Cold,Payoff",FALSE
 Living Bomb,3,FALSE,"Spell,AoE,Fire,Duration,Remnant",FALSE
-Orb of Storms,3,FALSE,"Spell,AoE,Sustained,Lightning,Duration,Chaining,Orb,Remnant",FALSE
+Orb of Storms,5,FALSE,"Spell,AoE,Sustained,Lightning,Duration,Chaining,Orb,Remnant",FALSE
 Skeletal Arsonist,3,FALSE,"Minion,Persistent,Fire,Detonator",FALSE
 Arc,5,FALSE,"Spell,Projectile,Lightning,Chaining",FALSE
 Bonestorm,5,FALSE,"Spell,AoE,Projectile,Sustained,Physical,Channelling",FALSE
@@ -127,7 +127,7 @@ Frostbolt,5,FALSE,"Spell,AoE,Projectile,Cold",FALSE
 Pain Offering,5,FALSE,"Minion,Buff,AoE,Duration,Barrageable",FALSE
 Raise Zombie,5,FALSE,"Minion,Physical,Duration",FALSE
 Skeletal Frost Mage,5,FALSE,"Minion,Persistent,Cold",FALSE
-Snap,5,FALSE,"Spell,AoE,Lightning,Cold,Fire,Payoff,Remnant",FALSE
+Snap,3,FALSE,"Spell,AoE,Lightning,Cold,Fire,Payoff,Remnant",FALSE
 Bind Spectre,7,FALSE,"Minion,Persistent",FALSE
 Detonate Dead,7,FALSE,"Spell,AoE,Physical,Fire,Detonator",FALSE
 Elemental Weakness,7,FALSE,"Spell,AoE,Lightning,Cold,Fire,Duration,Curse",FALSE
@@ -267,7 +267,7 @@ Mantra of Destruction,9,FALSE,"Buff,Chaos,Duration,Conditional",FALSE
 Oil Barrage,9,FALSE,"Attack,Shapeshift,Wyvern,AoE,Projectile,Sustained,Channelling",FALSE
 Oil Grenade,9,FALSE,"Attack,AoE,Projectile,Grenade,Fire,Duration",FALSE
 Siege Ballista,9,FALSE,"Attack,Totem,AoE,Projectile,Fire,Duration,Barrageable",FALSE
-Stormblast Bolts,9,FALSE,"Attack,AoE,Ammunition,Projectile,Lightning,Duration",FALSE
+Stormblast Bolts,11,FALSE,"Attack,AoE,Ammunition,Projectile,Lightning,Duration",FALSE
 Thrashing Vines,9,FALSE,"Spell,AoE,Sustained,Physical,Duration,Plant",FALSE
 Rampage,11,FALSE,"Attack,Shapeshift,Bear,AoE,Melee,Slam,Sustained,Channelling,Travel",FALSE
 Emergency Reload,11,FALSE,"Buff,Duration",FALSE
@@ -293,3 +293,4 @@ Punch,1,FALSE,,TRUE
 Primal Bounty,1,FALSE,,TRUE
 Wild Protector,1,FALSE,,TRUE
 Vivid Stampede,1,FALSE,,TRUE
+Soul Extraction,11,FALSE,"Spell,AoE,Sustained,Chaos,Duration,Channelling",FALSE
