@@ -40,6 +40,12 @@ public class GemRecommenderSettings : ISettings
     // it opens the list of what is still missing.
     public ToggleNode ShowStageLine { get; set; } = new(true);
 
+    // While the Skill Panel is open, label its rows with the current stage's missing gems:
+    // missing supports next to the skill they go in, missing skill/spirit gems on empty rows
+    // (framed in SkillPanelMissingColor), and anything without a row stacked under the panel.
+    public ToggleNode ShowMissingOnSkillPanel { get; set; } = new(true);
+    public ColorNode  SkillPanelMissingColor  { get; set; } = new(Color.Orange);
+
     // Collapse each recommendation to a single marker-coded line, dropping the title, build
     // selector and progress counter. Hovering the (i) shows exactly what full mode would have
     // rendered. Also toggled by clicking the overlay title, or the n/m counter when compact.

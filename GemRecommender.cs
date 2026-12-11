@@ -264,6 +264,8 @@ private static readonly Vector4 ColErr     = new(0.95f, 0.30f, 0.30f, 1f);
             DrawGemcuttingHighlights();
         }
         DrawSkillPanelRemovalHighlight();
+        if (player.SkillPanelOpen)
+            DrawSkillPanelMissingGems(player);
     }
 
     // ── Overlay content ───────────────────────────────────────────────────────
