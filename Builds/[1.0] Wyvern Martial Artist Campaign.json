@@ -1,0 +1,380 @@
+{
+  "gems": [
+    {
+      "id": "Oil Barrage",
+      "type": "skill"
+    },
+    {
+      "id": "Glacial Cascade",
+      "type": "skill",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Frost Bomb",
+      "type": "skill",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Frozen Locus",
+      "type": "skill",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Devour",
+      "type": "skill"
+    },
+    {
+      "id": "Rend",
+      "type": "skill"
+    },
+    {
+      "id": "Wing Blast",
+      "type": "skill",
+      "minCharLevel": 6,
+      "maxCharLevel": 44
+    },
+    {
+      "id": "Pounce",
+      "type": "skill",
+      "minCharLevel": 6,
+      "maxGemLevel": 3
+    },
+    {
+      "id": "Ferocious Roar",
+      "type": "skill"
+    },
+    {
+      "id": "Cross Slash",
+      "type": "skill",
+      "minCharLevel": 45
+    },
+    {
+      "id": "Voltaic Mark",
+      "type": "skill",
+      "minCharLevel": 45
+    },
+    {
+      "id": "Freezing Mark",
+      "type": "skill",
+      "minCharLevel": 45
+    },
+    {
+      "id": "Hollow Focus",
+      "type": "skill"
+    },
+    {
+      "id": "Herald of Ash",
+      "type": "spirit",
+      "maxCharLevel": 44
+    },
+    {
+      "id": "Herald of Thunder",
+      "type": "spirit",
+      "minCharLevel": 31
+    },
+    {
+      "id": "Herald of Ice",
+      "type": "spirit",
+      "minCharLevel": 45
+    },
+    {
+      "id": "Wind Dancer",
+      "type": "spirit",
+      "minCharLevel": 45
+    },
+    {
+      "id": "Salvo",
+      "type": "support",
+      "targetSkill": "Oil Barrage"
+    },
+    {
+      "id": "Ricochet II",
+      "type": "support",
+      "targetSkill": "Oil Barrage"
+    },
+    {
+      "id": "Ricochet I",
+      "type": "support",
+      "targetSkill": "Oil Barrage"
+    },
+    {
+      "id": "Nova Projectiles I",
+      "type": "support",
+      "targetSkill": "Oil Barrage"
+    },
+    {
+      "id": "Fork",
+      "type": "support",
+      "targetSkill": "Oil Barrage"
+    },
+    {
+      "id": "Burgeon II",
+      "type": "support",
+      "targetSkill": "Oil Barrage"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "targetSkill": "Glacial Cascade",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Glacial Cascade",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Frozen Locus",
+      "maxCharLevel": 5
+    },
+    {
+      "id": "Rage III",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Rage I",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Close Combat II",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Close Combat I",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Ice Bite II",
+      "type": "support",
+      "targetSkill": "Rend"
+    },
+    {
+      "id": "Concentrated Area",
+      "type": "support",
+      "targetSkill": "Rend",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Cooldown Recovery I",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Mark for Death II",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Mark for Death",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Blazing Critical",
+      "type": "support",
+      "targetSkill": "Pounce"
+    },
+    {
+      "id": "Opening Move",
+      "type": "support",
+      "targetSkill": "Pounce",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Herald of Ash",
+      "maxCharLevel": 44
+    },
+    {
+      "id": "Swift Affliction I",
+      "type": "support",
+      "targetSkill": "Herald of Ash",
+      "maxCharLevel": 44
+    },
+    {
+      "id": "Potent Exposure",
+      "type": "support",
+      "targetSkill": "Frost Bomb",
+      "maxCharLevel": 30
+    },
+    {
+      "id": "Thrill of the Kill II",
+      "type": "support",
+      "targetSkill": "Devour"
+    },
+    {
+      "id": "Thrill of the Kill",
+      "type": "support",
+      "targetSkill": "Devour"
+    },
+    {
+      "id": "Rapid Attacks III",
+      "type": "support",
+      "targetSkill": "Devour"
+    },
+    {
+      "id": "Charge Profusion II",
+      "type": "support",
+      "targetSkill": "Devour"
+    },
+    {
+      "id": "Blazing Critical",
+      "type": "support",
+      "targetSkill": "Devour"
+    },
+    {
+      "id": "Magnified Area I",
+      "type": "support",
+      "targetSkill": "Wing Blast",
+      "maxCharLevel": 44
+    },
+    {
+      "id": "Raging Cry",
+      "type": "support",
+      "targetSkill": "Ferocious Roar"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Herald of Thunder"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Herald of Thunder"
+    },
+    {
+      "id": "Longshot II",
+      "type": "support",
+      "targetSkill": "Herald of Thunder"
+    },
+    {
+      "id": "Elemental Focus",
+      "type": "support",
+      "targetSkill": "Herald of Thunder"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Elemental Armament II",
+      "type": "support",
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Elemental Focus",
+      "type": "support",
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Cold Penetration",
+      "type": "support",
+      "targetSkill": "Herald of Ice"
+    },
+    {
+      "id": "Blind II",
+      "type": "support",
+      "targetSkill": "Wind Dancer"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "targetSkill": "Wind Dancer"
+    },
+    {
+      "id": "Precision I",
+      "type": "support",
+      "targetSkill": "Wind Dancer"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Hollow Focus"
+    },
+    {
+      "id": "Cooldown Recovery II",
+      "type": "support",
+      "targetSkill": "Hollow Focus"
+    },
+    {
+      "id": "Culling Strike II",
+      "type": "support",
+      "targetSkill": "Hollow Focus"
+    },
+    {
+      "id": "Impale",
+      "type": "support",
+      "targetSkill": "Hollow Focus"
+    },
+    {
+      "id": "Magnified Area II",
+      "type": "support",
+      "targetSkill": "Cross Slash"
+    },
+    {
+      "id": "Close Combat II",
+      "type": "support",
+      "targetSkill": "Cross Slash"
+    },
+    {
+      "id": "Innervate",
+      "type": "support",
+      "targetSkill": "Cross Slash"
+    },
+    {
+      "id": "Heft",
+      "type": "support",
+      "targetSkill": "Cross Slash"
+    },
+    {
+      "id": "Eternal Mark",
+      "type": "support",
+      "targetSkill": "Voltaic Mark"
+    },
+    {
+      "id": "Mark for Death II",
+      "type": "support",
+      "targetSkill": "Voltaic Mark"
+    },
+    {
+      "id": "Prolonged Duration II",
+      "type": "support",
+      "targetSkill": "Voltaic Mark"
+    },
+    {
+      "id": "Prolonged Duration I",
+      "type": "support",
+      "targetSkill": "Voltaic Mark"
+    }
+  ]
+}
